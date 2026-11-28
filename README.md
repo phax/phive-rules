@@ -292,7 +292,7 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
-v4.7.4 - work in progress
+v4.7.4 - 2026-11-29
 * Deprecated Simplerinvoicing Invoice 2.0.3.12, Simplerinvoicing 2.0 G-Account extension 1.0.12 and NLCIUS-CII 1.0.3.12
 * Added Simplerinvoicing Invoice 2.0.3.14, Simplerinvoicing 2.0 G-Account extension 1.0.14 and NLCIUS-CII 1.0.3.14 (release 2026-11-27, in effect from 2027-02-22)
   * New rules `BR-NL-36` (KVK number 8 digits), `BR-NL-37` (OIN number 20 digits), `BR-NL-38-1`/`BR-NL-38-2` (Dutch VAT number `NL<9 digits>B<2 digits>`) and `BR-NL-39` (KVK establishment number 12 digits), all as warnings
