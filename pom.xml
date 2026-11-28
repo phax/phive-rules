@@ -78,7 +78,7 @@
     <peppol-vida.version>0.11.2</peppol-vida.version>
     <ph-cii.version>4.1.4</ph-cii.version>
     <ph-sbdh.version>6.1.0</ph-sbdh.version>
-    <ph-schematron.version>10.3.3</ph-schematron.version>
+    <ph-schematron.version>10.3.5</ph-schematron.version>
     <ph-ubl.version>10.3.0</ph-ubl.version>
   </properties>
   
@@ -101,7 +101,7 @@
       <dependency>
         <groupId>com.helger.diver</groupId>
         <artifactId>ph-diver-bom</artifactId>
-        <version>4.4.0</version>
+        <version>4.5.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
