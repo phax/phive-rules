@@ -30,8 +30,6 @@ import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.schematron.ValidationExecutorSchematron;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 import com.helger.xsds.xmldsig.CXMLDSig;
 
@@ -43,11 +41,6 @@ import com.helger.xsds.xmldsig.CXMLDSig;
 @Immutable
 public final class ISDOCValidation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "cz.isdoc";
 
   @Deprecated
@@ -96,7 +89,7 @@ public final class ISDOCValidation
                                                  _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource ("/external/schematron/isdoc/6.0.1/isdoc-6.0.1.xslt",
                                                                      _getCL ()),
-                                              XSLT_SAXON))
+                                              CXsltProcessor.SAXON))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_ISDOC_602)
@@ -107,7 +100,7 @@ public final class ISDOCValidation
                                                  _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource ("/external/schematron/isdoc/6.0.2/isdoc-6.0.2.xslt",
                                                                      _getCL ()),
-                                              XSLT_PHOXTROT))
+                                              CXsltProcessor.PHOXTROT))
                  .registerInto (aRegistry);
   }
 }

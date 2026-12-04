@@ -42,9 +42,6 @@ import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.zugferd.ZugferdValidation;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -56,11 +53,6 @@ import com.helger.ubl21.UBL21Marshaller;
 @ChangeNextMajorRelease ("Rename from CTC to Flux2")
 public final class FranceCTCValidation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "fr.ctc";
 
   // v0.1
@@ -298,7 +290,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20250731_BR-FR-Flux2-Schematron-UBL_V0.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -309,7 +301,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20250731_BR-FR-Flux2-Schematron-UBL_V0.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -320,7 +312,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20250731_BR-FR-Flux2-Schematron-CII_V0.1.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -338,7 +330,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20251114_BR-FR-Flux2-Schematron-UBL_V1.2.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -349,7 +341,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20251114_BR-FR-Flux2-Schematron-UBL_V1.2.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -360,7 +352,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20251114_BR-FR-Flux2-Schematron-CII_V1.2.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -371,7 +363,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20251114_BR-FR-CDV-Schematron-CDAR_V1.2.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -391,7 +383,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -402,7 +394,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -413,7 +405,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
 
@@ -426,12 +418,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_EXTENDED-CTC-FR-UBL-V1.3.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -442,12 +434,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_EXTENDED-CTC-FR-UBL-V1.3.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -458,12 +450,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260216_EXTENDED-CTC-FR-CII-V1.3.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
 
@@ -476,7 +468,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260216_BR-FR-CDV-Schematron-CDAR_V1.3.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -495,7 +487,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -507,7 +499,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -518,7 +510,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260430_BR-FR-Flux2-Schematron-CII_V1.3.1.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -532,12 +524,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_EXTENDED-CTC-FR-UBL-V1.3.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -549,12 +541,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_EXTENDED-CTC-FR-UBL-V1.3.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -566,12 +558,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260430_EXTENDED-CTC-FR-CII-V1.3.1.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260430_BR-FR-Flux2-Schematron-CII_V1.3.1.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -585,7 +577,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260430_BR-FR-CDV-Schematron-CDAR_V1.3.1.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -606,7 +598,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -618,7 +610,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -629,12 +621,12 @@ public final class FranceCTCValidation
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII1316Xslt,
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260630_BR-FR-Flux2-Schematron-CII_V1.4.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -648,12 +640,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_EXTENDED-CTC-FR-UBL-V1.4.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -665,12 +657,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_EXTENDED-CTC-FR-UBL-V1.4.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -682,12 +674,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260630_EXTENDED-CTC-FR-CII-V1.4.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260630_BR-FR-Flux2-Schematron-CII_V1.4.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -701,7 +693,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260630_BR-FR-CDV-Schematron-CDAR_V1.4.0.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -722,7 +714,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -734,7 +726,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -745,12 +737,12 @@ public final class FranceCTCValidation
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII1316Xslt,
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260804_BR-FR-Flux2-Schematron-CII_V1.4.0.03.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -765,12 +757,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_EXTENDED-CTC-FR-UBL-V1.4.0.03.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -783,12 +775,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_EXTENDED-CTC-FR-UBL-V1.4.0.03.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -800,12 +792,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260804_EXTENDED-CTC-FR-CII-V1.4.0.03.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260804_BR-FR-Flux2-Schematron-CII_V1.4.0.03.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -819,7 +811,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260804_BR-FR-CDV-Schematron-CDAR_V1.4.0.03.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -839,7 +831,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -851,7 +843,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -862,12 +854,12 @@ public final class FranceCTCValidation
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII1316Xslt,
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -882,12 +874,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_EXTENDED-CTC-FR-UBL-V1.4.0.04.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -900,12 +892,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_EXTENDED-CTC-FR-UBL-V1.4.0.04.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -917,12 +909,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_EXTENDED-CTC-FR-CII-V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -936,7 +928,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_BR-FR-CDV-Schematron-CDAR_V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -955,12 +947,12 @@ public final class FranceCTCValidation
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (aFacturXBasicWLXslt,
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -970,12 +962,12 @@ public final class FranceCTCValidation
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (aFacturXEN16931Xslt,
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -987,12 +979,12 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_FACTUR-X_EXTENDED_V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);

@@ -33,8 +33,6 @@ import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.sbdh.CSBDH;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -50,10 +48,8 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class TurkeyEFaturaValidation
 {
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
   /** The time zone for the current date in the rules (e.g. issue date not in the future) */
-  private static final ZoneId TIME_ZONE_TR = ZoneId.of ("Europe/Istanbul");
+  public static final ZoneId TIME_ZONE_TR = ZoneId.of ("Europe/Istanbul");
 
   public static final String GROUP_ID = "tr.efatura";
 
@@ -110,7 +106,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -119,7 +115,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -128,7 +124,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -137,7 +133,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllReceiptAdviceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
 
@@ -155,7 +151,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (aZarfXSDs.getCopyAsList ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
     }

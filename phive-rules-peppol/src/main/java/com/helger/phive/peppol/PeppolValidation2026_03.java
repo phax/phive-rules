@@ -29,8 +29,6 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -41,9 +39,6 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class PeppolValidation2026_03
 {
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   // Standard resources
   public static final Version PEPPOL_VALIDATION_ARTEFACT_VERSION = new Version (2026, 3, 0);
   public static final String VERSION_STR = PEPPOL_VALIDATION_ARTEFACT_VERSION.getAsString (false);
@@ -89,10 +84,10 @@ public final class PeppolValidation2026_03
                  .notDeprecated ()
                  .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aCENSB,
-                                                                       XSLT_PHOXTROT,
+                                                                       CXsltProcessor.PHOXTROT,
                                                                        null))
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aPeppolSB,
-                                                                       XSLT_PHOXTROT,
+                                                                       CXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -101,10 +96,10 @@ public final class PeppolValidation2026_03
                  .notDeprecated ()
                  .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aCENSB,
-                                                                       XSLT_PHOXTROT,
+                                                                       CXsltProcessor.PHOXTROT,
                                                                        null))
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aPeppolSB,
-                                                                       XSLT_PHOXTROT,
+                                                                       CXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
   }

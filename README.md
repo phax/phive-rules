@@ -302,6 +302,7 @@ v5.0.0 - work in progress
   * phoxtrot is also used for the OIOUBL 1.17.2, France CTC Flux2 0.1 and 1.2.0 and EHF 2018-11/2019-06/2019-12 T10 and T14 XSLTs, which Saxon 13.1 cannot compile (`IllegalStateException: Bad parent pointer in expression tree`)
 * The rules that compare against the current date use the time zone of their country, independent of the time zone of the machine:
   ZATCA (`Asia/Riyadh`), EHF T10/T14/T19 (`Europe/Oslo`), Turkish e-Fatura (`Europe/Istanbul`) and PINT Oman (`Asia/Muscat`)
+  * The time zones are available as public constants `ZATCAValidation.TIME_ZONE_SA`, `EHFValidationG2.TIME_ZONE_NO`, `TurkeyEFaturaValidation.TIME_ZONE_TR` and `PeppolValidationPintOM.TIME_ZONE_OM`
 
 v4.7.4 - 2026-11-29
 * Deprecated Simplerinvoicing Invoice 2.0.3.12, Simplerinvoicing 2.0 G-Account extension 1.0.12 and NLCIUS-CII 1.0.3.12

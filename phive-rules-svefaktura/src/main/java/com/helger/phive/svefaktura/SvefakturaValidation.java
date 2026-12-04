@@ -27,8 +27,6 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.xml.namespace.IIterableNamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -40,9 +38,6 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class SvefakturaValidation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-
   public static final String GROUP_ID = "se.sfti";
 
   public static final DVRCoordinate VID_SVEFAKTURA_10 = DVRHelper.createCoordinate (GROUP_ID, "svefaktura", "1.0");
@@ -95,7 +90,7 @@ public final class SvefakturaValidation
                  .addXSD (new ClassPathResource ("/external/schemas/1.0/maindoc/SFTI-BasicInvoice-1.0.xsd", _getCL ()))
                  .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource ("/external/schemas/1.0/svenfaktura-1.0-sch.xslt",
                                                                                       _getCL ()), NS_CTX,
-                                                               XSLT_SAXON,
+                                                               CXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
 

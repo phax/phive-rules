@@ -27,8 +27,6 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -39,9 +37,6 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class CIUS_PTValidation
 {
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "pt.gov.espap.cius-pt";
 
   // Version 2.0.0
@@ -101,7 +96,7 @@ public final class CIUS_PTValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_200,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -110,7 +105,7 @@ public final class CIUS_PTValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_200,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -125,7 +120,7 @@ public final class CIUS_PTValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_211,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -134,7 +129,7 @@ public final class CIUS_PTValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_211,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }

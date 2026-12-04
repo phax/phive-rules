@@ -33,9 +33,6 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
 /**
@@ -47,11 +44,6 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class PeppolValidationTaxData
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "org.peppol.taxdata";
 
   // AE
@@ -115,7 +107,7 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "ae/xslt/peppol-ae-tdd-1.0.0.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -128,7 +120,7 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "ae/xslt/peppol-ae-tdd-1.0.1.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -141,7 +133,7 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "ae/xslt/peppol-ae-tdd-1.0.2.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -154,7 +146,7 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "ae/xslt/peppol-ae-tdd-1.0.3.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -167,7 +159,7 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "ae/xslt/peppol-ae-tdd-1.0.4.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -180,7 +172,7 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "ae/xslt/peppol-ae-tdd-1.0.5.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -198,7 +190,7 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "om/1.0.0/peppol-om-tdd.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -211,7 +203,7 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "om/1.0.1/peppol-om-tdd.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -230,17 +222,17 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "sk/1.0.0/CEN-EN16931-UBL.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "sk/1.0.0/PEPPOL-EN16931-UBL.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "sk/1.0.0/Peppol-Slovak Republic-TDD.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -253,17 +245,17 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "sk/1.1.0/CEN-EN16931-UBL.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "sk/1.1.0/PEPPOL-EN16931-UBL.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "sk/1.1.0/Peppol-Slovak Republic-TDD.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -282,17 +274,17 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "vida/1.0.0/CEN-EN16931-UBL.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "vida/1.0.0/PEPPOL-EN16931-UBL.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "vida/1.0.0/Peppol-ViDA-TDD.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -305,17 +297,17 @@ public final class PeppolValidationTaxData
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "vida/1.1.0/CEN-EN16931-UBL.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "vida/1.1.0/PEPPOL-EN16931-UBL.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "vida/1.1.0/Peppol-ViDA-TDD.xslt",
                                                                                         _getCL ()), aNsCtx,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }

@@ -33,8 +33,6 @@ import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 
 /**
  * Serbian SEF (Sistem Elektronskih Faktura) SRBDT validation configuration. The rules implement the
@@ -51,9 +49,6 @@ import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 @Immutable
 public final class SRBDTValidation
 {
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "rs.gov.mfin.srbdt";
 
   // Version 1.0.0 referencing v1.3.8 of the EN rules
@@ -111,7 +106,7 @@ public final class SRBDTValidation
                    .displayNamePrefix ("Serbia SRBDT UBL Credit Note ")
                    .basedOn (aVESUBLCreditNote_1_3_8)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -119,7 +114,7 @@ public final class SRBDTValidation
                    .displayNamePrefix ("Serbia SRBDT UBL Invoice ")
                    .basedOn (aVESUBLInvoice_1_3_8)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }

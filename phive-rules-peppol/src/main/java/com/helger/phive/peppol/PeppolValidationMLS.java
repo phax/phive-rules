@@ -27,9 +27,6 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -41,11 +38,6 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class PeppolValidationMLS
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "org.peppol";
 
   public static final DVRCoordinate VID_OPENPEPPOL_MLS_V100 = DVRHelper.createCoordinate (GROUP_ID, "mls", "1.0.0");
@@ -79,7 +71,7 @@ public final class PeppolValidationMLS
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (BASE_PATH_SCH +
                                                                                                 "1.0.0/xslt/peppol-mls-1.0.0.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -94,7 +86,7 @@ public final class PeppolValidationMLS
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (BASE_PATH_SCH +
                                                                                                 "1.0.1/xslt/peppol-mls-1.0.1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }

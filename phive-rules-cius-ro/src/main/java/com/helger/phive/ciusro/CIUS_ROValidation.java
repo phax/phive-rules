@@ -34,9 +34,6 @@ import com.helger.phive.rules.shared.PhiveRulesInitializationException;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 
 /**
  * Generic CIUS-RO validation configuration
@@ -46,11 +43,6 @@ import com.helger.schematron.saxon.SaxonXsltProcessor;
 @Immutable
 public final class CIUS_ROValidation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "ro.gov.mfinante.cius-ro";
 
   // Version 1.0.3
@@ -150,7 +142,7 @@ public final class CIUS_ROValidation
                    .deprecated ()
                    .basedOn (aVESCN_1_3_7)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_103,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -159,7 +151,7 @@ public final class CIUS_ROValidation
                    .deprecated ()
                    .basedOn (aVESInv_1_3_7)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_103,
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -174,7 +166,7 @@ public final class CIUS_ROValidation
                    .deprecated ()
                    .basedOn (aVESCN_1_3_7)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_104,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -183,7 +175,7 @@ public final class CIUS_ROValidation
                    .deprecated ()
                    .basedOn (aVESInv_1_3_7)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_104,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -198,7 +190,7 @@ public final class CIUS_ROValidation
                    .deprecated ()
                    .basedOn (aVESCN_1_3_8)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_108,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -207,7 +199,7 @@ public final class CIUS_ROValidation
                    .deprecated ()
                    .basedOn (aVESInv_1_3_8)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_108,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -222,7 +214,7 @@ public final class CIUS_ROValidation
                    .notDeprecated ()
                    .basedOn (aVESCN_1_3_8)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_109,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -231,7 +223,7 @@ public final class CIUS_ROValidation
                    .notDeprecated ()
                    .basedOn (aVESInv_1_3_8)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_109,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }

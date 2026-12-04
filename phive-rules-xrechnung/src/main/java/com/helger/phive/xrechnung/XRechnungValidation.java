@@ -38,9 +38,6 @@ import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.schematron.CustomErrorDetails;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 
 /**
  * Generic XRechnung validation configuration. It is based on the EN16931 validation artefacts.
@@ -50,11 +47,6 @@ import com.helger.schematron.saxon.SaxonXsltProcessor;
 @Immutable
 public final class XRechnungValidation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "de.xrechnung";
   public static final String GROUP_ID_EXT = GROUP_ID + ".extension";
 
@@ -379,7 +371,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                   "1.2.0/XRechnung-CII-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -390,7 +382,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.0/XRechnung-UBL-validation-CreditNote.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -401,7 +393,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.0/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -416,7 +408,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                   "1.2.1/XRechnung-CII-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -427,7 +419,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.1/XRechnung-UBL-validation-CreditNote.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -438,7 +430,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.1/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -453,7 +445,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                   "1.2.2/XRechnung-CII-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -464,7 +456,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.2/XRechnung-UBL-validation-CreditNote.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -475,7 +467,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.2/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -496,7 +488,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                   "2.0.0/XRechnung-CII-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
 
@@ -508,7 +500,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "2.0.0/XRechnung-UBL-validation-CreditNote.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
 
@@ -520,7 +512,7 @@ public final class XRechnungValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "2.0.0/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -541,7 +533,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "2.0.1/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_SAXON,
+                                                                             CXsltProcessor.SAXON,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -560,7 +552,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.0.1/XRechnung-UBL-validation-CreditNote.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -579,7 +571,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.0.1/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -601,7 +593,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.0.1/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -625,7 +617,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "2.1.1/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_SAXON,
+                                                                             CXsltProcessor.SAXON,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -644,7 +636,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.1.1/XRechnung-UBL-validation-CreditNote.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -663,7 +655,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.1.1/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -684,7 +676,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.1.1/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -707,7 +699,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "2.2.0/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_SAXON,
+                                                                             CXsltProcessor.SAXON,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -731,7 +723,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "2.2.0/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_SAXON,
+                                                                             CXsltProcessor.SAXON,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -750,7 +742,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.2.0/XRechnung-UBL-validation-CreditNote.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -769,7 +761,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.2.0/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -794,7 +786,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.2.0/XRechnung-UBL-validation-Invoice.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -816,7 +808,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "2.3.1/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_PHOXTROT,
+                                                                             CXsltProcessor.PHOXTROT,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -837,7 +829,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "2.3.1/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_PHOXTROT,
+                                                                             CXsltProcessor.PHOXTROT,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -855,7 +847,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.3.1/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -873,7 +865,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.3.1/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -899,7 +891,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.3.1/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_PHOXTROT,
+                                                                           CXsltProcessor.PHOXTROT,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -922,7 +914,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "3.0.0/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_SAXON,
+                                                                             CXsltProcessor.SAXON,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -946,7 +938,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "3.0.0/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_SAXON,
+                                                                             CXsltProcessor.SAXON,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -963,7 +955,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.0/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -981,7 +973,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.0/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -1007,7 +999,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.0/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -1032,7 +1024,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "3.0.1/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_SAXON,
+                                                                             CXsltProcessor.SAXON,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -1059,7 +1051,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "3.0.1/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_SAXON,
+                                                                             CXsltProcessor.SAXON,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -1077,7 +1069,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.1/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -1095,7 +1087,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.1/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -1121,7 +1113,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.1/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -1148,7 +1140,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "3.0.2/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_PHOXTROT,
+                                                                             CXsltProcessor.PHOXTROT,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -1176,7 +1168,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
                                                                                                     "3.0.2/XRechnung-CII-validation.xslt",
                                                                                                     _getCL ()),
-                                                                             XSLT_PHOXTROT,
+                                                                             CXsltProcessor.PHOXTROT,
                                                                              null))
                      .registerInto (aRegistry);
       }
@@ -1196,7 +1188,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.2/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -1216,7 +1208,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.2/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }
@@ -1243,7 +1235,7 @@ public final class XRechnungValidation
                      .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.2/XRechnung-UBL-validation.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                      .registerInto (aRegistry);
       }

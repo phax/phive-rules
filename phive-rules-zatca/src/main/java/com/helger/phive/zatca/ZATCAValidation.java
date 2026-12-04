@@ -29,9 +29,6 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -43,12 +40,8 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class ZATCAValidation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
   /** The time zone for the current date in the rules (e.g. issue date not in the future) */
-  private static final ZoneId TIME_ZONE_SA = ZoneId.of ("Asia/Riyadh");
+  public static final ZoneId TIME_ZONE_SA = ZoneId.of ("Asia/Riyadh");
 
   public static final String GROUP_ID = "sa.zatca";
 
@@ -101,12 +94,12 @@ public final class ZATCAValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "CEN-EN16931-UBL.xsl",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          TIME_ZONE_SA))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "20210819_ZATCA_E-invoice_Validation_Rules.xsl",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          TIME_ZONE_SA))
                    .registerInto (aRegistry);
     }
@@ -122,12 +115,12 @@ public final class ZATCAValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "CEN-EN16931-UBL.xsl",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_SA))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "20210819_ZATCA_E-invoice_Validation_Rules.xsl",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          TIME_ZONE_SA))
                    .registerInto (aRegistry);
     }
@@ -143,12 +136,12 @@ public final class ZATCAValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "CEN-EN16931-UBL.xsl",
                                                                                                 _getCL ()),
-                                                                         XSLT_PHOXTROT,
+                                                                         CXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_SA))
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "20210819_ZATCA_E-invoice_Validation_Rules.xsl",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          TIME_ZONE_SA))
                    .registerInto (aRegistry);
     }

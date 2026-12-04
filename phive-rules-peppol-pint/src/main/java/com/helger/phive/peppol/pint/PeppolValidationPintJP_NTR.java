@@ -33,9 +33,6 @@ import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -47,11 +44,6 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class PeppolValidationPintJP_NTR
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = PeppolValidationPintJP.GROUP_ID + ".ntr";
 
   // 1.0.1
@@ -143,10 +135,10 @@ public final class PeppolValidationPintJP_NTR
                    .displayName ("Peppol PINT Japan Invoice for Non-tax Registered Businesses (UBL) 1.0.1")
                    .deprecated ()
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -154,10 +146,10 @@ public final class PeppolValidationPintJP_NTR
                    .displayName ("Peppol PINT Japan Credit Note for Non-tax Registered Businesses (UBL) 1.0.1")
                    .deprecated ()
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -176,10 +168,10 @@ public final class PeppolValidationPintJP_NTR
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -188,10 +180,10 @@ public final class PeppolValidationPintJP_NTR
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -210,10 +202,10 @@ public final class PeppolValidationPintJP_NTR
                    .deprecated ()
                    .validFrom (V1_1_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -222,10 +214,10 @@ public final class PeppolValidationPintJP_NTR
                    .deprecated ()
                    .validFrom (V1_1_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -244,10 +236,10 @@ public final class PeppolValidationPintJP_NTR
                    .deprecated ()
                    .validFrom (V1_1_2_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -256,10 +248,10 @@ public final class PeppolValidationPintJP_NTR
                    .deprecated ()
                    .validFrom (V1_1_2_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -278,10 +270,10 @@ public final class PeppolValidationPintJP_NTR
                    .notDeprecated ()
                    .validFrom (V1_1_3_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -290,10 +282,10 @@ public final class PeppolValidationPintJP_NTR
                    .notDeprecated ()
                    .validFrom (V1_1_3_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }

@@ -27,8 +27,6 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 
 /**
  * France PPF Flux 10 (e-reporting) validation configuration. Flux 10 uses a dedicated
@@ -41,9 +39,6 @@ import com.helger.schematron.saxon.SaxonXsltProcessor;
 @Immutable
 public final class FranceFlux10Validation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-
   public static final String GROUP_ID = "fr.ctc.flux10";
 
   // v1.0
@@ -86,7 +81,7 @@ public final class FranceFlux10Validation
                  .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix +
                                                                                       "1.0/xslt/PPF_Flux10_v1_0.xslt",
                                                                                       _getCL ()), null,
-                                                               XSLT_SAXON,
+                                                               CXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
 
@@ -99,7 +94,7 @@ public final class FranceFlux10Validation
                  .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix +
                                                                                       "1.1/xslt/PPF_Flux10_v1_1.xslt",
                                                                                       _getCL ()), null,
-                                                               XSLT_SAXON,
+                                                               CXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
   }

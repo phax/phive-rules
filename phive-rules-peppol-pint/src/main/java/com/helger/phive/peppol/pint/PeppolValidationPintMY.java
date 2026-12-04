@@ -34,9 +34,6 @@ import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -48,11 +45,6 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class PeppolValidationPintMY
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   public static final String GROUP_ID = "org.peppol.pint.my";
 
   // 1.0.0
@@ -185,7 +177,7 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .basedOn (aVESInv_1_0_1)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -194,7 +186,7 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .basedOn (aVESCN_1_0_1)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -204,7 +196,7 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .basedOn (aVESInv_1_0_1)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -213,7 +205,7 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .basedOn (aVESCN_1_0_1)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -240,10 +232,10 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -252,10 +244,10 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -265,10 +257,10 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -277,10 +269,10 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -307,10 +299,10 @@ public final class PeppolValidationPintMY
                    .notDeprecated ()
                    .validFrom (V1_2_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -319,10 +311,10 @@ public final class PeppolValidationPintMY
                    .notDeprecated ()
                    .validFrom (V1_2_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -332,10 +324,10 @@ public final class PeppolValidationPintMY
                    .notDeprecated ()
                    .validFrom (V1_2_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -344,10 +336,10 @@ public final class PeppolValidationPintMY
                    .notDeprecated ()
                    .validFrom (V1_2_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -374,10 +366,10 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .validFrom (V1_3_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -386,10 +378,10 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .validFrom (V1_3_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -399,10 +391,10 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .validFrom (V1_3_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -411,10 +403,10 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .validFrom (V1_3_0_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
-                                                                 XSLT_SAXON,
+                                                                 CXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -441,10 +433,10 @@ public final class PeppolValidationPintMY
                    .notDeprecated ()
                    .validFrom (V1_3_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -453,10 +445,10 @@ public final class PeppolValidationPintMY
                    .notDeprecated ()
                    .validFrom (V1_3_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -466,10 +458,10 @@ public final class PeppolValidationPintMY
                    .notDeprecated ()
                    .validFrom (V1_3_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -478,10 +470,10 @@ public final class PeppolValidationPintMY
                    .notDeprecated ()
                    .validFrom (V1_3_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
-                                                                 XSLT_PHOXTROT,
+                                                                 CXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }

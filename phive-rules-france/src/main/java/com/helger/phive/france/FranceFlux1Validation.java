@@ -28,8 +28,6 @@ import com.helger.phive.rules.shared.PhiveRulesCIIHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 
 /**
  * France PPF Flux 1 (e-invoicing &amp; e-reporting) validation configuration. Flux 1 is provided in
@@ -42,9 +40,6 @@ import com.helger.schematron.saxon.SaxonXsltProcessor;
 @Immutable
 public final class FranceFlux1Validation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-
   public static final String GROUP_ID = "fr.ctc.flux1";
 
   // v0.2
@@ -130,7 +125,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_DEMARRAGE_v0_2.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -142,7 +137,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_DEMARRAGE_v0_2.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -155,7 +150,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "PPF_Flux1_CII_1_8_DEMARRAGE_v0_2.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
 
@@ -168,7 +163,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_CIBLE_v0_2.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -179,7 +174,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_CIBLE_v0_2.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -192,7 +187,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "PPF_Flux1_CII_1_8_CIBLE_v0_2.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -210,7 +205,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_DEMARRAGE_v1_1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -222,7 +217,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_DEMARRAGE_v1_1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -235,7 +230,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "PPF_Flux1_CII_1_8_DEMARRAGE_v1_1.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
 
@@ -248,7 +243,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_CIBLE_v1_1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -259,7 +254,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_CIBLE_v1_1.xslt",
                                                                                                 _getCL ()),
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -272,7 +267,7 @@ public final class FranceFlux1Validation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "PPF_Flux1_CII_1_8_CIBLE_v1_1.xslt",
                                                                                                   _getCL ()),
-                                                                           XSLT_SAXON,
+                                                                           CXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
     }

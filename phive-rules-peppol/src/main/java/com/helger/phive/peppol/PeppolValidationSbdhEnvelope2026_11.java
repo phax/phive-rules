@@ -36,7 +36,6 @@ import com.helger.phive.xml.schematron.ValidationExecutorSchematronBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.xsd.ValidationExecutorXSD;
 import com.helger.sbdh.CSBDH;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl21.UBL21NamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
@@ -163,7 +162,7 @@ public final class PeppolValidationSbdhEnvelope2026_11
                                                                                                                             "PeppolBIS-Envelope-Rules.xslt",
                                                                                                                             _getCL ()))
                                                                                            .namespaceContext (aNSCtx)
-                                                                                           .xsltProcessor (new PhoxtrotXsltProcessor ())
+                                                                                           .xsltProcessor (CXsltProcessor.PHOXTROT)
                                                                                            .prerequisiteXPath (sCustomizationID +
                                                                                                                " = 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0' or " +
                                                                                                                sCustomizationID +

@@ -33,8 +33,6 @@ import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.xsds.xmldsig.CXMLDSig;
 
 /**
@@ -46,9 +44,6 @@ import com.helger.xsds.xmldsig.CXMLDSig;
 @Immutable
 public final class HReRacunValidation
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-
   public static final String GROUP_ID = "hr.gov.porezna.eracun";
 
   // Version 1.0.0
@@ -150,7 +145,7 @@ public final class HReRacunValidation
                    .deprecated ()
                    .basedOn (aVESCN_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -159,7 +154,7 @@ public final class HReRacunValidation
                    .deprecated ()
                    .basedOn (aVESInv_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -174,7 +169,7 @@ public final class HReRacunValidation
                    .deprecated ()
                    .basedOn (aVESCN_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -183,7 +178,7 @@ public final class HReRacunValidation
                    .deprecated ()
                    .basedOn (aVESInv_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -198,7 +193,7 @@ public final class HReRacunValidation
                    .deprecated ()
                    .basedOn (aVESCN_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -207,7 +202,7 @@ public final class HReRacunValidation
                    .deprecated ()
                    .basedOn (aVESInv_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -222,7 +217,7 @@ public final class HReRacunValidation
                    .notDeprecated ()
                    .basedOn (aVESCN_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -231,7 +226,7 @@ public final class HReRacunValidation
                    .notDeprecated ()
                    .basedOn (aVESInv_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -246,7 +241,7 @@ public final class HReRacunValidation
                    .notDeprecated ()
                    .basedOn (aVESCN_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -255,7 +250,7 @@ public final class HReRacunValidation
                    .notDeprecated ()
                    .basedOn (aVESInv_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         XSLT_SAXON,
+                                                                         CXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }

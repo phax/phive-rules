@@ -29,9 +29,6 @@ import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
-import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
-import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -42,11 +39,6 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class PeppolItalyValidation3_2_1
 {
-  /** The XSLT processor for rules that are executed faster with Saxon */
-  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
-  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
-  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
-
   // Standard resources
   public static final String VERSION_STR = "3.2.1";
 
@@ -102,7 +94,7 @@ public final class PeppolItalyValidation3_2_1
                  .addSchematron (PhiveRulesHelper.createXslt2 (DESPATCH_ADVICE,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.despatchAdvice ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               XSLT_PHOXTROT,
+                                                               CXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -113,7 +105,7 @@ public final class PeppolItalyValidation3_2_1
                  .addSchematron (PhiveRulesHelper.createXslt2 (INVOICE,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.invoice ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               XSLT_PHOXTROT,
+                                                               CXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -124,7 +116,7 @@ public final class PeppolItalyValidation3_2_1
                  .addSchematron (PhiveRulesHelper.createXslt2 (INVOICE,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.creditNote ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               XSLT_PHOXTROT,
+                                                               CXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -135,7 +127,7 @@ public final class PeppolItalyValidation3_2_1
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.order ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               XSLT_SAXON,
+                                                               CXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -146,7 +138,7 @@ public final class PeppolItalyValidation3_2_1
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER_AGREEMENT,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               XSLT_SAXON,
+                                                               CXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -157,7 +149,7 @@ public final class PeppolItalyValidation3_2_1
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER_RESPONSE,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               XSLT_PHOXTROT,
+                                                               CXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
   }
