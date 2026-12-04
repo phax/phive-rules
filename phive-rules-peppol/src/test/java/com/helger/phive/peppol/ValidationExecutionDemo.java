@@ -24,7 +24,6 @@ import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.phive.api.execute.ValidationExecutionManager;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.result.ValidationResultList;
-import com.helger.phive.api.validity.IValidityDeterminator;
 import com.helger.phive.peppol.mock.CTestFiles;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.source.ValidationSourceXML;
@@ -52,8 +51,7 @@ public final class ValidationExecutionDemo
     final IValidationSourceXML aSource = ValidationSourceXML.create (sSystemID, aXMLDoc);
 
     // Perform the execution
-    final ValidationResultList aErrors = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                                                       aExecutors,
+    final ValidationResultList aErrors = ValidationExecutionManager.executeValidation (aExecutors,
                                                                                        aSource);
     if (aErrors.containsNoError ())
     {

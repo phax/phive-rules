@@ -25,11 +25,11 @@ import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.phive.api.execute.ValidationContext;
 import com.helger.phive.api.execute.ValidationExecutionManager;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.mock.PhiveTestFile;
 import com.helger.phive.api.result.ValidationResultList;
-import com.helger.phive.api.validity.IValidityDeterminator;
 import com.helger.phive.simplerinvoicing.mock.CTestFiles;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.source.ValidationSourceXML;
@@ -55,17 +55,16 @@ public final class ValidationExecutionManagerFuncTest
         LOGGER.info ("Validating " +
                      aTestFile.getResource ().getPath () +
                      " against " +
-                     aExecutors.executors ().size () +
+                     aExecutors.size () +
                      " validation layers using " +
                      aTestFile.getVESID ().getAsSingleID () +
                      " - expecting success");
 
         // Read as desired type
         final IValidationSourceXML aSource = ValidationSourceXML.create (aTestFile.getResource ());
-        final ValidationResultList aValidationResultList = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                                                                         aExecutors,
+        final ValidationResultList aValidationResultList = ValidationExecutionManager.executeValidation (aExecutors,
                                                                                                          aSource,
-                                                                                                         Locale.US);
+                                                                                                         ValidationContext.createDefault (Locale.US));
         aValidationResultList.getAllErrors ()
                              .forEach (x -> LOGGER.info ("  " + x.getErrorLevel () + " " + x.getAsString (Locale.US)));
         assertTrue (aValidationResultList.getAllErrors ().toString (), aValidationResultList.containsNoError ());
@@ -84,17 +83,16 @@ public final class ValidationExecutionManagerFuncTest
         LOGGER.info ("Validating " +
                      aTestFile.getResource ().getPath () +
                      " against " +
-                     aExecutors.executors ().size () +
+                     aExecutors.size () +
                      " validation layers using " +
                      aTestFile.getVESID ().getAsSingleID () +
                      " - expecting error");
 
         // Read as desired type
         final IValidationSourceXML aSource = ValidationSourceXML.create (aTestFile.getResource ());
-        final ValidationResultList aValidationResultList = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                                                                         aExecutors,
+        final ValidationResultList aValidationResultList = ValidationExecutionManager.executeValidation (aExecutors,
                                                                                                          aSource,
-                                                                                                         Locale.US);
+                                                                                                         ValidationContext.createDefault (Locale.US));
         aValidationResultList.getAllFailures ()
                              .forEach (x -> LOGGER.info ("  " + x.getErrorLevel () + " " + x.getAsString (Locale.US)));
         assertTrue (aValidationResultList.containsAtLeastOneError ());

@@ -32,7 +32,6 @@ import com.helger.io.file.SimpleFileIO;
 import com.helger.phive.api.execute.ValidationExecutionManager;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.result.ValidationResultList;
-import com.helger.phive.api.validity.IValidityDeterminator;
 import com.helger.phive.peppol.mock.CTestFiles;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.source.ValidationSourceXML;
@@ -76,8 +75,7 @@ public final class PeppolValidationP0112Test
   {
     final IValidationExecutorSet <IValidationSourceXML> aVES = CTestFiles.VES_REGISTRY.getOfID (aVESID);
     assertNotNull (aVES);
-    final ValidationResultList aResults = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                                                        aVES,
+    final ValidationResultList aResults = ValidationExecutionManager.executeValidation (aVES,
                                                                                         ValidationSourceXML.create (null,
                                                                                                                     DOMReader.readXMLDOM (sXML)));
     final ErrorList aErrors = aResults.getAllErrors ();

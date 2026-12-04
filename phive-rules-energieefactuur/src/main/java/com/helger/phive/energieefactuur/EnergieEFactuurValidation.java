@@ -16,10 +16,6 @@
  */
 package com.helger.phive.energieefactuur;
 
-import javax.xml.xpath.XPath;
-import javax.xml.xpath.XPathExpression;
-import javax.xml.xpath.XPathFactory;
-
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
@@ -36,13 +32,13 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.simplerinvoicing.SimplerInvoicingValidation;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
+import com.helger.phive.xml.partial.PartialContext;
+import com.helger.phive.xml.partial.ValidationExecutorPartial;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.phive.xml.xsd.ValidationExecutorXSDPartial;
-import com.helger.phive.xml.xsd.XSDPartialContext;
+import com.helger.phive.xml.xsd.ValidationExecutorXSD;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl21.UBL21NamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
-import com.helger.xml.xpath.XPathHelper;
 
 /**
  * Energie e-Factuur validation configuration
@@ -121,46 +117,42 @@ public final class EnergieEFactuurValidation
 
     final IValidationExecutorSet <IValidationSourceXML> aSI11 = PhiveRulesHelper.requireVESID (aRegistry,
                                                                                                SimplerInvoicingValidation.VID_SI_INVOICE_V11);
-    assert 2 == aSI11.executors ().size ();
+    assert 2 == aSI11.size ();
 
     final IValidationExecutorSet <IValidationSourceXML> aSI12 = PhiveRulesHelper.requireVESID (aRegistry,
                                                                                                SimplerInvoicingValidation.VID_SI_INVOICE_V12);
-    assert 2 == aSI12.executors ().size ();
+    assert 2 == aSI12.size ();
 
     final IValidationExecutorSet <IValidationSourceXML> aSI20 = PhiveRulesHelper.requireVESID (aRegistry,
                                                                                                SimplerInvoicingValidation.VID_SI_INVOICE_V20);
-    assert 2 == aSI20.executors ().size ();
+    assert 2 == aSI20.size ();
 
     final IValidationExecutorSet <IValidationSourceXML> aSI2035 = PhiveRulesHelper.requireVESID (aRegistry,
                                                                                                  SimplerInvoicingValidation.VID_SI_INVOICE_V2035);
-    assert 2 == aSI2035.executors ().size ();
+    assert 2 == aSI2035.size ();
 
     {
-      // Create XPathExpression for extension validation
-      final XPathFactory aXF = XPathHelper.createXPathFactorySaxonFirst ();
-      final XPath aXP = aXF.newXPath ();
+      // XPath for extension validation
       final MapBasedNamespaceContext aNsCtx = UBL21NamespaceContext.getInstance ().getClone ();
       aNsCtx.addMapping ("ubl", sUBL21InvoiceNamespaceURI);
       aNsCtx.addMapping ("eef1", EEF_EXT_NS_1_0_0);
-      aXP.setNamespaceContext (aNsCtx);
 
-      final XPathExpression aXE100 = XPathHelper.createNewXPathExpression (aXP,
-                                                                           "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
-                                                                                "/eef1:UtilityConsumptionPoint");
+      final String sXPath100 = "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
+                               "/eef1:UtilityConsumptionPoint";
 
       final ICommonsList <ClassPathResource> aPartialXSDs = UBL21Marshaller.getAllBaseXSDs ();
       aPartialXSDs.add (new ClassPathResource ("/external/schemas/energieefactuur/SEeF_UBLExtension_v1.0.0.xsd",
                                                _getCL ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
-      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI11.executors ());
+      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI11.getAllExecutors ());
       // Add the Partial XSD in the middle
       aNewList.add (1,
-                    ValidationExecutorXSDPartial.create (aPartialXSDs,
-                                                         XSDPartialContext.builder ()
-                                                                          .xpathExpression (aXE100)
-                                                                          .exactNodeCount (1)
-                                                                          .build ()));
+                    ValidationExecutorPartial.create (ValidationExecutorXSD.create (aPartialXSDs),
+                                                      PartialContext.builder ()
+                                                                    .xpath (sXPath100, aNsCtx)
+                                                                    .exactNodeCount (1)
+                                                                    .build ()));
 
       VesXmlBuilder.builder ()
                    .vesID (VID_ENERGIE_EFACTUUR_1_0_0)
@@ -171,31 +163,27 @@ public final class EnergieEFactuurValidation
     }
 
     {
-      // Create XPathExpression for extension validation
-      final XPathFactory aXF = XPathHelper.createXPathFactorySaxonFirst ();
-      final XPath aXP = aXF.newXPath ();
+      // XPath for extension validation
       final MapBasedNamespaceContext aNsCtx = UBL21NamespaceContext.getInstance ().getClone ();
       aNsCtx.addMapping ("ubl", sUBL21InvoiceNamespaceURI);
       aNsCtx.addMapping ("eef101", EEF_EXT_NS_1_0_1);
-      aXP.setNamespaceContext (aNsCtx);
 
-      final XPathExpression aXE101 = XPathHelper.createNewXPathExpression (aXP,
-                                                                           "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
-                                                                                "/eef101:SEEFExtensionWrapper");
+      final String sXPath101 = "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
+                               "/eef101:SEEFExtensionWrapper";
 
       final ICommonsList <ClassPathResource> aPartialXSDs = UBL21Marshaller.getAllBaseXSDs ();
       aPartialXSDs.add (new ClassPathResource ("/external/schemas/energieefactuur/SEeF_UBLExtension_v1.0.1.xsd",
                                                _getCL ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
-      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI11.executors ());
+      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI11.getAllExecutors ());
       // Add the Partial XSD in the middle
       aNewList.add (1,
-                    ValidationExecutorXSDPartial.create (aPartialXSDs,
-                                                         XSDPartialContext.builder ()
-                                                                          .xpathExpression (aXE101)
-                                                                          .exactNodeCount (1)
-                                                                          .build ()));
+                    ValidationExecutorPartial.create (ValidationExecutorXSD.create (aPartialXSDs),
+                                                      PartialContext.builder ()
+                                                                    .xpath (sXPath101, aNsCtx)
+                                                                    .exactNodeCount (1)
+                                                                    .build ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
       VesXmlBuilder.builder ()
@@ -208,31 +196,27 @@ public final class EnergieEFactuurValidation
 
     {
 
-      // Create XPathExpression for extension validation
-      final XPathFactory aXF = XPathHelper.createXPathFactorySaxonFirst ();
-      final XPath aXP = aXF.newXPath ();
+      // XPath for extension validation
       final MapBasedNamespaceContext aNsCtx = UBL21NamespaceContext.getInstance ().getClone ();
       aNsCtx.addMapping ("ubl", sUBL21InvoiceNamespaceURI);
       aNsCtx.addMapping ("eef2", EEF_EXT_NS_2_0_0);
-      aXP.setNamespaceContext (aNsCtx);
 
-      final XPathExpression aXE200 = XPathHelper.createNewXPathExpression (aXP,
-                                                                           "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
-                                                                                "/eef2:SEEFExtensionWrapper");
+      final String sXPath200 = "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
+                               "/eef2:SEEFExtensionWrapper";
 
       final ICommonsList <ClassPathResource> aPartialXSDs = UBL21Marshaller.getAllBaseXSDs ();
       aPartialXSDs.add (new ClassPathResource ("/external/schemas/energieefactuur/SEeF_UBLExtension_v2.0.0.xsd",
                                                _getCL ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
-      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI12.executors ());
+      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI12.getAllExecutors ());
       // Add the Partial XSD in the middle
       aNewList.add (1,
-                    ValidationExecutorXSDPartial.create (aPartialXSDs,
-                                                         XSDPartialContext.builder ()
-                                                                          .xpathExpression (aXE200)
-                                                                          .exactNodeCount (1)
-                                                                          .build ()));
+                    ValidationExecutorPartial.create (ValidationExecutorXSD.create (aPartialXSDs),
+                                                      PartialContext.builder ()
+                                                                    .xpath (sXPath200, aNsCtx)
+                                                                    .exactNodeCount (1)
+                                                                    .build ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
       VesXmlBuilder.builder ()
@@ -245,31 +229,27 @@ public final class EnergieEFactuurValidation
 
     {
 
-      // Create XPathExpression for extension validation
-      final XPathFactory aXF = XPathHelper.createXPathFactorySaxonFirst ();
-      final XPath aXP = aXF.newXPath ();
+      // XPath for extension validation
       final MapBasedNamespaceContext aNsCtx = UBL21NamespaceContext.getInstance ().getClone ();
       aNsCtx.addMapping ("ubl", sUBL21InvoiceNamespaceURI);
       aNsCtx.addMapping ("eef3", EEF_EXT_NS_3_0_0);
-      aXP.setNamespaceContext (aNsCtx);
 
-      final XPathExpression aXE300 = XPathHelper.createNewXPathExpression (aXP,
-                                                                           "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
-                                                                                "/eef3:SEEFExtensionWrapper");
+      final String sXPath300 = "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
+                               "/eef3:SEEFExtensionWrapper";
 
       final ICommonsList <ClassPathResource> aPartialXSDs = UBL21Marshaller.getAllBaseXSDs ();
       aPartialXSDs.add (new ClassPathResource ("/external/schemas/energieefactuur/SEeF_UBLExtension_v3.0.0.xsd",
                                                _getCL ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
-      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI20.executors ());
+      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI20.getAllExecutors ());
       // Add the Partial XSD in the middle
       aNewList.add (1,
-                    ValidationExecutorXSDPartial.create (aPartialXSDs,
-                                                         XSDPartialContext.builder ()
-                                                                          .xpathExpression (aXE300)
-                                                                          .exactNodeCount (1)
-                                                                          .build ()));
+                    ValidationExecutorPartial.create (ValidationExecutorXSD.create (aPartialXSDs),
+                                                      PartialContext.builder ()
+                                                                    .xpath (sXPath300, aNsCtx)
+                                                                    .exactNodeCount (1)
+                                                                    .build ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
       VesXmlBuilder.builder ()
@@ -281,31 +261,27 @@ public final class EnergieEFactuurValidation
     }
 
     {
-      // Create XPathExpression for extension validation
-      final XPathFactory aXF = XPathHelper.createXPathFactorySaxonFirst ();
-      final XPath aXP = aXF.newXPath ();
+      // XPath for extension validation
       final MapBasedNamespaceContext aNsCtx = UBL21NamespaceContext.getInstance ().getClone ();
       aNsCtx.addMapping ("ubl", sUBL21InvoiceNamespaceURI);
       aNsCtx.addMapping ("eef31", EEF_EXT_NS_3_1_0);
-      aXP.setNamespaceContext (aNsCtx);
 
-      final XPathExpression aXE310 = XPathHelper.createNewXPathExpression (aXP,
-                                                                           "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
-                                                                                "/eef31:SEEFExtensionWrapper");
+      final String sXPath310 = "/ubl:Invoice/cec:UBLExtensions/cec:UBLExtension/cec:ExtensionContent" +
+                               "/eef31:SEEFExtensionWrapper";
 
       final ICommonsList <ClassPathResource> aPartialXSDs = UBL21Marshaller.getAllBaseXSDs ();
       aPartialXSDs.add (new ClassPathResource ("/external/schemas/energieefactuur/SEeF_UBLExtension_v3.1.0.xsd",
                                                _getCL ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
-      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI2035.executors ());
+      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aNewList = new CommonsArrayList <> (aSI2035.getAllExecutors ());
       // Add the Partial XSD in the middle
       aNewList.add (1,
-                    ValidationExecutorXSDPartial.create (aPartialXSDs,
-                                                         XSDPartialContext.builder ()
-                                                                          .xpathExpression (aXE310)
-                                                                          .exactNodeCount (1)
-                                                                          .build ()));
+                    ValidationExecutorPartial.create (ValidationExecutorXSD.create (aPartialXSDs),
+                                                      PartialContext.builder ()
+                                                                    .xpath (sXPath310, aNsCtx)
+                                                                    .exactNodeCount (1)
+                                                                    .build ()));
 
       // Same Schematrons as SimplerInvoicing - and same classloader!
       VesXmlBuilder.builder ()

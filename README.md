@@ -2,7 +2,7 @@
 
 <!-- ph-badge-start -->
 [![Sonatype Central](https://maven-badges.sml.io/sonatype-central/com.helger.phive.rules/phive-rules-parent-pom/badge.svg)](https://maven-badges.sml.io/sonatype-central/com.helger.phive.rules/phive-rules-parent-pom/)
-[![javadoc](https://javadoc.io/badge2/com.helger.phive.rules/phive-rules-api/javadoc.svg)](https://javadoc.io/doc/com.helger.phive.rules/phive-rules-api)
+[![javadoc](https://javadoc.io/badge2/com.helger.phive.rules/phive-rules-en16931/javadoc.svg)](https://javadoc.io/doc/com.helger.phive.rules/phive-rules-en16931)
 
 > If this project saved you some time or made your day a little easier, a star would mean a lot — it helps others find it too.
 <!-- ph-badge-end -->
@@ -34,7 +34,6 @@ Their Maven and VES coordinates are unchanged.
 
 This project is divided into sub-projects each keeping tracking of one document type set:
 * phive-rules-bom - a Maven Bill of Materials (BOM) that manages the versions of all phive-rules artefacts (since v4.7.0)
-* phive-rules-api - Shared UBL/CII helper classes; depends on `phive-rules-foundation-api` (from [phive-rules-foundations](https://github.com/phax/phive-rules-foundations)) which provides the validation rules registration SPI and the core helpers
 * phive-rules-cius-dk - Validation rules for the Danish Peppol CIUS (since v4.5.7)
 * phive-rules-cius-pt - Validation rules for the Portuguese EN 16931 CIUS (since v1.0.11)
 * phive-rules-cius-ro - Validation rules for the Romanian EN 16931 CIUS (since v2.1.14)
@@ -291,6 +290,13 @@ As OpenPeppol is only changing the "micro" version part (3.0.x), whereas I start
 I hope that with the introduction of PINT, the versioning problem will be solved.
 
 # News and noteworthy
+
+v5.0.0 - work in progress
+* Java 21 is now the minimum requirement
+* Updated to phive 13.0.0, ph-schematron 11.2.0, phive-rules-shared 2.0.0 and phive-rules-foundations 6.0.0
+  * See the [phive migration guide](https://github.com/phax/phive#migration-from-v12-to-v13) for the API changes visible to users of these rules (e.g. `ValidationContext`, `ValidationExecutorPartial`)
+* Removed the deprecated module `phive-rules-api` - use `phive-rules-shared` instead
+* The Peppol BIS Envelope Rules of the SBDH envelope VES (`org.peppol.bis3.sbdh-envelope`) are created with an explicit namespace context, as the phive 13 copy constructor of `ValidationExecutorSchematronBuilder` dropped it and the rules were never applied
 
 v4.7.4 - 2026-11-29
 * Deprecated Simplerinvoicing Invoice 2.0.3.12, Simplerinvoicing 2.0 G-Account extension 1.0.12 and NLCIUS-CII 1.0.3.12

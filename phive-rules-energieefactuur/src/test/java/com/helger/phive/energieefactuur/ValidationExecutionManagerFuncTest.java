@@ -27,11 +27,11 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.base.string.StringImplode;
 import com.helger.diagnostics.error.IError;
+import com.helger.phive.api.execute.ValidationContext;
 import com.helger.phive.api.execute.ValidationExecutionManager;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.mock.PhiveTestFile;
 import com.helger.phive.api.result.ValidationResultList;
-import com.helger.phive.api.validity.IValidityDeterminator;
 import com.helger.phive.energieefactuur.mock.CTestFiles;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.source.ValidationSourceXML;
@@ -56,16 +56,15 @@ public final class ValidationExecutionManagerFuncTest
       LOGGER.info ("Validating " +
                    aTestFile.getResource ().getPath () +
                    " against " +
-                   aExecutors.executors ().size () +
+                   aExecutors.size () +
                    " validation layers using " +
                    aTestFile.getVESID ().getAsSingleID ());
 
       // Read as desired type
       final IValidationSourceXML aSource = ValidationSourceXML.create (aTestFile.getResource ());
-      final ValidationResultList aErrors = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                                                         aExecutors,
+      final ValidationResultList aErrors = ValidationExecutionManager.executeValidation (aExecutors,
                                                                                          aSource,
-                                                                                         Locale.US);
+                                                                                         ValidationContext.createDefault (Locale.US));
       if (aTestFile.isGoodCase ())
         assertTrue (aErrors.getAllCount (IError::isError) +
                     " error(s):\n" +

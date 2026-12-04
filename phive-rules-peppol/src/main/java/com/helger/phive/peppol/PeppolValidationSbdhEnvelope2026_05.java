@@ -16,8 +16,6 @@
  */
 package com.helger.phive.peppol;
 
-import javax.xml.xpath.XPath;
-
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
@@ -30,16 +28,17 @@ import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
+import com.helger.phive.xml.partial.PartialContext;
+import com.helger.phive.xml.partial.ValidationExecutorPartial;
+import com.helger.phive.xml.schematron.SchematronNamespaceBeautifier;
 import com.helger.phive.xml.schematron.ValidationExecutorSchematron;
 import com.helger.phive.xml.schematron.ValidationExecutorSchematronBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.phive.xml.xsd.ValidationExecutorXSDPartial;
-import com.helger.phive.xml.xsd.XSDPartialContext;
+import com.helger.phive.xml.xsd.ValidationExecutorXSD;
 import com.helger.sbdh.CSBDH;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl21.UBL21NamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
-import com.helger.xml.xpath.XPathHelper;
 
 /**
  * Peppol BIS Billing and Self-Billing documents enveloped in a Peppol Business Message Envelope
@@ -104,7 +103,7 @@ public final class PeppolValidationSbdhEnvelope2026_05
   }
 
   private static void _register (@NonNull final IValidationExecutorSetRegistry <IValidationSourceXML> aRegistry,
-                                 @NonNull final XPath aXP,
+                                 @NonNull final MapBasedNamespaceContext aNSCtx,
                                  @NonNull final ValidationExecutorSchematron aEnvelopeRules,
                                  @NonNull final DVRCoordinate aVESID,
                                  @NonNull @Nonempty final String sDisplayName,
@@ -117,18 +116,18 @@ public final class PeppolValidationSbdhEnvelope2026_05
                  .notDeprecated ()
                  .validFrom (PeppolValidation2026_05.VALID_PER_UTC)
                  // The SBDH header must be present - this is what makes an unwrapped document fail
-                 .addExecutorsManually (new CommonsArrayList <> (ValidationExecutorXSDPartial.create (CSBDH.SBDH_XSDS,
-                                                                                                      XSDPartialContext.builder ()
-                                                                                                                       .xpathExpression (aXP,
-                                                                                                                                         "/sh:StandardBusinessDocument/sh:StandardBusinessDocumentHeader")
-                                                                                                                       .exactNodeCount (1)
-                                                                                                                       .build ())))
+                 .addExecutorsManually (new CommonsArrayList <> (ValidationExecutorPartial.create (ValidationExecutorXSD.create (CSBDH.SBDH_XSDS),
+                                                                                                   PartialContext.builder ()
+                                                                                                                 .xpath ("/sh:StandardBusinessDocument/sh:StandardBusinessDocumentHeader",
+                                                                                                                         aNSCtx)
+                                                                                                                 .exactNodeCount (1)
+                                                                                                                 .build ())))
                  // Envelope Schematron
                  .addSchematron (aEnvelopeRules)
                  // The business document is validated with the existing BIS VES
                  .addPartialVES (PhiveRulesHelper.requireVESID (aRegistry, aBaseVESID),
-                                 XSDPartialContext.builder ()
-                                                  .xpathExpression (aXP, sPayloadXPath)
+                                 PartialContext.builder ()
+                                               .xpath (sPayloadXPath, aNSCtx)
                                                   .exactNodeCount (1)
                                                   .build (),
                                  null)
@@ -153,44 +152,43 @@ public final class PeppolValidationSbdhEnvelope2026_05
     aNSCtx.addMapping ("ubl", UBL21Marshaller.invoice ().getRootElementNamespaceURI ());
     aNSCtx.addMapping ("cn", UBL21Marshaller.creditNote ().getRootElementNamespaceURI ());
 
-    final XPath aXP = XPathHelper.createXPathFactorySaxonFirst ().newXPath ();
-    aXP.setNamespaceContext (aNSCtx);
-
     // The envelope rules only apply to BIS Billing and Self-Billing documents (the Schematron
     // itself additionally checks the ProfileID)
     final String sCustomizationID = "normalize-space(/sh:StandardBusinessDocument/*/cbc:CustomizationID)";
-    final ValidationExecutorSchematron aEnvelopeRules = new ValidationExecutorSchematronBuilder (PhiveRulesHelper.createXSLT (new ClassPathResource (PREFIX_XSLT +
-                                                                                                                                                     "PeppolBIS-Envelope-Rules.xslt",
-                                                                                                                                                     _getCL ()),
-                                                                                                                              aNSCtx)).prerequisiteXPath (sCustomizationID +
-                                                                                                                                                          " = 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0' or " +
-                                                                                                                                                          sCustomizationID +
-                                                                                                                                                          " = 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:selfbilling:3.0'")
-                                                                                                                                      .build ();
+    SchematronNamespaceBeautifier.addMappings (aNSCtx);
+    final ValidationExecutorSchematron aEnvelopeRules = ValidationExecutorSchematronBuilder.xslt2 (new ClassPathResource (PREFIX_XSLT +
+                                                                                                                            "PeppolBIS-Envelope-Rules.xslt",
+                                                                                                                            _getCL ()))
+                                                                                           .namespaceContext (aNSCtx)
+                                                                                           .prerequisiteXPath (sCustomizationID +
+                                                                                                               " = 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0' or " +
+                                                                                                               sCustomizationID +
+                                                                                                               " = 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:selfbilling:3.0'")
+                                                                                           .build ();
 
     _register (aRegistry,
-               aXP,
+               aNSCtx,
                aEnvelopeRules,
                VID_SBDH_INVOICE,
                "OpenPeppol UBL Invoice in SBDH",
                PeppolValidation2026_05.VID_OPENPEPPOL_INVOICE_UBL_V3,
                "/sh:StandardBusinessDocument/ubl:Invoice");
     _register (aRegistry,
-               aXP,
+               aNSCtx,
                aEnvelopeRules,
                VID_SBDH_CREDIT_NOTE,
                "OpenPeppol UBL Credit Note in SBDH",
                PeppolValidation2026_05.VID_OPENPEPPOL_CREDIT_NOTE_UBL_V3,
                "/sh:StandardBusinessDocument/cn:CreditNote");
     _register (aRegistry,
-               aXP,
+               aNSCtx,
                aEnvelopeRules,
                VID_SBDH_INVOICE_SELF_BILLING,
                "OpenPeppol UBL Invoice Self-Billing in SBDH",
                PeppolValidation2026_05.VID_OPENPEPPOL_INVOICE_SELF_BILLING_UBL_V3,
                "/sh:StandardBusinessDocument/ubl:Invoice");
     _register (aRegistry,
-               aXP,
+               aNSCtx,
                aEnvelopeRules,
                VID_SBDH_CREDIT_NOTE_SELF_BILLING,
                "OpenPeppol UBL Credit Note Self-Billing in SBDH",

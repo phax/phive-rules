@@ -16,7 +16,6 @@
  */
 package com.helger.phive.singapore;
 
-import javax.xml.xpath.XPath;
 
 import org.jspecify.annotations.NonNull;
 
@@ -31,14 +30,14 @@ import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
+import com.helger.phive.xml.partial.PartialContext;
+import com.helger.phive.xml.partial.ValidationExecutorPartial;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.phive.xml.xsd.ValidationExecutorXSDPartial;
-import com.helger.phive.xml.xsd.XSDPartialContext;
+import com.helger.phive.xml.xsd.ValidationExecutorXSD;
 import com.helger.sbdh.CSBDH;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl21.UBL21NamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
-import com.helger.xml.xpath.XPathHelper;
 
 /**
  * Singapore IRAS GST InvoiceNow validation configuration.
@@ -56,7 +55,7 @@ import com.helger.xml.xpath.XPathHelper;
  * <code>StandardBusinessDocument</code> declares a single <code>xs:any</code>. The XML Schema layer
  * is therefore not applied to the envelope as a whole, but to its parts: the SBDH header and every
  * contained Invoice and Credit Note is validated separately via
- * {@link ValidationExecutorXSDPartial}. That covers bulk submissions, needs no modified schema, and
+ * {@link ValidationExecutorPartial}. That covers bulk submissions, needs no modified schema, and
  * additionally rejects an unwrapped UBL document, on which the Schematron alone would report
  * nothing at all.
  *
@@ -102,32 +101,29 @@ public final class SingaporeIRASValidation
     aNSCtx.addMapping ("ubl", UBL21Marshaller.invoice ().getRootElementNamespaceURI ());
     aNSCtx.addMapping ("cn", UBL21Marshaller.creditNote ().getRootElementNamespaceURI ());
 
-    final XPath aXP = XPathHelper.createXPathFactorySaxonFirst ().newXPath ();
-    aXP.setNamespaceContext (aNSCtx);
-
     // 2026.9.8
     {
       final String sPrefix = "/external/schematron/invoicenow-gst/2026.9.8/xslt/";
 
       final ICommonsList <IValidationExecutor <IValidationSourceXML>> aExecutors = new CommonsArrayList <> ();
       // The envelope must be present - this is what makes an unwrapped UBL document fail
-      aExecutors.add (ValidationExecutorXSDPartial.create (new CommonsArrayList <> (CSBDH.SBDH_XSDS),
-                                                           XSDPartialContext.builder ()
-                                                                            .xpathExpression (aXP,
-                                                                                              "/sh:StandardBusinessDocument/sh:StandardBusinessDocumentHeader")
-                                                                            .exactNodeCount (1)
-                                                                            .build ()));
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (new CommonsArrayList <> (CSBDH.SBDH_XSDS)),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/sh:StandardBusinessDocumentHeader",
+                                                                              aNSCtx)
+                                                                      .exactNodeCount (1)
+                                                                      .build ()));
       // Every contained payload is validated on its own, so a bulk submission works
-      aExecutors.add (ValidationExecutorXSDPartial.create (UBL21Marshaller.getAllInvoiceXSDs (),
-                                                           XSDPartialContext.builder ()
-                                                                            .xpathExpression (aXP,
-                                                                                              "/sh:StandardBusinessDocument/ubl:Invoice")
-                                                                            .build ()));
-      aExecutors.add (ValidationExecutorXSDPartial.create (UBL21Marshaller.getAllCreditNoteXSDs (),
-                                                           XSDPartialContext.builder ()
-                                                                            .xpathExpression (aXP,
-                                                                                              "/sh:StandardBusinessDocument/cn:CreditNote")
-                                                                            .build ()));
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (UBL21Marshaller.getAllInvoiceXSDs ()),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/ubl:Invoice",
+                                                                              aNSCtx)
+                                                                      .build ()));
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (UBL21Marshaller.getAllCreditNoteXSDs ()),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/cn:CreditNote",
+                                                                              aNSCtx)
+                                                                      .build ()));
       aExecutors.add (PhiveRulesHelper.createXSLT (new ClassPathResource (sPrefix + "non_peppol_doc_validation.xslt",
                                                                           _getCL ()), aNSCtx));
 
