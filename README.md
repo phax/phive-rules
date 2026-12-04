@@ -299,7 +299,7 @@ v5.0.0 - work in progress
 * The Peppol BIS Envelope Rules of the SBDH envelope VES (`org.peppol.bis3.sbdh-envelope`) are created with an explicit namespace context, as the phive 13 copy constructor of `ValidationExecutorSchematronBuilder` dropped it and the rules were never applied
 * Every Schematron XSLT now explicitly uses the XSLT processor (Saxon or phoxtrot) that executed it faster in a benchmark over the test files of this project
   * Both processors created identical results (incl. error locations) for all compared XSLTs; phoxtrot is used for about 59% of the Schematron registrations, Saxon for the remaining ones and for all XSLTs without test files
-  * phoxtrot is also used for the OIOUBL 1.17.2, France CTC Flux2 0.1 and 1.2.0 and EHF 2018-11/2019-06/2019-12 T10 and T14 XSLTs, which Saxon 13.1 cannot compile (`IllegalStateException: Bad parent pointer in expression tree`)
+  * phoxtrot is also used for the OIOUBL 1.17.2, France CTC Flux2 0.1 and 1.2.0 and EHF 2018-11/2019-06/2019-12 T10 and T14 XSLTs, which Saxon 13.1 cannot compile (`IllegalStateException: Bad parent pointer in expression tree`, [Saxon issue 7357](https://saxonica.plan.io/issues/7357))
 * The rules that compare against the current date use the time zone of their country, independent of the time zone of the machine:
   ZATCA (`Asia/Riyadh`), EHF T10/T14/T19 (`Europe/Oslo`), Turkish e-Fatura (`Europe/Istanbul`) and PINT Oman (`Asia/Muscat`)
   * The time zones are available as public constants `ZATCAValidation.TIME_ZONE_SA`, `EHFValidationG2.TIME_ZONE_NO`, `TurkeyEFaturaValidation.TIME_ZONE_TR` and `PeppolValidationPintOM.TIME_ZONE_OM`
