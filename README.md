@@ -297,6 +297,11 @@ v5.0.0 - work in progress
   * See the [phive migration guide](https://github.com/phax/phive#migration-from-v12-to-v13) for the API changes visible to users of these rules (e.g. `ValidationContext`, `ValidationExecutorPartial`)
 * Removed the deprecated module `phive-rules-api` - use `phive-rules-shared` instead
 * The Peppol BIS Envelope Rules of the SBDH envelope VES (`org.peppol.bis3.sbdh-envelope`) are created with an explicit namespace context, as the phive 13 copy constructor of `ValidationExecutorSchematronBuilder` dropped it and the rules were never applied
+* Every Schematron XSLT now explicitly uses the XSLT processor (Saxon or phoxtrot) that executed it faster in a benchmark over the test files of this project
+  * Both processors created identical results (incl. error locations) for all compared XSLTs; phoxtrot is used for about 59% of the Schematron registrations, Saxon for the remaining ones and for all XSLTs without test files
+  * phoxtrot is also used for the OIOUBL 1.17.2, France CTC Flux2 0.1 and 1.2.0 and EHF 2018-11/2019-06/2019-12 T10 and T14 XSLTs, which Saxon 13.1 cannot compile (`IllegalStateException: Bad parent pointer in expression tree`)
+* The rules that compare against the current date use the time zone of their country, independent of the time zone of the machine:
+  ZATCA (`Asia/Riyadh`), EHF T10/T14/T19 (`Europe/Oslo`), Turkish e-Fatura (`Europe/Istanbul`) and PINT Oman (`Asia/Muscat`)
 
 v4.7.4 - 2026-11-29
 * Deprecated Simplerinvoicing Invoice 2.0.3.12, Simplerinvoicing 2.0 G-Account extension 1.0.12 and NLCIUS-CII 1.0.3.12

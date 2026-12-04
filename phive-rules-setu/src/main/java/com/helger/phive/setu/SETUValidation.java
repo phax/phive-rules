@@ -29,6 +29,9 @@ import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.schematron.ValidationExecutorSchematron;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 import com.helger.xsds.xml.CXML_XSD;
 
@@ -40,6 +43,11 @@ import com.helger.xsds.xml.CXML_XSD;
 @Immutable
 public final class SETUValidation
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "nl.setu";
 
   // V1.4
@@ -78,9 +86,10 @@ public final class SETUValidation
   }
 
   @NonNull
-  private static ValidationExecutorSchematron _createXSLT (@NonNull final IReadableResource aRes)
+  private static ValidationExecutorSchematron _createXSLT (@NonNull final IReadableResource aRes,
+                                                           @NonNull final ISchematronXsltProcessor aXsltProcessor)
   {
-    return PhiveRulesHelper.createXSLT (aRes, NS_CTX.getClone ());
+    return PhiveRulesHelper.createXslt2 (aRes, NS_CTX.getClone (), aXsltProcessor, null);
   }
 
   /**
@@ -107,7 +116,8 @@ public final class SETUValidation
                           new ClassPathResource (sPrefixXSD + "hr-xml/SIDES/Assignment.xsd", _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource (sPrefixSCH +
                                                                      "1.4/xslt/Assignment-v1.4-Assignment.xslt",
-                                                                     _getCL ())))
+                                                                     _getCL ()),
+                                              XSLT_SAXON))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_SETU_HUMAN_RESOURCE_14)
@@ -119,7 +129,8 @@ public final class SETUValidation
                           new ClassPathResource (sPrefixXSD + "hr-xml/SIDES/HumanResource.xsd", _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource (sPrefixSCH +
                                                                      "1.4/xslt/OrderingAndSelection-v1.4-HumanResource.xslt",
-                                                                     _getCL ())))
+                                                                     _getCL ()),
+                                              XSLT_PHOXTROT))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_SETU_STAFFING_ORDER_14)
@@ -131,7 +142,8 @@ public final class SETUValidation
                           new ClassPathResource (sPrefixXSD + "hr-xml/SIDES/StaffingOrder.xsd", _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource (sPrefixSCH +
                                                                      "1.4/xslt/OrderingAndSelection-v1.4-StaffingOrder.xslt",
-                                                                     _getCL ())))
+                                                                     _getCL ()),
+                                              XSLT_SAXON))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_SETU_TIMECARD_14)
@@ -141,7 +153,8 @@ public final class SETUValidation
                           new ClassPathResource (sPrefixXSD + "hr-xml/SIDES/TimeCardAdditionalData.xsd", _getCL ()),
                           new ClassPathResource (sPrefixXSD + "hr-xml/TimeCard/TimeCard.xsd", _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource (sPrefixSCH + "1.4/xslt/RTE-v1.4-TimeCard.xslt",
-                                                                     _getCL ())))
+                                                                     _getCL ()),
+                                              XSLT_SAXON))
                  .registerInto (aRegistry);
 
     // V1.4.2
@@ -153,7 +166,8 @@ public final class SETUValidation
                           new ClassPathResource (sPrefixXSD + "hr-xml/SIDES/TimeCardAdditionalData.xsd", _getCL ()),
                           new ClassPathResource (sPrefixXSD + "hr-xml/TimeCard/TimeCard.xsd", _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource (sPrefixSCH + "1.4.2/xslt/RTE-v1.4-TimeCard.xslt",
-                                                                     _getCL ())))
+                                                                     _getCL ()),
+                                              XSLT_SAXON))
                  .registerInto (aRegistry);
   }
 }

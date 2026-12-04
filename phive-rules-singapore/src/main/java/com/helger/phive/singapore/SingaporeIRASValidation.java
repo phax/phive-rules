@@ -35,6 +35,8 @@ import com.helger.phive.xml.partial.ValidationExecutorPartial;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.xsd.ValidationExecutorXSD;
 import com.helger.sbdh.CSBDH;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl21.UBL21NamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
@@ -64,6 +66,9 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class SingaporeIRASValidation
 {
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "sg.gov.iras";
 
   /**
@@ -124,8 +129,10 @@ public final class SingaporeIRASValidation
                                                                       .xpath ("/sh:StandardBusinessDocument/cn:CreditNote",
                                                                               aNSCtx)
                                                                       .build ()));
-      aExecutors.add (PhiveRulesHelper.createXSLT (new ClassPathResource (sPrefix + "non_peppol_doc_validation.xslt",
-                                                                          _getCL ()), aNSCtx));
+      aExecutors.add (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix + "non_peppol_doc_validation.xslt",
+                                                                           _getCL ()), aNSCtx,
+                                                    XSLT_PHOXTROT,
+                                                    null));
 
       VesXmlBuilder.builder ()
                    .vesID (VID_SG_IRAS_INVOICENOW_GST_2026_9_8)

@@ -71,12 +71,19 @@ Each `{Format}Validation.java` class:
                 .vesID (VID_…)
                 .displayNamePrefix ("…")
                 .addXSD (…)
-                .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aXslt))
+                .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt, XSLT_PHOXTROT, null))
                 .registerInto (aRegistry);
    ```
    Mark superseded VES with `.deprecated ()`.
    Do not derive an executor with `new ValidationExecutorSchematronBuilder (existingExecutor).prerequisiteXPath (...)`: in phive 13.0.0 the copy constructor only takes the namespace context from an existing prerequisite, so the new prerequisite XPath has no namespace bindings and silently evaluates to `false`. Use `ValidationExecutorSchematronBuilder.xslt2 (res).namespaceContext (...).prerequisiteXPath (...)` directly.
    Cross-module prerequisites (e.g. an EN 16931 VES that a CIUS builds on) are fetched with `PhiveRulesHelper.requireVESID (aRegistry, coord)`, which throws `PhiveRulesInitializationException` if the prerequisite is not yet registered.
+
+### XSLT processor and time zone (since v5.0.0)
+
+Every `createXslt…` call passes the XSLT processor explicitly - `XSLT_SAXON` or `XSLT_PHOXTROT`, private constants of each `{Format}Validation` class - plus a time zone (`null` = system default).
+- The processor was chosen per XSLT by a benchmark over the test files (Saxon vs phoxtrot, identical results required): phoxtrot unless it was more than 5% slower in steady state; Saxon for XSLTs without test files. When adding a new version of a rule set, carry over the processor of the previous version, and use phoxtrot if Saxon cannot compile the XSLT.
+- Saxon 13.1 cannot compile some XSLTs (`IllegalStateException: Bad parent pointer in expression tree`, in its loop lifting optimisation): OIOUBL 1.17.2, France CTC Flux2 0.1/1.2.0 and EHF T10/T14 - these must stay on phoxtrot until Saxon is fixed.
+- XSLTs that use `current-date()`, `current-dateTime()` or `implicit-timezone()` get the time zone of the issuing country (`TIME_ZONE_SA`, `TIME_ZONE_NO`, `TIME_ZONE_TR`, `TIME_ZONE_OM` constants in ZATCA, EHF, Turkey, PINT OM). Check new XSLTs for these functions (`.xslt` and `.xsl` files).
 
 ### SPI Auto-Registration & Aggregators
 

@@ -39,6 +39,8 @@ import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 
 /**
  * Danish Peppol CIUS validation configuration. The Danish CIUS is published by Nemhandel /
@@ -50,6 +52,9 @@ import com.helger.phive.xml.source.IValidationSourceXML;
 @Immutable
 public final class CIUS_DKValidation
 {
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "dk.gov.erst.cius-dk";
 
   // Version 1.17.0
@@ -110,7 +115,9 @@ public final class CIUS_DKValidation
                    .displayNamePrefix ("CIUS-DK UBL Credit Note ")
                    .notDeprecated ()
                    .basedOn (aVESCN)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aXslt))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -118,7 +125,9 @@ public final class CIUS_DKValidation
                    .displayNamePrefix ("CIUS-DK UBL Invoice ")
                    .notDeprecated ()
                    .basedOn (aVESInv)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aXslt))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
     }

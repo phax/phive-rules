@@ -28,11 +28,14 @@ import com.helger.datetime.helper.PDTFactory;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
+import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
-import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -44,6 +47,11 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class PeppolValidationPintJP_NTR
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = PeppolValidationPintJP.GROUP_ID + ".ntr";
 
   // 1.0.1
@@ -134,15 +142,23 @@ public final class PeppolValidationPintJP_NTR
                    .vesID (VID_OPENPEPPOL_JP_PINT_NTR_INVOICE_1_0_1)
                    .displayName ("Peppol PINT Japan Invoice for Non-tax Registered Businesses (UBL) 1.0.1")
                    .deprecated ()
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_JP_PINT_NTR_CREDIT_NOTE_1_0_1)
                    .displayName ("Peppol PINT Japan Credit Note for Non-tax Registered Businesses (UBL) 1.0.1")
                    .deprecated ()
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -159,16 +175,24 @@ public final class PeppolValidationPintJP_NTR
                    .displayName ("Peppol PINT Japan Invoice for Non-tax Registered Businesses (UBL) 1.1.0")
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_JP_PINT_NTR_CREDIT_NOTE_1_1_0)
                    .displayName ("Peppol PINT Japan Credit Note for Non-tax Registered Businesses (UBL) 1.1.0")
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -185,16 +209,24 @@ public final class PeppolValidationPintJP_NTR
                    .displayName ("Peppol PINT Japan Invoice for Non-tax Registered Businesses (UBL) 1.1.1")
                    .deprecated ()
                    .validFrom (V1_1_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_JP_PINT_NTR_CREDIT_NOTE_1_1_1)
                    .displayName ("Peppol PINT Japan Credit Note for Non-tax Registered Businesses (UBL) 1.1.1")
                    .deprecated ()
                    .validFrom (V1_1_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -211,16 +243,24 @@ public final class PeppolValidationPintJP_NTR
                    .displayName ("Peppol PINT Japan Invoice for Non-tax Registered Businesses (UBL) 1.1.2")
                    .deprecated ()
                    .validFrom (V1_1_2_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_JP_PINT_NTR_CREDIT_NOTE_1_1_2)
                    .displayName ("Peppol PINT Japan Credit Note for Non-tax Registered Businesses (UBL) 1.1.2")
                    .deprecated ()
                    .validFrom (V1_1_2_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -237,16 +277,24 @@ public final class PeppolValidationPintJP_NTR
                    .displayName ("Peppol PINT Japan Invoice for Non-tax Registered Businesses (UBL) 1.1.3")
                    .notDeprecated ()
                    .validFrom (V1_1_3_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_JP_PINT_NTR_CREDIT_NOTE_1_1_3)
                    .displayName ("Peppol PINT Japan Credit Note for Non-tax Registered Businesses (UBL) 1.1.3")
                    .notDeprecated ()
                    .validFrom (V1_1_3_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR1, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPR2, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
     }
   }

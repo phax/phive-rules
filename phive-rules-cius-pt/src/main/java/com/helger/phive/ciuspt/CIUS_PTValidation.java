@@ -23,10 +23,12 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
-import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.rules.shared.DVRHelper;
+import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -37,6 +39,9 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class CIUS_PTValidation
 {
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "pt.gov.espap.cius-pt";
 
   // Version 2.0.0
@@ -95,14 +100,18 @@ public final class CIUS_PTValidation
                    .displayNamePrefix ("CIUS-PT UBL Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (RES_200))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_200,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_CIUS_PT_UBL_INVOICE_200)
                    .displayNamePrefix ("CIUS-PT UBL Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (RES_200))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_200,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -115,14 +124,18 @@ public final class CIUS_PTValidation
                    .displayNamePrefix ("CIUS-PT UBL Credit Note ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (RES_211))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_211,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_CIUS_PT_UBL_INVOICE_211)
                    .displayNamePrefix ("CIUS-PT UBL Invoice ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (RES_211))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (RES_211,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
   }

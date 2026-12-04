@@ -30,10 +30,13 @@ import com.helger.datetime.helper.PDTFactory;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
-import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.rules.shared.DVRHelper;
+import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl20.CUBL20;
 import com.helger.ubl21.UBL21Marshaller;
 
@@ -45,6 +48,11 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class OIOUBLValidation
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUPID = "dk.oioubl";
 
   @NonNull
@@ -142,9 +150,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_ApplicationResponse_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_CATALOGUE_1_17_2)
@@ -152,9 +162,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_Catalogue_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_CATALOGUE_DELETION_1_17_2)
@@ -162,9 +174,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllCatalogueDeletionXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_CatalogueDeletion_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_CATALOGUE_ITEM_SPECIFICATION_UPDATE_1_17_2)
@@ -172,9 +186,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllCatalogueItemSpecificationUpdateXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_CatalogueItemSpecificationUpdate_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_CATALOGUE_PRICING_UPDATE_1_17_2)
@@ -182,9 +198,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllCataloguePricingUpdateXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_CataloguePricingUpdate_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_CATALOGUE_REQUEST_1_17_2)
@@ -192,9 +210,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllCatalogueRequestXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_CatalogueRequest_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_CREDIT_NOTE_1_17_2)
@@ -202,9 +222,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_CreditNote_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_INVOICE_1_17_2)
@@ -212,9 +234,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_Invoice_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_ORDER_1_17_2)
@@ -222,9 +246,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllOrderXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_Order_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_ORDER_CANCELLATION_1_17_2)
@@ -232,9 +258,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllOrderCancellationXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_OrderCancellation_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_ORDER_CHANGE_1_17_2)
@@ -242,9 +270,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllOrderChangeXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_OrderChange_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_ORDER_RESPONSE_1_17_2)
@@ -252,9 +282,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_OrderResponse_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_ORDER_RESPONSE_SIMPLE_1_17_2)
@@ -262,9 +294,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllOrderResponseSimpleXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_OrderResponseSimple_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_REMINDER_1_17_2)
@@ -272,9 +306,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllReminderXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_Reminder_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OIOUBL_STATEMENT_1_17_2)
@@ -282,9 +318,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllStatementXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_Statement_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
 
       VesXmlBuilder.builder ()
@@ -293,9 +331,11 @@ public final class OIOUBLValidation
                    .notDeprecated ()
                    .validFrom (VERSION_1_17_2_VALID_PER_UTC)
                    .addXSD (aXSDUtilityStatement)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL20 (new ClassPathResource (sPath +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl20 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_UtilityStatement_Schematron.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
   }

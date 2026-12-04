@@ -28,6 +28,8 @@ import com.helger.phive.rules.shared.PhiveRulesCIIHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 
 /**
  * France PPF Flux 1 (e-invoicing &amp; e-reporting) validation configuration. Flux 1 is provided in
@@ -40,6 +42,9 @@ import com.helger.phive.xml.source.IValidationSourceXML;
 @Immutable
 public final class FranceFlux1Validation
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+
   public static final String GROUP_ID = "fr.ctc.flux1";
 
   // v0.2
@@ -122,9 +127,11 @@ public final class FranceFlux1Validation
                    .displayNamePrefix ("France PPF Flux 1 UBL Invoice Démarrage ")
                    .deprecated ()
                    .addXSD (new ClassPathResource (sXsdPrefix + "ubl-demarrage/F1BASE_UBL-invoice-2.1.xsd", _getCL ()))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_DEMARRAGE_v0_2.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_FLUX1_UBL_CN_DEMARRAGE_0_2)
@@ -132,9 +139,11 @@ public final class FranceFlux1Validation
                    .deprecated ()
                    .addXSD (new ClassPathResource (sXsdPrefix + "ubl-demarrage/F1BASE_UBL-CreditNote-2.1.xsd",
                                                    _getCL ()))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_DEMARRAGE_v0_2.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_FLUX1_CII_DEMARRAGE_0_2)
@@ -143,9 +152,11 @@ public final class FranceFlux1Validation
                    .addXSD (new ClassPathResource (sXsdPrefix +
                                                    "cii-demarrage/uncefact/data/standard/F1BASE_CrossIndustryInvoice_100pD22B.xsd",
                                                    _getCL ()))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "PPF_Flux1_CII_1_8_DEMARRAGE_v0_2.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "PPF_Flux1_CII_1_8_DEMARRAGE_v0_2.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
 
       // Cible (full trajectory) - a strict superset of the Démarrage rules
@@ -154,18 +165,22 @@ public final class FranceFlux1Validation
                    .displayNamePrefix ("France PPF Flux 1 UBL Invoice Cible ")
                    .deprecated ()
                    .addXSD (new ClassPathResource (sXsdPrefix + "ubl-cible/F1FULL_UBL_invoice-2.1.xsd", _getCL ()))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_CIBLE_v0_2.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_FLUX1_UBL_CN_CIBLE_0_2)
                    .displayNamePrefix ("France PPF Flux 1 UBL Credit Note Cible ")
                    .deprecated ()
                    .addXSD (new ClassPathResource (sXsdPrefix + "ubl-cible/F1FULL_UBL_CreditNote-2.1.xsd", _getCL ()))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_CIBLE_v0_2.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_FLUX1_CII_CIBLE_0_2)
@@ -174,9 +189,11 @@ public final class FranceFlux1Validation
                    .addXSD (new ClassPathResource (sXsdPrefix +
                                                    "cii-cible/uncefact/data/standard/F1FULL_CrossIndustryInvoice_100pD22B.xsd",
                                                    _getCL ()))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "PPF_Flux1_CII_1_8_CIBLE_v0_2.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "PPF_Flux1_CII_1_8_CIBLE_v0_2.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
     }
 
@@ -190,9 +207,11 @@ public final class FranceFlux1Validation
                    .displayNamePrefix ("France PPF Flux 1 UBL Invoice Démarrage ")
                    .notDeprecated ()
                    .addXSD (new ClassPathResource (sXsdPrefix + "ubl-demarrage/F1BASE_UBL-invoice-2.1.xsd", _getCL ()))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_DEMARRAGE_v1_1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_FLUX1_UBL_CN_DEMARRAGE_1_1)
@@ -200,9 +219,11 @@ public final class FranceFlux1Validation
                    .notDeprecated ()
                    .addXSD (new ClassPathResource (sXsdPrefix + "ubl-demarrage/F1BASE_UBL-CreditNote-2.1.xsd",
                                                    _getCL ()))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_DEMARRAGE_v1_1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_FLUX1_CII_DEMARRAGE_1_1)
@@ -211,9 +232,11 @@ public final class FranceFlux1Validation
                    .addXSD (new ClassPathResource (sXsdPrefix +
                                                    "cii-demarrage/uncefact/data/standard/F1BASE_CrossIndustryInvoice_100pD22B.xsd",
                                                    _getCL ()))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "PPF_Flux1_CII_1_8_DEMARRAGE_v1_1.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "PPF_Flux1_CII_1_8_DEMARRAGE_v1_1.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
 
       // Cible (full trajectory) - a strict superset of the Démarrage rules
@@ -222,18 +245,22 @@ public final class FranceFlux1Validation
                    .displayNamePrefix ("France PPF Flux 1 UBL Invoice Cible ")
                    .notDeprecated ()
                    .addXSD (new ClassPathResource (sXsdPrefix + "ubl-cible/F1FULL_UBL_invoice-2.1.xsd", _getCL ()))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_CIBLE_v1_1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_FLUX1_UBL_CN_CIBLE_1_1)
                    .displayNamePrefix ("France PPF Flux 1 UBL Credit Note Cible ")
                    .notDeprecated ()
                    .addXSD (new ClassPathResource (sXsdPrefix + "ubl-cible/F1FULL_UBL_CreditNote-2.1.xsd", _getCL ()))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "PPF_Flux1_UBL_1_8_CIBLE_v1_1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_FLUX1_CII_CIBLE_1_1)
@@ -242,9 +269,11 @@ public final class FranceFlux1Validation
                    .addXSD (new ClassPathResource (sXsdPrefix +
                                                    "cii-cible/uncefact/data/standard/F1FULL_CrossIndustryInvoice_100pD22B.xsd",
                                                    _getCL ()))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "PPF_Flux1_CII_1_8_CIBLE_v1_1.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "PPF_Flux1_CII_1_8_CIBLE_v1_1.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
     }
   }

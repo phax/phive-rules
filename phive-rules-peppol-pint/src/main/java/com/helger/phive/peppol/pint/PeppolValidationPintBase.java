@@ -23,11 +23,14 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
+import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
-import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -39,6 +42,11 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class PeppolValidationPintBase
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "org.peppol.pint";
 
   // 1.0.0
@@ -116,14 +124,18 @@ public final class PeppolValidationPintBase
                    .displayNamePrefix ("OpenPeppol PINT Invoice (UBL) ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aRes, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_0_0)
                    .displayNamePrefix ("OpenPeppol PINT Credit Note (UBL) ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aRes, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -137,14 +149,18 @@ public final class PeppolValidationPintBase
                    .displayNamePrefix ("OpenPeppol PINT Invoice (UBL) ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aRes, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_0_1)
                    .displayNamePrefix ("OpenPeppol PINT Credit Note (UBL) ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aRes, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -161,14 +177,18 @@ public final class PeppolValidationPintBase
                    .displayNamePrefix ("OpenPeppol PINT Invoice (UBL) ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aResInvoice, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aResInvoice, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_0_2)
                    .displayNamePrefix ("OpenPeppol PINT Credit Note (UBL) ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aResCreditNote, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aResCreditNote, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -182,14 +202,18 @@ public final class PeppolValidationPintBase
                    .displayNamePrefix ("OpenPeppol PINT Invoice (UBL) ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aRes, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_1_2)
                    .displayNamePrefix ("OpenPeppol PINT Credit Note (UBL) ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aRes, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -203,14 +227,18 @@ public final class PeppolValidationPintBase
                    .displayNamePrefix ("OpenPeppol PINT Invoice (UBL) ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aRes, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_1_3)
                    .displayNamePrefix ("OpenPeppol PINT Credit Note (UBL) ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesHelper.createXSLT (aRes, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
   }

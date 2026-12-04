@@ -16,6 +16,8 @@
  */
 package com.helger.phive.turkey;
 
+import java.time.ZoneId;
+
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
@@ -26,11 +28,13 @@ import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.io.resource.IReadableResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
-import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.rules.shared.DVRHelper;
+import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.sbdh.CSBDH;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -46,6 +50,11 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class TurkeyEFaturaValidation
 {
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+  /** The time zone for the current date in the rules (e.g. issue date not in the future) */
+  private static final ZoneId TIME_ZONE_TR = ZoneId.of ("Europe/Istanbul");
+
   public static final String GROUP_ID = "tr.efatura";
 
   // UBL-TR 1.2.1
@@ -100,28 +109,36 @@ public final class TurkeyEFaturaValidation
                    .displayNamePrefix ("Turkey e-Fatura UBL Invoice ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aSchematron))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
+                                                                         XSLT_PHOXTROT,
+                                                                         TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_TR_EFATURA_APPRESP_1_2_1)
                    .displayNamePrefix ("Turkey e-Fatura UBL Application Response ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aSchematron))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
+                                                                         XSLT_PHOXTROT,
+                                                                         TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_TR_EFATURA_DESPATCH_1_2_1)
                    .displayNamePrefix ("Turkey e-Fatura UBL Despatch Advice ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aSchematron))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
+                                                                         XSLT_PHOXTROT,
+                                                                         TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_TR_EFATURA_RECEIPT_1_2_1)
                    .displayNamePrefix ("Turkey e-Fatura UBL Receipt Advice ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllReceiptAdviceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aSchematron))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
+                                                                         XSLT_PHOXTROT,
+                                                                         TIME_ZONE_TR))
                    .registerInto (aRegistry);
 
       // SBDH-wrapped Zarf — XSD set is SBDH wrapper plus all four UBL document schemas, so the
@@ -137,7 +154,9 @@ public final class TurkeyEFaturaValidation
                    .displayNamePrefix ("Turkey e-Fatura Zarf ")
                    .notDeprecated ()
                    .addXSD (aZarfXSDs.getCopyAsList ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aSchematron))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
+                                                                         XSLT_PHOXTROT,
+                                                                         TIME_ZONE_TR))
                    .registerInto (aRegistry);
     }
   }

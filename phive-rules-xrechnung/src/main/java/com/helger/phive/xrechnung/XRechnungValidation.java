@@ -31,13 +31,16 @@ import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.en16931.EN16931Validation;
+import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesCIIHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
-import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.schematron.CustomErrorDetails;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 
 /**
  * Generic XRechnung validation configuration. It is based on the EN16931 validation artefacts.
@@ -47,6 +50,11 @@ import com.helger.phive.xml.source.IValidationSourceXML;
 @Immutable
 public final class XRechnungValidation
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "de.xrechnung";
   public static final String GROUP_ID_EXT = GROUP_ID + ".extension";
 
@@ -368,27 +376,33 @@ public final class XRechnungValidation
                    .displayNamePrefix ("XRechnung CII ")
                    .deprecated ()
                    .basedOn (aVESCII_1_1_0)
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                   "1.2.0/XRechnung-CII-validation.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                  "1.2.0/XRechnung-CII-validation.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_XRECHNUNG_UBL_CREDITNOTE_120)
                    .displayNamePrefix ("XRechnung UBL Credit Note ")
                    .deprecated ()
                    .basedOn (aVESCN_1_1_0)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.0/XRechnung-UBL-validation-CreditNote.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_XRECHNUNG_UBL_INVOICE_120)
                    .displayNamePrefix ("XRechnung UBL Invoice ")
                    .deprecated ()
                    .basedOn (aVESInv_1_1_0)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.0/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -399,27 +413,33 @@ public final class XRechnungValidation
                    .displayNamePrefix ("XRechnung CII ")
                    .deprecated ()
                    .basedOn (aVESCII_1_2_1)
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                   "1.2.1/XRechnung-CII-validation.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                  "1.2.1/XRechnung-CII-validation.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_XRECHNUNG_UBL_CREDITNOTE_121)
                    .displayNamePrefix ("XRechnung UBL Credit Note ")
                    .deprecated ()
                    .basedOn (aVESCN_1_2_1)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.1/XRechnung-UBL-validation-CreditNote.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_XRECHNUNG_UBL_INVOICE_121)
                    .displayNamePrefix ("XRechnung UBL Invoice ")
                    .deprecated ()
                    .basedOn (aVESInv_1_2_1)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.1/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -430,27 +450,33 @@ public final class XRechnungValidation
                    .displayNamePrefix ("XRechnung CII ")
                    .deprecated ()
                    .basedOn (aVESCII_1_3_0)
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                   "1.2.2/XRechnung-CII-validation.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                  "1.2.2/XRechnung-CII-validation.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_XRECHNUNG_UBL_CREDITNOTE_122)
                    .displayNamePrefix ("XRechnung UBL Credit Note ")
                    .deprecated ()
                    .basedOn (aVESCN_1_3_0)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.2/XRechnung-UBL-validation-CreditNote.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_XRECHNUNG_UBL_INVOICE_122)
                    .displayNamePrefix ("XRechnung UBL Invoice ")
                    .deprecated ()
                    .basedOn (aVESInv_1_3_0)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "1.2.2/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -467,9 +493,11 @@ public final class XRechnungValidation
                    .displayNamePrefix ("XRechnung CII ")
                    .deprecated ()
                    .basedOn (aVESCII_1_3_2, aCustomErrorLevels)
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                   "2.0.0/XRechnung-CII-validation.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                  "2.0.0/XRechnung-CII-validation.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
 
       VesXmlBuilder.builder ()
@@ -477,9 +505,11 @@ public final class XRechnungValidation
                    .displayNamePrefix ("XRechnung UBL Credit Note ")
                    .deprecated ()
                    .basedOn (aVESCN_1_3_2, aCustomErrorLevels)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "2.0.0/XRechnung-UBL-validation-CreditNote.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
 
       VesXmlBuilder.builder ()
@@ -487,9 +517,11 @@ public final class XRechnungValidation
                    .displayNamePrefix ("XRechnung UBL Invoice ")
                    .deprecated ()
                    .basedOn (aVESInv_1_3_2, aCustomErrorLevels)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                 "2.0.0/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -506,9 +538,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung CII ")
                      .deprecated ()
                      .basedOn (aVESCII_1_3_3, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "2.0.1/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "2.0.1/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_SAXON,
+                                                                             null))
                      .registerInto (aRegistry);
       }
 
@@ -523,9 +557,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Credit Note ")
                      .deprecated ()
                      .basedOn (aVESCN_1_3_3, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.0.1/XRechnung-UBL-validation-CreditNote.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
 
@@ -540,9 +576,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Invoice ")
                      .deprecated ()
                      .basedOn (aVESInv_1_3_3, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.0.1/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                      .registerInto (aRegistry);
       }
       {
@@ -560,9 +598,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .deprecated ()
                      .basedOn (aVESInv_1_3_3, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.0.1/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                      .registerInto (aRegistry);
       }
     }
@@ -582,9 +622,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung CII ")
                      .deprecated ()
                      .basedOn (aVESCII_1_3_6a, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "2.1.1/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "2.1.1/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_SAXON,
+                                                                             null))
                      .registerInto (aRegistry);
       }
 
@@ -599,9 +641,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Credit Note ")
                      .deprecated ()
                      .basedOn (aVESCN_1_3_6a, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.1.1/XRechnung-UBL-validation-CreditNote.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
 
@@ -616,9 +660,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Invoice ")
                      .deprecated ()
                      .basedOn (aVESInv_1_3_6a, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.1.1/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
       {
@@ -635,9 +681,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .deprecated ()
                      .basedOn (aVESInv_1_3_6a, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.1.1/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
     }
@@ -656,9 +704,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung CII ")
                      .deprecated ()
                      .basedOn (aVESCII_1_3_7, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "2.2.0/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "2.2.0/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_SAXON,
+                                                                             null))
                      .registerInto (aRegistry);
       }
       {
@@ -678,9 +728,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .deprecated ()
                      .basedOn (aVESCII_1_3_7, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "2.2.0/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "2.2.0/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_SAXON,
+                                                                             null))
                      .registerInto (aRegistry);
       }
 
@@ -695,9 +747,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Credit Note ")
                      .deprecated ()
                      .basedOn (aVESCN_1_3_7, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.2.0/XRechnung-UBL-validation-CreditNote.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
 
@@ -712,9 +766,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Invoice ")
                      .deprecated ()
                      .basedOn (aVESInv_1_3_7, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.2.0/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
       {
@@ -735,9 +791,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .deprecated ()
                      .basedOn (aVESInv_1_3_7, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.2.0/XRechnung-UBL-validation-Invoice.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
     }
@@ -755,9 +813,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung CII ")
                      .deprecated ()
                      .basedOn (aVESCII_1_3_9, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "2.3.1/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "2.3.1/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_PHOXTROT,
+                                                                             null))
                      .registerInto (aRegistry);
       }
       {
@@ -774,9 +834,11 @@ public final class XRechnungValidation
                      .displayName ("XRechnung CII " + VID_XRECHNUNG_EXTENSION_CII_231.getVersionString () + "Extension")
                      .deprecated ()
                      .basedOn (aVESCII_1_3_9, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "2.3.1/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "2.3.1/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_PHOXTROT,
+                                                                             null))
                      .registerInto (aRegistry);
       }
 
@@ -790,9 +852,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Credit Note ")
                      .deprecated ()
                      .basedOn (aVESCN_1_3_9, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.3.1/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                      .registerInto (aRegistry);
       }
 
@@ -806,9 +870,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Invoice ")
                      .deprecated ()
                      .basedOn (aVESInv_1_3_9, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.3.1/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                      .registerInto (aRegistry);
       }
       {
@@ -830,9 +896,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .deprecated ()
                      .basedOn (aVESInv_1_3_9, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "2.3.1/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                      .registerInto (aRegistry);
       }
     }
@@ -851,9 +919,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung CII ")
                      .notDeprecated ()
                      .basedOn (aVESCII_1_3_10, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "3.0.0/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "3.0.0/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_SAXON,
+                                                                             null))
                      .registerInto (aRegistry);
       }
       {
@@ -873,9 +943,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .notDeprecated ()
                      .basedOn (aVESCII_1_3_10, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "3.0.0/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "3.0.0/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_SAXON,
+                                                                             null))
                      .registerInto (aRegistry);
       }
       {
@@ -888,9 +960,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Credit Note ")
                      .notDeprecated ()
                      .basedOn (aVESCN_1_3_10, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.0/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
 
@@ -904,9 +978,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Invoice ")
                      .notDeprecated ()
                      .basedOn (aVESInv_1_3_10, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.0/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
       {
@@ -928,9 +1004,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .notDeprecated ()
                      .basedOn (aVESInv_1_3_10, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.0/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
     }
@@ -951,9 +1029,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung CII ")
                      .notDeprecated ()
                      .basedOn (aVESCII_1_3_11, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "3.0.1/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "3.0.1/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_SAXON,
+                                                                             null))
                      .registerInto (aRegistry);
       }
       {
@@ -976,9 +1056,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .notDeprecated ()
                      .basedOn (aVESCII_1_3_11, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "3.0.1/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "3.0.1/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_SAXON,
+                                                                             null))
                      .registerInto (aRegistry);
       }
 
@@ -992,9 +1074,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Credit Note ")
                      .notDeprecated ()
                      .basedOn (aVESCN_1_3_11, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.1/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
 
@@ -1008,9 +1092,11 @@ public final class XRechnungValidation
                      .displayNamePrefix ("XRechnung UBL Invoice ")
                      .notDeprecated ()
                      .basedOn (aVESInv_1_3_11, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.1/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
       {
@@ -1032,9 +1118,11 @@ public final class XRechnungValidation
                                    " Extension")
                      .notDeprecated ()
                      .basedOn (aVESInv_1_3_11, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.1/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
     }
@@ -1057,9 +1145,11 @@ public final class XRechnungValidation
                      .displayName ("XRechnung CII " + VID_XRECHNUNG_CII_302.getVersionString () + sAkaVersion)
                      .notDeprecated ()
                      .basedOn (aVESCII_1_3_16, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "3.0.2/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "3.0.2/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_PHOXTROT,
+                                                                             null))
                      .registerInto (aRegistry);
       }
       {
@@ -1083,9 +1173,11 @@ public final class XRechnungValidation
                                    sAkaVersion)
                      .notDeprecated ()
                      .basedOn (aVESCII_1_3_16, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource (sPrefix +
-                                                                                                     "3.0.2/XRechnung-CII-validation.xslt",
-                                                                                                     _getCL ())))
+                     .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (sPrefix +
+                                                                                                    "3.0.2/XRechnung-CII-validation.xslt",
+                                                                                                    _getCL ()),
+                                                                             XSLT_PHOXTROT,
+                                                                             null))
                      .registerInto (aRegistry);
       }
 
@@ -1101,9 +1193,11 @@ public final class XRechnungValidation
                                    sAkaVersion)
                      .notDeprecated ()
                      .basedOn (aVESCN_1_3_16, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.2/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
 
@@ -1119,9 +1213,11 @@ public final class XRechnungValidation
                                    sAkaVersion)
                      .notDeprecated ()
                      .basedOn (aVESInv_1_3_16, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.2/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
       {
@@ -1144,9 +1240,11 @@ public final class XRechnungValidation
                                    sAkaVersion)
                      .notDeprecated ()
                      .basedOn (aVESInv_1_3_16, aCustomErrorLevels)
-                     .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix +
+                     .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix +
                                                                                                   "3.0.2/XRechnung-UBL-validation.xslt",
-                                                                                                  _getCL ())))
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                      .registerInto (aRegistry);
       }
     }

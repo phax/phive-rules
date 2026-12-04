@@ -23,10 +23,13 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
-import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.DVRHelper;
+import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
 /**
@@ -38,6 +41,11 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class PeppolValidationReporting
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "eu.peppol.reporting";
 
   // EUSR
@@ -81,18 +89,22 @@ public final class PeppolValidationReporting
                    .displayName ("Peppol End User Statistics Report v1.1.4")
                    .deprecated ()
                    .addXSD (aXSD11)
-                   .addSchematron (PhiveRulesHelper.createXSLT (new ClassPathResource (BASE_PATH_SCH +
-                                                                                       "eusr/1.1.4/xslt/peppol-end-user-statistics-reporting-1.1.4.xslt",
-                                                                                       _getCL ()), aNsCtx))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
+                                                                                        "eusr/1.1.4/xslt/peppol-end-user-statistics-reporting-1.1.4.xslt",
+                                                                                        _getCL ()), aNsCtx,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_EUSR_V115)
                    .displayName ("Peppol End User Statistics Report v1.1.5")
                    .notDeprecated ()
                    .addXSD (aXSD11)
-                   .addSchematron (PhiveRulesHelper.createXSLT (new ClassPathResource (BASE_PATH_SCH +
-                                                                                       "eusr/1.1.5/xslt/peppol-end-user-statistics-reporting-1.1.5.xslt",
-                                                                                       _getCL ()), aNsCtx))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
+                                                                                        "eusr/1.1.5/xslt/peppol-end-user-statistics-reporting-1.1.5.xslt",
+                                                                                        _getCL ()), aNsCtx,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -109,18 +121,22 @@ public final class PeppolValidationReporting
                    .displayName ("Peppol Transaction Statistics Report v1.0.4")
                    .deprecated ()
                    .addXSD (aXSD101)
-                   .addSchematron (PhiveRulesHelper.createXSLT (new ClassPathResource (BASE_PATH_SCH +
-                                                                                       "tsr/1.0.4/xslt/peppol-transaction-statistics-reporting-1.0.4.xslt",
-                                                                                       _getCL ()), aNsCtx))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
+                                                                                        "tsr/1.0.4/xslt/peppol-transaction-statistics-reporting-1.0.4.xslt",
+                                                                                        _getCL ()), aNsCtx,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_TSR_V105)
                    .displayName ("Peppol Transaction Statistics Report v1.0.5")
                    .notDeprecated ()
                    .addXSD (aXSD101)
-                   .addSchematron (PhiveRulesHelper.createXSLT (new ClassPathResource (BASE_PATH_SCH +
-                                                                                       "tsr/1.0.5/xslt/peppol-transaction-statistics-reporting-1.0.5.xslt",
-                                                                                       _getCL ()), aNsCtx))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
+                                                                                        "tsr/1.0.5/xslt/peppol-transaction-statistics-reporting-1.0.5.xslt",
+                                                                                        _getCL ()), aNsCtx,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
   }

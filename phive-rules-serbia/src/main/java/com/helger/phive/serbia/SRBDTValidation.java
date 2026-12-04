@@ -28,11 +28,13 @@ import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.en16931.EN16931Validation;
+import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
-import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
 
 /**
  * Serbian SEF (Sistem Elektronskih Faktura) SRBDT validation configuration. The rules implement the
@@ -49,6 +51,9 @@ import com.helger.phive.xml.source.IValidationSourceXML;
 @Immutable
 public final class SRBDTValidation
 {
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "rs.gov.mfin.srbdt";
 
   // Version 1.0.0 referencing v1.3.8 of the EN rules
@@ -105,13 +110,17 @@ public final class SRBDTValidation
                    .vesID (VID_SRBDT_UBL_CREDITNOTE_100)
                    .displayNamePrefix ("Serbia SRBDT UBL Credit Note ")
                    .basedOn (aVESUBLCreditNote_1_3_8)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aXslt))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_SRBDT_UBL_INVOICE_100)
                    .displayNamePrefix ("Serbia SRBDT UBL Invoice ")
                    .basedOn (aVESUBLInvoice_1_3_8)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (aXslt))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
   }

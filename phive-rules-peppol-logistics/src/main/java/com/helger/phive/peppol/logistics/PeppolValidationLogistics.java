@@ -28,6 +28,9 @@ import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl23.UBL23Marshaller;
 import com.helger.ubl24.UBL24Marshaller;
@@ -43,6 +46,11 @@ import com.helger.ubl24.UBL24Marshaller;
 @Immutable
 public final class PeppolValidationLogistics
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "org.peppol.logistics";
 
   // Release 1.3.1
@@ -115,63 +123,81 @@ public final class PeppolValidationLogistics
                    .displayName ("Peppol Logistics Advanced Despatch Advice 1.4 (T120)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (ADVANCED_DESPATCH_ADVICE))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (ADVANCED_DESPATCH_ADVICE,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_PEPPOL_LOGISTICS_WEIGHT_STATEMENT_1_3)
                    .displayName ("Peppol Logistics Weight Statement 1.3 (T122)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllWeightStatementXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL23 (WEIGHT_STATEMENT))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (WEIGHT_STATEMENT,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_PEPPOL_LOGISTICS_TRANSPORT_EXECUTION_PLAN_REQUEST_1_2)
                    .displayName ("Peppol Logistics Transport Execution Plan Request 1.2 (T123)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL24Marshaller.getAllTransportExecutionPlanRequestXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL24 (TRANSPORT_EXECUTION_PLAN_REQUEST))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl24 (TRANSPORT_EXECUTION_PLAN_REQUEST,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_PEPPOL_LOGISTICS_TRANSPORT_EXECUTION_PLAN_1_2)
                    .displayName ("Peppol Logistics Transport Execution Plan 1.2 (T124)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL24Marshaller.getAllTransportExecutionPlanXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL24 (TRANSPORT_EXECUTION_PLAN))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl24 (TRANSPORT_EXECUTION_PLAN,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_PEPPOL_LOGISTICS_WAYBILL_1_1)
                    .displayName ("Peppol Logistics Waybill 1.1 (T125)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllWaybillXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL23 (WAYBILL))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (WAYBILL,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_PEPPOL_LOGISTICS_TRANSPORTATION_STATUS_REQUEST_1_2)
                    .displayName ("Peppol Logistics Transportation Status Request 1.2 (T126)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllTransportationStatusRequestXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL23 (TRANSPORTATION_STATUS_REQUEST))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (TRANSPORTATION_STATUS_REQUEST,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_PEPPOL_LOGISTICS_TRANSPORTATION_STATUS_1_2)
                    .displayName ("Peppol Logistics Transportation Status 1.2 (T127)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllTransportationStatusXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL23 (TRANSPORTATION_STATUS))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (TRANSPORTATION_STATUS,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_PEPPOL_LOGISTICS_RECEIPT_ADVICE_1_1)
                    .displayName ("Peppol Logistics Receipt Advice 1.1 (T128)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllReceiptAdviceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL23 (RECEIPT_ADVICE))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (RECEIPT_ADVICE,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_PEPPOL_LOGISTICS_APPLICATION_RESPONSE_1_0)
                    .displayName ("Peppol Logistics Application Response 1.0 (T129)" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (APPLICATION_RESPONSE))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (APPLICATION_RESPONSE,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
     }
   }

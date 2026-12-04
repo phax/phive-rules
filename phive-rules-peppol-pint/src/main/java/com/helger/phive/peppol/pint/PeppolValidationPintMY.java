@@ -29,11 +29,14 @@ import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
+import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
-import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -45,6 +48,11 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @Immutable
 public final class PeppolValidationPintMY
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "org.peppol.pint.my";
 
   // 1.0.0
@@ -176,14 +184,18 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice (UBL) 1.0.0")
                    .deprecated ()
                    .basedOn (aVESInv_1_0_1)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_1_0_0)
                    .displayName ("Peppol PINT Malaysia Credit Note (UBL) 1.0.0")
                    .deprecated ()
                    .basedOn (aVESCN_1_0_1)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
 
       VesXmlBuilder.builder ()
@@ -191,14 +203,18 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice Self-Billing (UBL) 1.0.0")
                    .deprecated ()
                    .basedOn (aVESInv_1_0_1)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_SELF_BILLING_1_0_0)
                    .displayName ("Peppol PINT Malaysia Credit Note Self-Billing (UBL) 1.0.0")
                    .deprecated ()
                    .basedOn (aVESCN_1_0_1)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -223,16 +239,24 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice (UBL) 1.1.0")
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBillingBase, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_1_1_0)
                    .displayName ("Peppol PINT Malaysia Credit Note (UBL) 1.1.0")
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBillingBase, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
 
       VesXmlBuilder.builder ()
@@ -240,16 +264,24 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice Self-Billing (UBL) 1.1.0")
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBillingBase, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_SELF_BILLING_1_1_0)
                    .displayName ("Peppol PINT Malaysia Credit Note Self-Billing (UBL) 1.1.0")
                    .deprecated ()
                    .validFrom (V1_1_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBillingBase, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -274,16 +306,24 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice (UBL) 1.2.1")
                    .notDeprecated ()
                    .validFrom (V1_2_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBillingBase, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_1_2_1)
                    .displayName ("Peppol PINT Malaysia Credit Note (UBL) 1.2.1")
                    .notDeprecated ()
                    .validFrom (V1_2_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBillingBase, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
 
       VesXmlBuilder.builder ()
@@ -291,16 +331,24 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice Self-Billing (UBL) 1.2.1")
                    .notDeprecated ()
                    .validFrom (V1_2_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBillingBase, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_SELF_BILLING_1_2_1)
                    .displayName ("Peppol PINT Malaysia Credit Note Self-Billing (UBL) 1.2.1")
                    .notDeprecated ()
                    .validFrom (V1_2_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBillingBase, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -325,16 +373,24 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice (UBL) 1.3.0")
                    .deprecated ()
                    .validFrom (V1_3_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBillingBase, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_1_3_0)
                    .displayName ("Peppol PINT Malaysia Credit Note (UBL) 1.3.0")
                    .deprecated ()
                    .validFrom (V1_3_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBillingBase, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
 
       VesXmlBuilder.builder ()
@@ -342,16 +398,24 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice Self-Billing (UBL) 1.3.0")
                    .deprecated ()
                    .validFrom (V1_3_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBillingBase, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_SELF_BILLING_1_3_0)
                    .displayName ("Peppol PINT Malaysia Credit Note Self-Billing (UBL) 1.3.0")
                    .deprecated ()
                    .validFrom (V1_3_0_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBillingBase, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
+                                                                 XSLT_SAXON,
+                                                                 null))
                    .registerInto (aRegistry);
     }
 
@@ -376,16 +440,24 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice (UBL) 1.3.1")
                    .notDeprecated ()
                    .validFrom (V1_3_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBillingBase, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_1_3_1)
                    .displayName ("Peppol PINT Malaysia Credit Note (UBL) 1.3.1")
                    .notDeprecated ()
                    .validFrom (V1_3_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBillingBase, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBillingBase, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
 
       VesXmlBuilder.builder ()
@@ -393,16 +465,24 @@ public final class PeppolValidationPintMY
                    .displayName ("Peppol PINT Malaysia Invoice Self-Billing (UBL) 1.3.1")
                    .notDeprecated ()
                    .validFrom (V1_3_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBillingBase, aNSCtxInvoice))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxInvoice))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_MY_PINT_UBL_CREDIT_NOTE_SELF_BILLING_1_3_1)
                    .displayName ("Peppol PINT Malaysia Credit Note Self-Billing (UBL) 1.3.1")
                    .notDeprecated ()
                    .validFrom (V1_3_1_VALID_PER_UTC)
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBillingBase, aNSCtxCreditNote))
-                   .addSchematron (PhiveRulesHelper.createXSLT (aCPRSelfBilling, aNSCtxCreditNote))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBillingBase, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
+                                                                 XSLT_PHOXTROT,
+                                                                 null))
                    .registerInto (aRegistry);
     }
   }

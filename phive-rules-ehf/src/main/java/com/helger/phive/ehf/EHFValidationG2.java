@@ -16,6 +16,8 @@
  */
 package com.helger.phive.ehf;
 
+import java.time.ZoneId;
+
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
@@ -24,10 +26,13 @@ import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.io.resource.IReadableResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
-import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.rules.shared.DVRHelper;
+import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -39,6 +44,13 @@ import com.helger.ubl21.UBL21Marshaller;
 @Deprecated (forRemoval = false)
 public class EHFValidationG2
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+  /** The time zone for the current date in the rules (e.g. issue date not in the future) */
+  private static final ZoneId TIME_ZONE_NO = ZoneId.of ("Europe/Oslo");
+
   private static final String GROUP_ID = "no.ehf";
 
   // 2018-11
@@ -265,126 +277,198 @@ public class EHFValidationG2
                  .displayNamePrefix ("EHF Catalogue ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T19.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T19.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CATALOGUE_V1_0_13))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CATALOGUE_V1_0_13,
+                                                                       XSLT_SAXON,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_CATALOGUE_RESPONSE_1_0_13)
                  .displayNamePrefix ("EHF Catalogue Response ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T58.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T58.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CATALOGUE_RESPONSE_V1_0_13))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CATALOGUE_RESPONSE_V1_0_13,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_CREDITNOTE_2_0_15)
                  .displayNamePrefix ("EHF Creditnote ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T14.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T14.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CREDITNOTE_V2_0_15))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CREDITNOTE_V2_0_15,
+                                                                       XSLT_PHOXTROT,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_DESPATCH_ADVICE_1_0_10)
                  .displayNamePrefix ("EHF Despatch Advice ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T16.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T16.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_DESPATCH_ADVICE_V1_0_10))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_DESPATCH_ADVICE_V1_0_10,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_INVOICE_2_0_15)
                  .displayNamePrefix ("EHF Invoice ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T10.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T10.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_INVOICE_V2_0_15))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_INVOICE_V2_0_15,
+                                                                       XSLT_PHOXTROT,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_1_0_11)
                  .displayNamePrefix ("EHF Ordering ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T01.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T01.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_V1_0_11))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_V1_0_11,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_AGREEMENT_1_0_2)
                  .displayNamePrefix ("EHF Order Agreement ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T110.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T110.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_AGREEMENT_V1_0_2))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_AGREEMENT_V1_0_2,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_RESPONSE_1_0_11)
                  .displayNamePrefix ("EHF Order Response ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T76.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T76.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_RESPONSE_V1_0_11))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_RESPONSE_V1_0_11,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_PUNCH_OUT_1_0_1)
                  .displayNamePrefix ("EHF Punch Out ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "BIIRULES-UBL-T77.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201811 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201811 +
                                                                                               "OPENPEPPOL-UBL-T77.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_PUNCH_OUT_V1_0_1))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_PUNCH_OUT_V1_0_1,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
 
     // Reminder is NOT in PEPPOL
@@ -393,8 +477,12 @@ public class EHFValidationG2
                  .displayNamePrefix ("EHF Reminder ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllReminderXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_REMINDER_V1_1_0))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_REMINDER_V1_1_0,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
                  .registerInto (aRegistry);
 
     // 2019-06
@@ -403,126 +491,198 @@ public class EHFValidationG2
                  .displayNamePrefix ("EHF Catalogue ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T19.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T19.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CATALOGUE_V1_0_14))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CATALOGUE_V1_0_14,
+                                                                       XSLT_SAXON,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_CATALOGUE_RESPONSE_1_0_14)
                  .displayNamePrefix ("EHF Catalogue Response ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T58.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T58.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CATALOGUE_RESPONSE_V1_0_14))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CATALOGUE_RESPONSE_V1_0_14,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_CREDITNOTE_2_0_16)
                  .displayNamePrefix ("EHF Creditnote ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T14.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T14.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CREDITNOTE_V2_0_16))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CREDITNOTE_V2_0_16,
+                                                                       XSLT_PHOXTROT,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_DESPATCH_ADVICE_1_0_11)
                  .displayNamePrefix ("EHF Despatch Advice ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T16.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T16.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_DESPATCH_ADVICE_V1_0_11))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_DESPATCH_ADVICE_V1_0_11,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_INVOICE_2_0_16)
                  .displayNamePrefix ("EHF Invoice ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T10.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T10.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_INVOICE_V2_0_16))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_INVOICE_V2_0_16,
+                                                                       XSLT_PHOXTROT,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_1_0_12)
                  .displayNamePrefix ("EHF Ordering ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T01.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T01.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_V1_0_12))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_V1_0_12,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_AGREEMENT_1_0_3)
                  .displayNamePrefix ("EHF Order Agreement ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T110.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T110.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_AGREEMENT_V1_0_3))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_AGREEMENT_V1_0_3,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_RESPONSE_1_0_12)
                  .displayNamePrefix ("EHF Order Response ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T76.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T76.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_RESPONSE_V1_0_12))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_RESPONSE_V1_0_12,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_PUNCH_OUT_1_0_2)
                  .displayNamePrefix ("EHF Punch Out ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "BIIRULES-UBL-T77.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201906 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T77.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4B))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_PUNCH_OUT_V1_0_2))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_PUNCH_OUT_V1_0_2,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
                  .registerInto (aRegistry);
     // Reminder is from 2018-11
 
@@ -532,126 +692,198 @@ public class EHFValidationG2
                  .displayNamePrefix ("EHF Catalogue ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T19.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T19.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CATALOGUE_V1_0_15))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CATALOGUE_V1_0_15,
+                                                                       XSLT_PHOXTROT,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_CATALOGUE_RESPONSE_1_0_15)
                  .displayNamePrefix ("EHF Catalogue Response ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T58.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T58.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CATALOGUE_RESPONSE_V1_0_15))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CATALOGUE_RESPONSE_V1_0_15,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_CREDITNOTE_2_0_17)
                  .displayNamePrefix ("EHF Creditnote ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T14.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T14.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_CREDITNOTE_V2_0_17))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_CREDITNOTE_V2_0_17,
+                                                                       XSLT_PHOXTROT,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_DESPATCH_ADVICE_1_0_12)
                  .displayNamePrefix ("EHF Despatch Advice ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T16.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T16.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_DESPATCH_ADVICE_V1_0_12))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_DESPATCH_ADVICE_V1_0_12,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_INVOICE_2_0_17)
                  .displayNamePrefix ("EHF Invoice ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T10.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T10.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_INVOICE_V2_0_17))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_INVOICE_V2_0_17,
+                                                                       XSLT_PHOXTROT,
+                                                                       TIME_ZONE_NO))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_1_0_13)
                  .displayNamePrefix ("EHF Ordering ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T01.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T01.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_V1_0_13))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_V1_0_13,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_AGREEMENT_1_0_4)
                  .displayNamePrefix ("EHF Order Agreement ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T110.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T110.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_AGREEMENT_V1_0_4))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_AGREEMENT_V1_0_4,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_ORDER_RESPONSE_1_0_13)
                  .displayNamePrefix ("EHF Order Response ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T76.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T76.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_ORDER_RESPONSE_V1_0_13))
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_ORDER_RESPONSE_V1_0_13,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_EHF_PUNCH_OUT_1_0_3)
                  .displayNamePrefix ("EHF Punch Out ")
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T77.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (PATH_201912 +
+                                                                                              _getCL ()),
+                                                                       XSLT_SAXON,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T77.xslt",
-                                                                                              _getCL ())))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_COMMON_V1_0_4C))
-                 .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (EHF_PUNCH_OUT_V1_0_3))
+                                                                                              _getCL ()),
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4C,
+                                                                       XSLT_PHOXTROT,
+                                                                       null))
+                 .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_PUNCH_OUT_V1_0_3,
+                                                                       XSLT_SAXON,
+                                                                       null))
                  .registerInto (aRegistry);
     // Reminder is from 2018-11
   }

@@ -24,10 +24,13 @@ import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.io.resource.IReadableResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
-import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.rules.shared.DVRHelper;
+import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -38,6 +41,11 @@ import com.helger.ubl21.UBL21Marshaller;
 @Immutable
 public final class UBLBEValidation
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUPID_UBL_BE = "be.ubl";
   @Deprecated
   public static final DVRCoordinate VID_UBL_BE_CREDIT_NOTE_100 = DVRHelper.createCoordinate (GROUPID_UBL_BE,
@@ -166,14 +174,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_100))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_100,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_100)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_100))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_100,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -186,14 +198,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_110))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_110,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_110)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_110))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_110,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -206,14 +222,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_120))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_120,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_120)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_120))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_120,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -226,14 +246,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_123))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_123,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_123)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_123))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_123,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -246,14 +270,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_125))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_125,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_125)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_125))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_125,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -266,14 +294,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_126))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_126,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_126)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_126))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_126,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -286,14 +318,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_127))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_127,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_127)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_127))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_127,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -306,14 +342,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_128))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_128,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_128)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_128))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_128,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -326,14 +366,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_129))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_129,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_129)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_129))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_129,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -346,14 +390,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_130))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_130,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_130)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_130))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_130,
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
     }
 
@@ -366,14 +414,18 @@ public final class UBLBEValidation
                    .displayNamePrefix ("UBL.BE Invoice ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_131))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_131,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_UBL_BE_CREDIT_NOTE_131)
                    .displayNamePrefix ("UBL.BE Credit Note ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (UBL_BE_131))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (UBL_BE_131,
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
     }
   }

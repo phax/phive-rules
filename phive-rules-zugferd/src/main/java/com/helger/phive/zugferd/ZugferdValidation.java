@@ -38,11 +38,14 @@ import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.en16931.EN16931Validation;
+import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesCIIHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
-import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 
 /**
  * Generic Facturae validation configuration
@@ -52,6 +55,11 @@ import com.helger.phive.xml.source.IValidationSourceXML;
 @Immutable
 public final class ZugferdValidation
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID_ZUGFERD = "de.zugferd";
   public static final String GROUP_ID_FACTUR_X = "fr.factur-x";
 
@@ -344,12 +352,14 @@ public final class ZugferdValidation
         case EXTENDED -> "extended";
         default -> throw new IllegalStateException ();
       };
-      final var aVESchematron = PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource ("/external/schematron/" +
-                                                                                                sZugferdVersion +
-                                                                                                "/zugferd2p0_" +
-                                                                                                sProfileNamePart +
-                                                                                                ".xslt",
-                                                                                                _getCL ()));
+      final var aVESchematron = PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource ("/external/schematron/" +
+                                                                                               sZugferdVersion +
+                                                                                               "/zugferd2p0_" +
+                                                                                               sProfileNamePart +
+                                                                                               ".xslt",
+                                                                                               _getCL ()),
+                                                                        XSLT_PHOXTROT,
+                                                                        null);
 
       // Register as Zugferd
       final DVRCoordinate aVESID = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
@@ -379,12 +389,14 @@ public final class ZugferdValidation
       final String sZugferdVersion = "2.1";
       final String sFilenameSuffix = eProfile == EZugferdProfile.BASIC_WL ? "BASIC-WL" : eProfile.getFilenameSuffix ();
 
-      final var aVESchematron = PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource ("/external/schematron/" +
-                                                                                                sZugferdVersion +
-                                                                                                "/FACTUR-X_" +
-                                                                                                sFilenameSuffix +
-                                                                                                ".xslt",
-                                                                                                _getCL ()));
+      final var aVESchematron = PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource ("/external/schematron/" +
+                                                                                               sZugferdVersion +
+                                                                                               "/FACTUR-X_" +
+                                                                                               sFilenameSuffix +
+                                                                                               ".xslt",
+                                                                                               _getCL ()),
+                                                                        XSLT_SAXON,
+                                                                        null);
 
       // Register as Zugferd
       final DVRCoordinate aVESID = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
@@ -429,12 +441,14 @@ public final class ZugferdValidation
       final String sZugferdVersion = "2.2";
       final String sFilenameSuffix = eProfile == EZugferdProfile.BASIC_WL ? "BASIC-WL" : eProfile.getFilenameSuffix ();
 
-      final var aVESchematron = PhiveRulesCIIHelper.createXSLT_CII_D16B (new ClassPathResource ("/external/schematron/" +
-                                                                                                sZugferdVersion +
-                                                                                                "/FACTUR-X_" +
-                                                                                                sFilenameSuffix +
-                                                                                                ".xslt",
-                                                                                                _getCL ()));
+      final var aVESchematron = PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource ("/external/schematron/" +
+                                                                                               sZugferdVersion +
+                                                                                               "/FACTUR-X_" +
+                                                                                               sFilenameSuffix +
+                                                                                               ".xslt",
+                                                                                               _getCL ()),
+                                                                        XSLT_PHOXTROT,
+                                                                        null);
 
       // Register as Zugferd
       final DVRCoordinate aVESID = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
@@ -493,12 +507,14 @@ public final class ZugferdValidation
                                                    eProfile.getFilenameSuffix () +
                                                    ".xsd",
                                                    _getCL ()))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource ("/external/schematron/" +
-                                                                                                   sZugferdVersion +
-                                                                                                   "/Factur-X_1.07.2_" +
-                                                                                                   eProfile.getFilenameSuffix () +
-                                                                                                   ".xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource ("/external/schematron/" +
+                                                                                                  sZugferdVersion +
+                                                                                                  "/Factur-X_1.07.2_" +
+                                                                                                  eProfile.getFilenameSuffix () +
+                                                                                                  ".xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .addAlias (_createFacturXAlias (aVESID, eProfile))
                    .registerInto (aRegistry);
     }
@@ -523,12 +539,14 @@ public final class ZugferdValidation
                                                    eProfile.getFilenameSuffix () +
                                                    ".xsd",
                                                    _getCL ()))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource ("/external/schematron/" +
-                                                                                                   sZugferdVersion +
-                                                                                                   "/Factur-X_1.07.3_" +
-                                                                                                   eProfile.getFilenameSuffix () +
-                                                                                                   ".xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource ("/external/schematron/" +
+                                                                                                  sZugferdVersion +
+                                                                                                  "/Factur-X_1.07.3_" +
+                                                                                                  eProfile.getFilenameSuffix () +
+                                                                                                  ".xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .addAlias (_createFacturXAlias (aVESID, eProfile))
                    .registerInto (aRegistry);
     }
@@ -546,12 +564,14 @@ public final class ZugferdValidation
                    .displayName ("ZUGFeRD " + sZugferdVersion + " (" + eProfile.getDisplayName () + ")")
                    .deprecated ()
                    .addXSD (getXSDResource24onwards (sZugferdVersion, eProfile))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource ("/external/schematron/" +
-                                                                                                   sZugferdVersion +
-                                                                                                   "/FACTUR-X_" +
-                                                                                                   eProfile.getFilenameSuffix24onwards () +
-                                                                                                   ".xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource ("/external/schematron/" +
+                                                                                                  sZugferdVersion +
+                                                                                                  "/FACTUR-X_" +
+                                                                                                  eProfile.getFilenameSuffix24onwards () +
+                                                                                                  ".xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .addAlias (_createFacturXAlias (aVESID, eProfile))
                    .registerInto (aRegistry);
     }
@@ -569,12 +589,14 @@ public final class ZugferdValidation
                    .displayName ("ZUGFeRD " + sZugferdVersion + " (" + eProfile.getDisplayName () + ")")
                    .notDeprecated ()
                    .addXSD (getXSDResource24onwards (sZugferdVersion, eProfile))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource ("/external/schematron/" +
-                                                                                                   sZugferdVersion +
-                                                                                                   "/FACTUR-X_" +
-                                                                                                   eProfile.getFilenameSuffix24onwards () +
-                                                                                                   ".xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource ("/external/schematron/" +
+                                                                                                  sZugferdVersion +
+                                                                                                  "/FACTUR-X_" +
+                                                                                                  eProfile.getFilenameSuffix24onwards () +
+                                                                                                  ".xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .addAlias (_createFacturXAlias (aVESID, eProfile))
                    .registerInto (aRegistry);
     }
@@ -593,12 +615,14 @@ public final class ZugferdValidation
                    .notDeprecated ()
                    .validFrom (VALID_FROM_2_5_2_UTC)
                    .addXSD (getXSDResource24onwards (sZugferdVersion, eProfile))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource ("/external/schematron/" +
-                                                                                                   sZugferdVersion +
-                                                                                                   "/FACTUR-X_" +
-                                                                                                   eProfile.getFilenameSuffix24onwards () +
-                                                                                                   ".xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource ("/external/schematron/" +
+                                                                                                  sZugferdVersion +
+                                                                                                  "/FACTUR-X_" +
+                                                                                                  eProfile.getFilenameSuffix24onwards () +
+                                                                                                  ".xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .addAlias (_createFacturXAlias (aVESID, eProfile))
                    .registerInto (aRegistry);
     }
@@ -615,12 +639,14 @@ public final class ZugferdValidation
                    .notDeprecated ()
                    .validFrom (VALID_FROM_2_5_2_UTC)
                    .addXSD (getXSDResource24onwards ("2.5.2", eProfile))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource ("/external/schematron/" +
-                                                                                                   sZugferdVersion +
-                                                                                                   "/FACTUR-X_" +
-                                                                                                   eProfile.getFilenameSuffix24onwards () +
-                                                                                                   ".xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource ("/external/schematron/" +
+                                                                                                  sZugferdVersion +
+                                                                                                  "/FACTUR-X_" +
+                                                                                                  eProfile.getFilenameSuffix24onwards () +
+                                                                                                  ".xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .addAlias (_createFacturXAlias (aVESID, eProfile))
                    .registerInto (aRegistry);
     }

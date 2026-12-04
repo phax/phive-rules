@@ -42,6 +42,9 @@ import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.zugferd.ZugferdValidation;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -53,6 +56,11 @@ import com.helger.ubl21.UBL21Marshaller;
 @ChangeNextMajorRelease ("Rename from CTC to Flux2")
 public final class FranceCTCValidation
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   public static final String GROUP_ID = "fr.ctc";
 
   // v0.1
@@ -287,27 +295,33 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20250731_BR-FR-Flux2-Schematron-UBL_V0.1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_CTC_UBL_CN_0_1)
                    .displayNamePrefix ("France CTC UBL Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20250731_BR-FR-Flux2-Schematron-UBL_V0.1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_CTC_CII_0_1)
                    .displayNamePrefix ("France CTC CII ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20250731_BR-FR-Flux2-Schematron-CII_V0.1.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20250731_BR-FR-Flux2-Schematron-CII_V0.1.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .registerInto (aRegistry);
     }
 
@@ -321,36 +335,44 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20251114_BR-FR-Flux2-Schematron-UBL_V1.2.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_CTC_UBL_CN_1_2_0)
                    .displayNamePrefix ("France CTC UBL Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20251114_BR-FR-Flux2-Schematron-UBL_V1.2.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_PHOXTROT,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_CTC_CII_1_2_0)
                    .displayNamePrefix ("France CTC CII ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20251114_BR-FR-Flux2-Schematron-CII_V1.2.0.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20251114_BR-FR-Flux2-Schematron-CII_V1.2.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_CTC_CDAR_1_2_0)
                    .displayNamePrefix ("France CTC CDAR ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCDAR ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20251114_BR-FR-CDV-Schematron-CDAR_V1.2.0.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20251114_BR-FR-CDV-Schematron-CDAR_V1.2.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_PHOXTROT,
+                                                                           null))
                    .registerInto (aRegistry);
     }
 
@@ -366,27 +388,33 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Invoice ")
                    .deprecated ()
                    .basedOn (aVESInv_1_3_15)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_CTC_UBL_CN_1_3_0)
                    .displayNamePrefix ("France CTC UBL Credit Note ")
                    .deprecated ()
                    .basedOn (aVESCN_1_3_15)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_CTC_CII_1_3_0)
                    .displayNamePrefix ("France CTC CII ")
                    .deprecated ()
                    .basedOn (aVESCII_1_3_15)
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
 
       // Extended invoice based on special EN subset
@@ -395,36 +423,48 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC UBL Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_EXTENDED-CTC-FR-UBL-V1.3.0.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_EXTENDED_CTC_UBL_CN_1_3_0)
                    .displayNamePrefix ("France Extended CTC UBL Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_EXTENDED-CTC-FR-UBL-V1.3.0.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_EXTENDED_CTC_CII_1_3_0)
                    .displayNamePrefix ("France Extended CTC CII ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260216_EXTENDED-CTC-FR-CII-V1.3.0.xslt",
-                                                                                                   _getCL ())))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260216_EXTENDED-CTC-FR-CII-V1.3.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
 
       // CDAR
@@ -433,9 +473,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC CDAR ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCDAR ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260216_BR-FR-CDV-Schematron-CDAR_V1.3.0.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260216_BR-FR-CDV-Schematron-CDAR_V1.3.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .registerInto (aRegistry);
     }
 
@@ -450,9 +492,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Invoice ")
                    .notDeprecated ()
                    .basedOn (aVESInv_1_3_15)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -460,18 +504,22 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Credit Note ")
                    .notDeprecated ()
                    .basedOn (aVESCN_1_3_15)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_FR_CTC_CII_1_3_1)
                    .displayNamePrefix ("France CTC CII ")
                    .notDeprecated ()
                    .basedOn (aVESCII_1_3_15)
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260430_BR-FR-Flux2-Schematron-CII_V1.3.1.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260430_BR-FR-Flux2-Schematron-CII_V1.3.1.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -481,12 +529,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC UBL Invoice ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_EXTENDED-CTC-FR-UBL-V1.3.1.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -494,12 +546,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC UBL Credit Note ")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_EXTENDED-CTC-FR-UBL-V1.3.1.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -507,12 +563,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC CII ")
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260430_EXTENDED-CTC-FR-CII-V1.3.1.xslt",
-                                                                                                   _getCL ())))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260430_BR-FR-Flux2-Schematron-CII_V1.3.1.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260430_EXTENDED-CTC-FR-CII-V1.3.1.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260430_BR-FR-Flux2-Schematron-CII_V1.3.1.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -522,9 +582,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC CDAR ")
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCDAR ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260430_BR-FR-CDV-Schematron-CDAR_V1.3.1.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260430_BR-FR-CDV-Schematron-CDAR_V1.3.1.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
     }
@@ -541,9 +603,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Invoice ")
                    .deprecated ()
                    .basedOn (aVESInv_1_3_16)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -551,9 +615,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Credit Note ")
                    .deprecated ()
                    .basedOn (aVESCN_1_3_16)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       // Explicitly uses CII D22B schema
@@ -562,10 +628,14 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC CII ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (aInvoiceCII1316Xslt))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260630_BR-FR-Flux2-Schematron-CII_V1.4.0.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII1316Xslt,
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260630_BR-FR-Flux2-Schematron-CII_V1.4.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -575,12 +645,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC UBL Invoice ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_EXTENDED-CTC-FR-UBL-V1.4.0.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -588,12 +662,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC UBL Credit Note ")
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_EXTENDED-CTC-FR-UBL-V1.4.0.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -601,12 +679,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC CII ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260630_EXTENDED-CTC-FR-CII-V1.4.0.xslt",
-                                                                                                   _getCL ())))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260630_BR-FR-Flux2-Schematron-CII_V1.4.0.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260630_EXTENDED-CTC-FR-CII-V1.4.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260630_BR-FR-Flux2-Schematron-CII_V1.4.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -616,9 +698,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC CDAR ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCDAR ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260630_BR-FR-CDV-Schematron-CDAR_V1.4.0.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260630_BR-FR-CDV-Schematron-CDAR_V1.4.0.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
     }
@@ -635,9 +719,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Invoice ")
                    .deprecated ()
                    .basedOn (aVESInv_1_3_16)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -645,9 +731,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Credit Note ")
                    .deprecated ()
                    .basedOn (aVESCN_1_3_16)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       // Explicitly uses CII D22B schema
@@ -656,10 +744,14 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC CII ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (aInvoiceCII1316Xslt))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260804_BR-FR-Flux2-Schematron-CII_V1.4.0.03.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII1316Xslt,
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260804_BR-FR-Flux2-Schematron-CII_V1.4.0.03.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -670,12 +762,16 @@ public final class FranceCTCValidation
                    .deprecated ()
                    // No Factur-X UBL XSD available
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_EXTENDED-CTC-FR-UBL-V1.4.0.03.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -684,12 +780,16 @@ public final class FranceCTCValidation
                    .deprecated ()
                    // No Factur-X UBL XSD available
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_EXTENDED-CTC-FR-UBL-V1.4.0.03.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -697,12 +797,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC CII ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260804_EXTENDED-CTC-FR-CII-V1.4.0.03.xslt",
-                                                                                                   _getCL ())))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260804_BR-FR-Flux2-Schematron-CII_V1.4.0.03.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260804_EXTENDED-CTC-FR-CII-V1.4.0.03.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260804_BR-FR-Flux2-Schematron-CII_V1.4.0.03.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -712,9 +816,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC CDAR ")
                    .deprecated ()
                    .addXSD (CCIID22B.getXSDResourceCDAR ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260804_BR-FR-CDV-Schematron-CDAR_V1.4.0.03.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260804_BR-FR-CDV-Schematron-CDAR_V1.4.0.03.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
     }
@@ -730,9 +836,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Invoice ")
                    .notDeprecated ()
                    .basedOn (aVESInv_1_3_16)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -740,9 +848,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC UBL Credit Note ")
                    .notDeprecated ()
                    .basedOn (aVESCN_1_3_16)
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       // Explicitly uses CII D22B schema
@@ -751,10 +861,14 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC CII ")
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D16B (aInvoiceCII1316Xslt))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII1316Xslt,
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -765,12 +879,16 @@ public final class FranceCTCValidation
                    .notDeprecated ()
                    // No Factur-X UBL XSD available
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_EXTENDED-CTC-FR-UBL-V1.4.0.04.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -779,12 +897,16 @@ public final class FranceCTCValidation
                    .notDeprecated ()
                    // No Factur-X UBL XSD available
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_EXTENDED-CTC-FR-UBL-V1.4.0.04.xslt",
-                                                                                                _getCL ())))
-                   .addSchematron (PhiveRulesUBLHelper.createXSLT_UBL21 (new ClassPathResource (sPrefix0 +
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPrefix0 +
                                                                                                 "20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt",
-                                                                                                _getCL ())))
+                                                                                                _getCL ()),
+                                                                         XSLT_SAXON,
+                                                                         null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -792,12 +914,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France Extended CTC CII ")
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260903_EXTENDED-CTC-FR-CII-V1.4.0.04.xslt",
-                                                                                                   _getCL ())))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260903_EXTENDED-CTC-FR-CII-V1.4.0.04.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -807,9 +933,11 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC CDAR ")
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCDAR ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260903_BR-FR-CDV-Schematron-CDAR_V1.4.0.04.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260903_BR-FR-CDV-Schematron-CDAR_V1.4.0.04.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
 
@@ -826,10 +954,14 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC Factur-X BASIC WL ")
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (aFacturXBasicWLXslt))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (aFacturXBasicWLXslt,
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -837,10 +969,14 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC Factur-X EN 16931 ")
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (aFacturXEN16931Xslt))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (aFacturXEN16931Xslt,
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -848,12 +984,16 @@ public final class FranceCTCValidation
                    .displayNamePrefix ("France CTC Factur-X EXTENDED ")
                    .notDeprecated ()
                    .addXSD (CCIID22B.getXSDResourceCII ())
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260903_FACTUR-X_EXTENDED_V1.4.0.04.xslt",
-                                                                                                   _getCL ())))
-                   .addSchematron (PhiveRulesCIIHelper.createXSLT_CII_D22B (new ClassPathResource (sPrefix0 +
-                                                                                                   "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
-                                                                                                   _getCL ())))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260903_FACTUR-X_EXTENDED_V1.4.0.04.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
+                                                                                                  "20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt",
+                                                                                                  _getCL ()),
+                                                                           XSLT_SAXON,
+                                                                           null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
     }

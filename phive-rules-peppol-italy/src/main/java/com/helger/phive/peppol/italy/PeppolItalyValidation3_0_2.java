@@ -24,11 +24,14 @@ import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.io.resource.IReadableResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
+import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
-import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.schematron.api.xslt.processor.ISchematronXsltProcessor;
+import com.helger.schematron.phoxtrot.PhoxtrotXsltProcessor;
+import com.helger.schematron.saxon.SaxonXsltProcessor;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -40,6 +43,11 @@ import com.helger.ubl21.UBL21Marshaller;
 @Deprecated (forRemoval = false)
 public final class PeppolItalyValidation3_0_2
 {
+  /** The XSLT processor for rules that are executed faster with Saxon */
+  private static final ISchematronXsltProcessor XSLT_SAXON = new SaxonXsltProcessor ();
+  /** The XSLT processor for rules that are executed faster with phoxtrot (or that Saxon cannot compile) */
+  private static final ISchematronXsltProcessor XSLT_PHOXTROT = new PhoxtrotXsltProcessor ();
+
   // Standard resources
   @Deprecated
   public static final String VERSION_STR = "3.0.2";
@@ -101,54 +109,66 @@ public final class PeppolItalyValidation3_0_2
                  .displayName ("AGID Peppol Despatch Advice" + sVersion + sAkaVersionBIS)
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
-                 .addSchematron (PhiveRulesHelper.createXSLT (DESPATCH_ADVICE,
-                                                              PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.despatchAdvice ()
-                                                                                                                       .getRootElementNamespaceURI ())))
+                 .addSchematron (PhiveRulesHelper.createXslt2 (DESPATCH_ADVICE,
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.despatchAdvice ()
+                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               XSLT_PHOXTROT,
+                                                               null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_INVOICE)
                  .displayName ("AGID Peppol Invoice" + sVersion + sAkaVersionBIS)
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
-                 .addSchematron (PhiveRulesHelper.createXSLT (INVOICE,
-                                                              PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.invoice ()
-                                                                                                                       .getRootElementNamespaceURI ())))
+                 .addSchematron (PhiveRulesHelper.createXslt2 (INVOICE,
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.invoice ()
+                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               XSLT_PHOXTROT,
+                                                               null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_CREDIT_NOTE)
                  .displayName ("AGID Peppol Credit Note" + sVersion + sAkaVersionBIS)
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
-                 .addSchematron (PhiveRulesHelper.createXSLT (INVOICE,
-                                                              PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.creditNote ()
-                                                                                                                       .getRootElementNamespaceURI ())))
+                 .addSchematron (PhiveRulesHelper.createXslt2 (INVOICE,
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.creditNote ()
+                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               XSLT_PHOXTROT,
+                                                               null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_ORDER)
                  .displayName ("AGID Peppol Order" + sVersion + sAkaVersionBIS)
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderXSDs ())
-                 .addSchematron (PhiveRulesHelper.createXSLT (ORDER,
-                                                              PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.order ()
-                                                                                                                       .getRootElementNamespaceURI ())))
+                 .addSchematron (PhiveRulesHelper.createXslt2 (ORDER,
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.order ()
+                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               XSLT_SAXON,
+                                                               null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_ORDER_AGREEMENT)
                  .displayName ("AGID Peppol Order Agreement" + sVersion + sAkaVersionBIS)
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                 .addSchematron (PhiveRulesHelper.createXSLT (ORDER_AGREEMENT,
-                                                              PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
-                                                                                                                       .getRootElementNamespaceURI ())))
+                 .addSchematron (PhiveRulesHelper.createXslt2 (ORDER_AGREEMENT,
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
+                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               XSLT_SAXON,
+                                                               null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_ORDER_RESPONSE)
                  .displayName ("AGID Peppol Order Response" + sVersion + sAkaVersionBIS)
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
-                 .addSchematron (PhiveRulesHelper.createXSLT (ORDER_RESPONSE,
-                                                              PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
-                                                                                                                       .getRootElementNamespaceURI ())))
+                 .addSchematron (PhiveRulesHelper.createXslt2 (ORDER_RESPONSE,
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
+                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               XSLT_SAXON,
+                                                               null))
                  .registerInto (aRegistry);
   }
 }
