@@ -26,7 +26,7 @@
   </parent>
   <groupId>com.helger.phive.rules</groupId>
   <artifactId>phive-rules-parent-pom</artifactId>
-  <version>5.0.0-SNAPSHOT</version>
+  <version>5.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>phive-rules-parent-pom</name>
   <description>Base POM to build the phive rules projects</description>
@@ -140,6 +140,11 @@
         <version>${junit4.version}</version>
       </dependency>
 
+      <dependency>
+        <groupId>com.helger.phive.rules</groupId>
+        <artifactId>phive-rules-brazil</artifactId>
+        <version>${project.version}</version>
+      </dependency>
       <dependency>
         <groupId>com.helger.phive.rules</groupId>
         <artifactId>phive-rules-cius-dk</artifactId>
@@ -281,6 +286,8 @@
     <!-- Prerequisite for France -->
     <module>phive-rules-zugferd</module>
     <!-- Remaining formats -->
+    <!-- XSD only, moved from phive-rules-foundations in 5.1.0 -->
+    <module>phive-rules-brazil</module>
     <!-- depends on peppol -->
     <module>phive-rules-cius-dk</module>
     <module>phive-rules-cius-pt</module>
