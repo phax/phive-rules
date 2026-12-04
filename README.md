@@ -606,7 +606,8 @@ v4.5.2 - 2026-08-05
     * 1.4.0.01 - corrected `BR-FREXT-CO-12` in the UBL EXTENDED-CTC-FR profile, which rejected invoices having document level charges but no document level allowances
     * 1.4.0.02 - added the `SE` and `BY` roles to `BR-CL-10` in the UBL EXTENDED-CTC-FR rules, and corrected the message of CII `FR-FR-28` which quoted the UBL XPath
     * 1.4.0.03 - corrected the XPath of `BR-FR-01`, `BR-FR-02` and `BR-FR-03` in UBL, added `SE`/`BY` to `BR-CL-10` in UBL, plus further corrections in UBL and CII, and updated Factur-X to the published 1.09.2 version (instead of the beta)
-* Note: the DVR version `1.4.0-03` is rendered as `1.4-03` in its short form (e.g. `fr.ctc:cdar:1.4-03`), because the trailing zero micro version is omitted. Reading that short form back requires ph-diver 4.2.2+ - with the ph-diver 4.2.1 used here, only the long form `fr.ctc:cdar:1.4.0-03` can be parsed
+* Note: the DVR version `1.4.0-03` is rendered as `1.4-03` in its short form (e.g. `fr.ctc:cdar:1.4-03`), because the trailing zero micro version is omitted.
+  Reading that short form back requires ph-diver 4.2.2+ - with the ph-diver 4.2.1 used here, only the long form `fr.ctc:cdar:1.4.0-03` can be parsed
 
 v4.5.1 - 2026-08-04
 * Added support for ZuGFERD 2.5.2 / Factur-X 1.09.2 - all profiles (XML only), based on the English rule set.
@@ -643,33 +644,41 @@ v4.4.1 - 2026-07-23
     * The respective 1.0.0 rule sets are now deprecated
 
 v4.4.0 - 2026-07-19
-* Added new SPI interface `IValidationRulesRegistrarSPI` (in `phive-rules-api`) that every rule module implements to register its validation execution sets into a provided registry. Use `ValidationRulesRegistrar.registerAllValidationRules` to discover and register all rules found on the classpath in a single call.
+* Added new SPI interface `IValidationRulesRegistrarSPI` (in `phive-rules-api`) that every rule module implements to register its validation execution sets into a provided registry.
+  Use `ValidationRulesRegistrar.registerAllValidationRules` to discover and register all rules found on the classpath in a single call.
   The registration order between dependent modules (e.g. modules based on EN 16931) is resolved automatically via the coordinates each implementation declares in `getAllPrerequisites()` (sharing the same data basis as the module's static `init...` methods): an implementation whose prerequisites are not yet registered is retried in a later round;
   if a full round makes no progress the unresolvable prerequisites cause an `IllegalStateException`
 * Updated to ph-schematron v10.x
 * Added support for CII D25A in `phive-rules-cii` (via ph-cii 4.1.2), VES coordinate `un.unece.uncefact:crossindustryinvoice:D25A` (XSD only)
 * Added new submodule `phive-rules-all` that depends on all current (non-legacy) validation modules and offers `PhiveRulesValidation.initPhiveRules` to register them all in the proper order in a single call
 * Added new submodule `phive-rules-all-legacy` that depends on the legacy validation modules (OIOUBL 2.0.2/3.0.1 and legacy Peppol) and offers `PhiveRulesLegacyValidation.initPhiveRulesLegacy` to register them all in the proper order in a single call
-* Extracted all Peppol Tax Data Document (TDD) validation rules from `phive-rules-peppol` into the new submodule `phive-rules-peppol-taxdata` to reduce the footprint of `phive-rules-peppol`. See [#72](https://github.com/phax/phive-rules/issues/72)
+* Extracted all Peppol Tax Data Document (TDD) validation rules from `phive-rules-peppol` into the new submodule `phive-rules-peppol-taxdata` to reduce the footprint of `phive-rules-peppol`.
+  See [#72](https://github.com/phax/phive-rules/issues/72)
     * The VES coordinates are unchanged (Group ID `org.peppol.taxdata`, Artefact IDs `ae`, `om`, `sk` and `vida`)
     * **Incompatible change**: the class `PeppolValidationTaxData` moved from package `com.helger.phive.peppol` to `com.helger.phive.peppol.taxdata`
-    * **Incompatible change**: `PeppolValidation.initStandard` no longer registers the TDD validation sets. To keep using them, add a dependency on `phive-rules-peppol-taxdata` and call `PeppolValidationTaxData.init` explicitly
+    * **Incompatible change**: `PeppolValidation.initStandard` no longer registers the TDD validation sets.
+      To keep using them, add a dependency on `phive-rules-peppol-taxdata` and call `PeppolValidationTaxData.init` explicitly
     * As a result `phive-rules-peppol` no longer depends on the `peppol-om-tdd-datatypes`, `peppol-sk-tdd-datatypes`, `peppol-uae-tdd-datatypes` and `peppol-vida-tdd-datatypes` artifacts
-* Extracted all Peppol PINT (Peppol International) validation rules from `phive-rules-peppol` into the new submodule `phive-rules-peppol-pint` to reduce the footprint of `phive-rules-peppol` (roughly halving its resource size). See [#72](https://github.com/phax/phive-rules/issues/72)
+* Extracted all Peppol PINT (Peppol International) validation rules from `phive-rules-peppol` into the new submodule `phive-rules-peppol-pint` to reduce the footprint of `phive-rules-peppol` (roughly halving its resource size).
+  See [#72](https://github.com/phax/phive-rules/issues/72)
     * The VES coordinates are unchanged (Group IDs `org.peppol.pint` and `org.peppol.pint.ae`/`aunz`/`eu`/`jp`/`my`/`om`/`sg`)
     * **Incompatible change**: the classes `PeppolValidationPint`, `PeppolValidationPintAE`, `PeppolValidationPintAUNZ`, `PeppolValidationPintEU`, `PeppolValidationPintJP`, `PeppolValidationPintJP_NTR`, `PeppolValidationPintJP_SB`, `PeppolValidationPintMY`, `PeppolValidationPintOM` and `PeppolValidationPintSG` moved from package `com.helger.phive.peppol` to `com.helger.phive.peppol.pint`
-    * **Incompatible change**: `PeppolValidation.initStandard` no longer registers the PINT validation sets. To keep using them, add a dependency on `phive-rules-peppol-pint` and call `PeppolPintValidation.initPeppolPint` explicitly (or rely on the `IValidationRulesRegistrarSPI` auto-discovery)
+    * **Incompatible change**: `PeppolValidation.initStandard` no longer registers the PINT validation sets.
+      To keep using them, add a dependency on `phive-rules-peppol-pint` and call `PeppolPintValidation.initPeppolPint` explicitly (or rely on the `IValidationRulesRegistrarSPI` auto-discovery)
     * **Incompatible change**: renamed `PeppolValidationPint` to `PeppolValidationPintBase`
 
 v4.3.9 - 2026-07-08
-* Added new submodule `phive-rules-serbia` for the Serbian SEF (SRBDT) EN 16931 CIUS and Extension validation rules. See [#67](https://github.com/phax/phive-rules/issues/67)
+* Added new submodule `phive-rules-serbia` for the Serbian SEF (SRBDT) EN 16931 CIUS and Extension validation rules.
+  See [#67](https://github.com/phax/phive-rules/issues/67)
     * UBL VES coordinates `rs.gov.mfin.srbdt:ubl-invoice:1.0.0` and `rs.gov.mfin.srbdt:ubl-creditnote:1.0.0`, building on the EN 16931 UBL rules 1.3.8
     * Rules taken from https://github.com/vasiljevic/en16931-srbdt-va (licensed under EUPL v1.2)
-    * Added the Serbian SEO (Sistem Elektronskih Otpremnica) logistics documents Despatch Advice (eOtpremnica) and Receipt Advice (ePrijemnica). See [#68](https://github.com/phax/phive-rules/issues/68)
+    * Added the Serbian SEO (Sistem Elektronskih Otpremnica) logistics documents Despatch Advice (eOtpremnica) and Receipt Advice (ePrijemnica).
+      See [#68](https://github.com/phax/phive-rules/issues/68)
         * UBL VES coordinates `rs.gov.mfin.logistics:ubl-despatch-advice:1.1.0` and `rs.gov.mfin.logistics:ubl-receipt-advice:1.1.0`
         * The Ministry of Finance only publishes UBL 2.1 example documents for SEO, so these perform UBL 2.1 XSD validation only (no Serbia-specific or Peppol Logistics BIS business rules)
 * Updated Peppol OM Tax Data Document (TDD) 1.0.0 rules to the final release (2026-06-23) from https://docs.peppol.eu/poac/om/om-tdd/
-* Added support for France CTC 1.4.0 validation rules, building on EN 16931 1.3.16, effective 2026-09-01. See [#69](https://github.com/phax/phive-rules/issues/69)
+* Added support for France CTC 1.4.0 validation rules, building on EN 16931 1.3.16, effective 2026-09-01.
+  See [#69](https://github.com/phax/phive-rules/issues/69)
     * VES coordinates `fr.ctc:ubl-invoice:1.4.0`, `fr.ctc:ubl-creditnote:1.4.0`, `fr.ctc:cii:1.4.0`, `fr.ctc:cdar:1.4.0`, `fr.ctc:extended-ubl-invoice:1.4.0`, `fr.ctc:extended-ubl-creditnote:1.4.0` and `fr.ctc:extended-cii:1.4.0`
 
 v4.3.8 - 2026-06-15
@@ -701,16 +710,20 @@ v4.3.3 - 2026-05-21
 * Added Simplerinvoicing Invoice 2.0.3.13, Simplerinvoicing 2.0 G-Account extension 1.0.13 and NLCIUS-CII 1.0.3.13.
 
 v4.3.2 - 2026-05-13
-* Added new submodule `phive-rules-osa` for Hungarian NAV Online Számla (OSA) v2.0 and v3.0 XSD validation. See [#64](https://github.com/phax/phive-rules/issues/64) - thx @krisraich
+* Added new submodule `phive-rules-osa` for Hungarian NAV Online Számla (OSA) v2.0 and v3.0 XSD validation.
+  See [#64](https://github.com/phax/phive-rules/issues/64) - thx @krisraich
     * VES coordinates `hu.gov.nav.osa:invoiceData:2.0`, `hu.gov.nav.osa:invoiceAnnulment:2.0`, `hu.gov.nav.osa:invoiceData:3.0` and `hu.gov.nav.osa:invoiceAnnulment:3.0`
 * Updated Peppol PINT Oman (OM) 1.0.0 rules (2026-Q2-FIN snapshot)
-* Added OIOUBL 1.17.2 rules. See [#65](https://github.com/phax/phive-rules/issues/65)
+* Added OIOUBL 1.17.2 rules.
+  See [#65](https://github.com/phax/phive-rules/issues/65)
 * Deprecated all previous OIOUBL 1.x releases (1.16.1 and 1.17.1)
 
 v4.3.1 - 2026-05-09
 * Removed OSGI bundling
-* Added support for France CTC 1.3.1 validation rules. See [#63](https://github.com/phax/phive-rules/issues/63) - thx @gastoncocco
-* Added new submodule `phive-rules-turkey` for Turkey UBL-TR 1.2.1 / e-Fatura validation. See [#62](https://github.com/phax/phive-rules/issues/62) - thx @andreabrunelli-ecosio
+* Added support for France CTC 1.3.1 validation rules.
+  See [#63](https://github.com/phax/phive-rules/issues/63) - thx @gastoncocco
+* Added new submodule `phive-rules-turkey` for Turkey UBL-TR 1.2.1 / e-Fatura validation.
+  See [#62](https://github.com/phax/phive-rules/issues/62) - thx @andreabrunelli-ecosio
     * Bare UBL VES coordinates `tr.efatura:invoice:1.2.1`, `tr.efatura:application-response:1.2.1`, `tr.efatura:despatch-advice:1.2.1` and `tr.efatura:receipt-advice:1.2.1` — UBL 2.1 XSD plus the GİB `UBL-TR_Main_Schematron` rules
     * SBDH-wrapped Zarf VES coordinate `tr.efatura:zarf:1.2.1` — validates the full envelope (`sh:StandardBusinessDocument` + `ef:Package` + inner UBL document) using `ph-sbdh` for the wrapper schemas; only this VES exercises the envelope-tier rules (envelope-type / element-type compatibility, sender/receiver `VKN_TCKN`, package cardinality, sender ↔ inner-document party cross-checks)
     * Local fix to the GİB Schematron: reordered `<sch:ns>` declarations to come before `<sch:include>` so the compiled XSLT emits SVRL with valid element ordering (`ns-prefix-in-attribute-values` before `active-pattern`); without this, ph-schematron's strict SVRL parser threw "Internal error interpreting Schematron result" on every document
@@ -734,8 +747,10 @@ v4.2.4 - 2026-03-23
 
 v4.2.3 - 2026-03-12
 * Requires phive 12.0.1 or later
-* Added Croatian eRacun v1.0.3 rules (release 2026-03-06). See [#56](https://github.com/phax/phive-rules/issues/56)
-* Added OIOUBL 1.17.1 rules. See [#54](https://github.com/phax/phive-rules/issues/54)
+* Added Croatian eRacun v1.0.3 rules (release 2026-03-06).
+  See [#56](https://github.com/phax/phive-rules/issues/56)
+* Added OIOUBL 1.17.1 rules.
+  See [#54](https://github.com/phax/phive-rules/issues/54)
 * Deprecated OIOUBL 1.17.0-RC rules
 
 v4.2.2 - 2026-03-05
@@ -744,7 +759,8 @@ v4.2.2 - 2026-03-05
 v4.2.1 - 2026-03-03
 * Renamed all "Peppol PINT UAE" to "Peppol PINT AE" for consistency
 * Fixed the version suffix for "Peppol PINT AE" release 2025-11 from "1.0.1" to "1.0.2"
-* Moved the OIOUBL rules to the class `OIOUBLLegacyValidation` as it was discontinued from the government. See [#53](https://github.com/phax/phive-rules/issues/53)
+* Moved the OIOUBL rules to the class `OIOUBLLegacyValidation` as it was discontinued from the government.
+  See [#53](https://github.com/phax/phive-rules/issues/53)
 
 v4.2.0 - 2026-02-22
 * Updated to phive 12.x
@@ -752,7 +768,8 @@ v4.2.0 - 2026-02-22
 v4.1.8 - 2026-02-18
 * Added Croatian eRacun v1.0.2 rules (release 2026-01-24)
 * Updated to XRechnung 3.0.2 Schematron Rules 2.5.0
-* Added support for France CTC 1.3.0 validation rules. They now include the EN16931 1.3.15 validation rules.
+* Added support for France CTC 1.3.0 validation rules.
+  They now include the EN16931 1.3.15 validation rules.
 * Added support for France Extended CTC 1.3.0 validation rules
 
 v4.1.7 - 2026-01-28
@@ -762,29 +779,41 @@ v4.1.6 - 2026-01-28
 * Updated to AE PINT 1.0.2-hotfix2 rules.
 
 v4.1.5 - 2026-01-27
-* Added AE TDD 1.0.2 rules. See [#51](https://github.com/phax/phive-rules/issues/51)
-* Updated to AE PINT 1.0.2-hotfix rules. See [#51](https://github.com/phax/phive-rules/issues/51)
-* Updated to Peppol BIS Billing 3.0.20-hotfix rules. See [#52](https://github.com/phax/phive-rules/issues/52)
+* Added AE TDD 1.0.2 rules.
+  See [#51](https://github.com/phax/phive-rules/issues/51)
+* Updated to AE PINT 1.0.2-hotfix rules.
+  See [#51](https://github.com/phax/phive-rules/issues/51)
+* Updated to Peppol BIS Billing 3.0.20-hotfix rules.
+  See [#52](https://github.com/phax/phive-rules/issues/52)
 
 v4.1.4 - 2026-01-23
-* Added Croatian eRacun v1.0.1 rules. See [#49](https://github.com/phax/phive-rules/issues/49)
-* Added OIOUBL 1.17.0-RC rules. See [#50](https://github.com/phax/phive-rules/issues/50)
+* Added Croatian eRacun v1.0.1 rules.
+  See [#49](https://github.com/phax/phive-rules/issues/49)
+* Added OIOUBL 1.17.0-RC rules.
+  See [#50](https://github.com/phax/phive-rules/issues/50)
 * Fixed validity start date of OIOUBL 1.16.1 rules to be in November 2025
 * Deprecated OIOUBL 1.15.2 rules.
 
 v4.1.3 - 2026-01-13
-* Added support for Peppol AE TDD v1.0.1. See [#48](https://github.com/phax/phive-rules/issues/48)
+* Added support for Peppol AE TDD v1.0.1.
+  See [#48](https://github.com/phax/phive-rules/issues/48)
 
 v4.1.2 - 2025-12-13
-* Added support for Peppol AE Tax Data Document v1.0.0. See [#43](https://github.com/phax/phive-rules/issues/43)
-* Added support for ZuGFERD 2.4 - all profiles (XML only). See [#44](https://github.com/phax/phive-rules/issues/44)
+* Added support for Peppol AE Tax Data Document v1.0.0.
+  See [#43](https://github.com/phax/phive-rules/issues/43)
+* Added support for ZuGFERD 2.4 - all profiles (XML only).
+  See [#44](https://github.com/phax/phive-rules/issues/44)
 * Deprected ZuGFERD 2.3.2 version
-* Added OIOUBL 1.16.1 rules. See [#42](https://github.com/phax/phive-rules/issues/42) - thx @NielsenEDI
+* Added OIOUBL 1.16.1 rules.
+  See [#42](https://github.com/phax/phive-rules/issues/42) - thx @NielsenEDI
 * Deprecated Simplerinvoicing Invoice 2.0.3.10, Simplerinvoicing 2.0 G-Account extension 1.0.10 and NLCIUS-CII 1.0.3.9
-* Added Simplerinvoicing Invoice 2.0.3.12, Simplerinvoicing 2.0 G-Account extension 1.0.12 and NLCIUS-CII 1.0.3.12. See [#45](https://github.com/phax/phive-rules/issues/45)
+* Added Simplerinvoicing Invoice 2.0.3.12, Simplerinvoicing 2.0 G-Account extension 1.0.12 and NLCIUS-CII 1.0.3.12.
+  See [#45](https://github.com/phax/phive-rules/issues/45)
 * Deprecated Peppol BIS 2024.11 release, as 2025.5 release is already mandatory
-* Added Peppol BIS 2025-11 release. See [#46](https://github.com/phax/phive-rules/issues/46)
-* Added Peppol PINT 2025-11 releases. See [#47](https://github.com/phax/phive-rules/issues/47)
+* Added Peppol BIS 2025-11 release.
+  See [#46](https://github.com/phax/phive-rules/issues/46)
+* Added Peppol PINT 2025-11 releases.
+  See [#47](https://github.com/phax/phive-rules/issues/47)
 * Deprecated Peppol PINT AE 2025.06 release.
 * Deprecated Peppol PINT JP 1.1.0 release.
 * Deprecated Peppol PINT MY 1.1.0 release.
@@ -794,20 +823,24 @@ v4.1.2 - 2025-12-13
 v4.1.1 - 2025-11-18
 * Added support for CDAR D22B XML Schema
 * Added support for France CTC 1.2.0 validation rules and deprecated rules v0.1 (on UBL, CII and CDAR)
-* Added support for EN 16931 rules v1.3.15 format and deprecated v1.3.13. See [#41](https://github.com/phax/phive-rules/issues/41)
-* Added support for Croatian eRacun v1.0.0 rules (new submodule `phive-rules-eracun`). See [#40](https://github.com/phax/phive-rules/issues/40)
+* Added support for EN 16931 rules v1.3.15 format and deprecated v1.3.13.
+  See [#41](https://github.com/phax/phive-rules/issues/41)
+* Added support for Croatian eRacun v1.0.0 rules (new submodule `phive-rules-eracun`).
+  See [#40](https://github.com/phax/phive-rules/issues/40)
 
 v4.1.0 - 2025-11-16
 * Updated to ph-commons 12.1.0
 * Using JSpecify annotations
-* Added Poland KSeF FA(3) format. See [#39](https://github.com/phax/phive-rules/issues/39)
+* Added Poland KSeF FA(3) format.
+  See [#39](https://github.com/phax/phive-rules/issues/39)
 
 v4.0.3 - 2025-10-02
 * Added support for Peppol Singapore BIS Order Balance 1.0
 * Added support for Peppol PINT EU 1.0.0 (v2025.10)
 
 v4.0.2 - 2025-09-26
-* Added support for Poland KSeF validation rules. See [#20](https://github.com/phax/phive-rules/issues/20) - thx @krisraich
+* Added support for Poland KSeF validation rules.
+  See [#20](https://github.com/phax/phive-rules/issues/20) - thx @krisraich
 
 v4.0.1 - 2025-09-15
 * Added support for France CTC 0.1 validation rules
@@ -849,7 +882,8 @@ v3.2.10 - 2025-03-31
 
 v3.2.9 - 2025-03-27
 * Updated to XRechnung 3.0.2 Schematron Rules 2.3.0
-* Added Peppol BIS Singapore 2024.12 (aka BIS 3.0.14). See [#28](https://github.com/phax/phive-rules/issues/28) - thx @xiongnan2603
+* Added Peppol BIS Singapore 2024.12 (aka BIS 3.0.14).
+  See [#28](https://github.com/phax/phive-rules/issues/28) - thx @xiongnan2603
 * Deprecated Peppol BIS Singapore 2023.7 and 2023.12
 
 v3.2.8 - 2025-03-19
@@ -870,7 +904,8 @@ v3.2.6 - 2025-02-11
 * Deprecated OIOUBL 1.13.2 rules
 
 v3.2.5 - 2025-02-03
-* Fixed the "valid per" date of the Peppol 2024-11 release. See [#26](https://github.com/phax/phive-rules/issues/26) - thx @wildhai
+* Fixed the "valid per" date of the Peppol 2024-11 release.
+  See [#26](https://github.com/phax/phive-rules/issues/26) - thx @wildhai
 
 v3.2.4 - 2025-01-08
 * Added specific support for XRechnung Extension (for versions 2.0.1, 2.1.1, 2.2.0, 2.3.1, 3.0.0, 3.0.1 and 3.0.2)
@@ -980,7 +1015,8 @@ v3.1.3 - 2023-11-03
 * Added support for Peppol Reporting TSR v1.0.4 and deprecated v1.0.3
 
 v3.1.2 - 2023-10-12
-* Added support for SG-PEPPOL 2023.7 rules. See [issue #18](https://github.com/phax/phive-rules/issues/18) - thx @Sivasgebiz
+* Added support for SG-PEPPOL 2023.7 rules.
+  See [issue #18](https://github.com/phax/phive-rules/issues/18) - thx @Sivasgebiz
 * Deprecated SG-PEPPOL 1.0.3 rules
 * Moved SG-PEPPOL 1.0.2 rules from `phive-rules-peppol` to `phive-rules-peppol-legacy`
 * Added support for EN 16931 rules v1.3.11 format and deprecated v1.3.9
@@ -1022,7 +1058,8 @@ v3.0.4 - 2023-06-27
 v3.0.3 - 2023-04-30
 * Requires ph-ubl 8.0.2 or later
 * Added support for UBL 2.4-CSD01
-* Added support for Japan PINT Invoice and Credit Note 0.1.2. See [issue #16](https://github.com/phax/phive-rules/issues/16) - thx @dwillekens
+* Added support for Japan PINT Invoice and Credit Note 0.1.2.
+  See [issue #16](https://github.com/phax/phive-rules/issues/16) - thx @dwillekens
 
 v3.0.2 - 2023-04-12
 * Added support for EN 16931 1.3.10 format and deprecated EN 16931 1.3.6a, 1.3.7 and 1.3.8 versions
@@ -1075,7 +1112,8 @@ v2.1.15 - 2022-07-06
 * Added support for OIOUBL 1.12.3
 
 v2.1.14 - 2022-05-19
-* Fixed the EN 16931 UBL 1.3.8 XSLT version. That does not impact the Peppol May 2022 release.
+* Fixed the EN 16931 UBL 1.3.8 XSLT version.
+  That does not impact the Peppol May 2022 release.
 * Added support for CIUS-RO 1.0.3 - thanks to @yleider for the PR :heart:
 * Added support for CIUS-RO 1.0.4
 
@@ -1153,7 +1191,8 @@ v2.1.0 - 2021-03-22
 * Dropped support for `EN 16931 EDIFACT/ISO 20625 1.0.0`
 
 v2.0.5 - 2021-03-09
-* Extracted new submodule `phive-rules-peppol-legacy` to reduce the size of the default library. Only the latest two versions are contained in the main `phive-rules-peppol` module - older versions will be moved to `phive-rules-peppol-legacy`.
+* Extracted new submodule `phive-rules-peppol-legacy` to reduce the size of the default library.
+  Only the latest two versions are contained in the main `phive-rules-peppol` module - older versions will be moved to `phive-rules-peppol-legacy`.
 
 v2.0.4 - 2021-01-27
 * Updated to phive 7.1.0
