@@ -293,7 +293,7 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 v5.0.0 - work in progress
 * Java 21 is now the minimum requirement
-* Updated to phive 13.0.0, ph-schematron 11.2.0, phive-rules-shared 2.0.0 and phive-rules-foundations 6.0.0
+* Updated to phive 13.0.1, ph-schematron 11.2.0, phive-rules-shared 2.0.0 and phive-rules-foundations 6.0.0
   * See the [phive migration guide](https://github.com/phax/phive#migration-from-v12-to-v13) for the API changes visible to users of these rules (e.g. `ValidationContext`, `ValidationExecutorPartial`)
 * Removed the deprecated module `phive-rules-api` - use `phive-rules-shared` instead
 * The Peppol BIS Envelope Rules of the SBDH envelope VES (`org.peppol.bis3.sbdh-envelope`) are created with an explicit namespace context, as the phive 13 copy constructor of `ValidationExecutorSchematronBuilder` dropped it and the rules were never applied

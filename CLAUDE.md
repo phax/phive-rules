@@ -75,7 +75,7 @@ Each `{Format}Validation.java` class:
                 .registerInto (aRegistry);
    ```
    Mark superseded VES with `.deprecated ()`.
-   Do not derive an executor with `new ValidationExecutorSchematronBuilder (existingExecutor).prerequisiteXPath (...)`: in phive 13.0.0 the copy constructor only takes the namespace context from an existing prerequisite, so the new prerequisite XPath has no namespace bindings and silently evaluates to `false`. Use `ValidationExecutorSchematronBuilder.xslt2 (res).namespaceContext (...).prerequisiteXPath (...)` directly.
+   An executor with an additional prerequisite can be derived with `new ValidationExecutorSchematronBuilder (existingExecutor).prerequisiteXPath (...)` since phive 13.0.1. In 13.0.0 the copy constructor only took the namespace context from an existing prerequisite, so the new prerequisite XPath had no namespace bindings and silently evaluated to `false` - therefore the SBDH envelope classes build their executor directly with `ValidationExecutorSchematronBuilder.xslt2 (res).namespaceContext (...).prerequisiteXPath (...)`.
    Cross-module prerequisites (e.g. an EN 16931 VES that a CIUS builds on) are fetched with `PhiveRulesHelper.requireVESID (aRegistry, coord)`, which throws `PhiveRulesInitializationException` if the prerequisite is not yet registered.
 
 ### XSLT processor and time zone (since v5.0.0)
@@ -102,7 +102,7 @@ When adding a new module or a new VES coordinate, follow the **DVR Coordinate na
 
 | Dependency | Purpose |
 |---|---|
-| `phive-bom` (13.0.0) | PHIVE validation engine |
+| `phive-bom` (13.0.1) | PHIVE validation engine |
 | `ph-schematron` (11.2.0) | Schematron processing (Saxon 13 and phoxtrot as XSLT processors) |
 | `ph-ubl` (10.3.0) | OASIS UBL bindings |
 | `ph-cii` (4.1.4) | UN/CEFACT CII bindings |
