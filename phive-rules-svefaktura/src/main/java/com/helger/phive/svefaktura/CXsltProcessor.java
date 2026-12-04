@@ -26,7 +26,7 @@ import com.helger.schematron.saxon.SaxonXsltProcessor;
  * instance each is enough.
  *
  * @author Philip Helger
- * @since 5.0.0
+ * @since 5.1.0
  */
 @Immutable
 final class CXsltProcessor

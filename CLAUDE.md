@@ -7,10 +7,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **phive-rules** is a Maven multi-module project providing preconfigured validation rules for [PHIVE](https://github.com/phax/phive) (Philip Helger Integrative Validation Engine). It contains the aggregator `phive-rules-all`, the BOM `phive-rules-bom`, and one module per e-invoicing document format (EN 16931, Peppol, XRechnung, UBL.BE, etc.).
 
 Two sibling repositories hold parts of the same ecosystem, with the same Maven group `com.helger.phive.rules` and unchanged VES coordinates:
-- [phive-rules-foundations](https://github.com/phax/phive-rules-foundations) (`../phive-rules-foundations`, version line 6.x since phive-rules 5.0.0; 5.x before) — the XSD-only foundational formats. **`phive-rules` depends on it**, so it must be installed/released first.
+- [phive-rules-foundations](https://github.com/phax/phive-rules-foundations) (`../phive-rules-foundations`, version line 6.x since phive-rules 5.1.0; 5.x before) — the XSD-only foundational formats. **`phive-rules` depends on it**, so it must be installed/released first.
 - [phive-rules-legacy](https://github.com/phax/phive-rules-legacy) (`../phive-rules-legacy`, version line in lockstep, since 4.6.0) — the outdated rule sets: `phive-rules-peppol-legacy`, `phive-rules-oioubl-legacy` and `phive-rules-all-legacy`. **It depends on `phive-rules`**, so it is built/released last.
 
 Full release order: `phive-rules-shared` → `phive-rules-foundations` → `phive-rules` → `phive-rules-legacy`.
+
+Exception to "XSD-only formats live in foundations": `phive-rules-brazil` (Brazilian DF-e and NFS-e) moved from `phive-rules-foundations` (released there as 5.0.6 to 5.0.8) into this repo in 5.1.0, because its schema packages change every few weeks. That version clash is why there is no phive-rules 5.0.0: the artefact must never get a lower version than 5.0.8.
 
 When retiring a rule set to `phive-rules-legacy`, move the registration code **and** every classpath resource it loads. Leaving XSLTs behind compiles fine and only fails at test/runtime — see `{Format}ValidationTest.testFilesExist`.
 
@@ -25,7 +27,7 @@ mvn test -pl phive-rules-peppol      # Tests for one module
 mvn test -pl phive-rules-peppol -Dtest=PeppolValidationTest  # Single test class
 ```
 
-Java 21 is the minimum since v5.0.0 (required by phive 13, ph-schematron 11, phive-rules-shared 2 and phive-rules-foundations 6); `java.version` is set in the parent POM. CI builds/tests on 21 and 25 and deploys snapshots from 21. Use `j21 && mvn ...` locally.
+Java 21 is the minimum since v5.1.0 (required by phive 13, ph-schematron 11, phive-rules-shared 2 and phive-rules-foundations 6); `java.version` is set in the parent POM. CI builds/tests on 21 and 25 and deploys snapshots from 21. Use `j21 && mvn ...` locally.
 
 ## Architecture
 
@@ -53,7 +55,7 @@ phive-rules-{format}/
 
 ### Shared helpers: `phive-rules-shared`
 
-The shared helpers used by all format modules live in the external `phive-rules-shared` artefact (package `com.helger.phive.rules.shared`, sibling repo `../phive-rules-shared`). The former deprecated shim module `phive-rules-api` was removed in v5.0.0.
+The shared helpers used by all format modules live in the external `phive-rules-shared` artefact (package `com.helger.phive.rules.shared`, sibling repo `../phive-rules-shared`). The former deprecated shim module `phive-rules-api` was removed in v5.1.0.
 - `DVRHelper` — creates `DVRCoordinate` instances with version parsing
 - `PhiveRulesHelper` — `createXslt1/2/3 (res, nsCtx, xsltProcessor, timeZone)` for prebuilt XSLT executors; `requireVESID (registry, coord)` looks up a prerequisite VES and throws `PhiveRulesInitializationException` if it is not yet registered
 - `PhiveRulesUBLHelper` / `PhiveRulesCIIHelper` — format-specific XSLT executors with the matching namespace context (`createXslt2Ubl21 (res, xsltProcessor, timeZone)`, `createXslt2CiiD16B (...)` etc.; the old `createXSLT_UBL21 (res)` style methods are deprecated)
@@ -78,7 +80,7 @@ Each `{Format}Validation.java` class:
    An executor with an additional prerequisite can be derived with `new ValidationExecutorSchematronBuilder (existingExecutor).prerequisiteXPath (...)` since phive 13.0.1. In 13.0.0 the copy constructor only took the namespace context from an existing prerequisite, so the new prerequisite XPath had no namespace bindings and silently evaluated to `false` - therefore the SBDH envelope classes build their executor directly with `ValidationExecutorSchematronBuilder.xslt2 (res).namespaceContext (...).prerequisiteXPath (...)`.
    Cross-module prerequisites (e.g. an EN 16931 VES that a CIUS builds on) are fetched with `PhiveRulesHelper.requireVESID (aRegistry, coord)`, which throws `PhiveRulesInitializationException` if the prerequisite is not yet registered.
 
-### XSLT processor and time zone (since v5.0.0)
+### XSLT processor and time zone (since v5.1.0)
 
 Every `createXslt…` call passes the XSLT processor explicitly - `CXsltProcessor.SAXON` or `CXsltProcessor.PHOXTROT` - plus a time zone (`null` = system default). `CXsltProcessor` is a package-private constants class in the package of every rule module (one per module); the processors are immutable, so all classes of a module share these two instances. Never create a processor instance inline. A new rule module gets its own `CXsltProcessor` (copy it from a sibling module).
 - The processor was chosen per XSLT by a benchmark over the test files (Saxon vs phoxtrot, identical results required): phoxtrot unless it was more than 5% slower in steady state; Saxon for XSLTs without test files. When adding a new version of a rule set, carry over the processor of the previous version, and use phoxtrot if Saxon cannot compile the XSLT.
@@ -111,8 +113,9 @@ When adding a new module or a new VES coordinate, follow the **DVR Coordinate na
 
 ### Module Dependencies
 
-- `phive-rules-shared` (external, from the standalone `phive-rules-shared` project, 2.x since v5.0.0) — base for all modules
+- `phive-rules-shared` (external, from the standalone `phive-rules-shared` project, 2.x since v5.1.0) — base for all modules
 - `phive-rules-en16931` — prerequisite for many country-specific modules
+- `phive-rules-brazil` is standalone and XSD only (no Schematron, so no XSLT processor or time zone): Brazilian DF-e (NF-e, CT-e, MDF-e, NFCom, NF3e, BP-e, NFAg, NFGas) and NFS-e Padrão Nacional; XSDs under `external/schemas/<format>/<schema package>/`, DVR version = layout version + schema package classifier (e.g. `4.0.0-pl010h_v1_03`); a new package is a new DVR version and the previous one is deprecated. Details per format in `phive-rules-brazil/docs/README.md`
 - `phive-rules-peppol` depends on `en16931`; `PeppolValidationSbdhEnvelope2026_05` / `PeppolValidationSbdhEnvelope2026_11` (Group ID `org.peppol.bis3.sbdh-envelope`) validate BIS Billing/Self-Billing documents inside an SBDH by applying the existing `eu.peppol.bis3` VES of the same version on the payload via phive's `VesXmlBuilder.addPartialVES` (`ValidationExecutorPartial`), so each must be registered after its `PeppolValidationYYYY_MM` - carry it over (new class) with every Peppol release. Upcoming Peppol releases are published below a quarter path (e.g. `https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/`) before they replace the constant pages; in-place hotfixes (e.g. 3.0.22-hotfix) are applied to the current coordinate
 - `phive-rules-peppol-logistics` is standalone (Peppol Logistics, UBL 2.1/2.3/2.4); its VES versions are per transaction, not per release
 - `phive-rules-energieefactuur` depends on `simplerinvoicing`

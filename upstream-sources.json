@@ -33,7 +33,7 @@
       "current": "1.3.17",
       "upstream-latest": "validation-1.3.17 (2026-10-12)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "release tags \"validation-X.Y.Z\"; assets en16931-{cii,ubl}-<v>.zip",
       "notes": "A new CEN release usually triggers follow-up releases of XRechnung, SimplerInvoicing, France CTC and Peppol. Version 1.3.6.a is a phax fork and not checked."
     },
@@ -52,9 +52,9 @@
       "current-upstream": "3.1.0",
       "upstream-latest": "3.1.0 (2026 Q4 release, published 2026-11-23, mandatory 2027-02-22, at https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/); 3.0.22-hotfix (released 2026-10-28, mandatory 2026-12-14) applied in place to 2026.5",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "top version on the release notes page; also watch for \"-hotfix\" suffixes. The page footers no longer show a PDK date - compare Last-Modified and SHA-256 of the downloadable .sch files with rule-source/openpeppol/<version> (silent in-place re-publications happen, e.g. 2026-08-18)",
-      "notes": "Repo versions are YYYY.M release months (see README \"Peppol Validation Artefact Versioning\"). Mapping: '2025.11 = 3.0.20 (-hotfix swapped in place), 2026.5 = 3.0.21 (3.0.22-hotfix swapped in place, #106), 2026.11 = 3.1.0 (#107).' Billing, Self-Billing and Post-Award share one YYYY.M coordinate per release. QUESTION: 'code says published 2026-05-18, release notes say 2026-05-20.' The Billing and Self-Billing pages also offer PeppolBIS-Envelope-Rules.sch (SBDH envelope rules, Last-Modified 2026-08-18) - registered as org.peppol.bis3.sbdh-envelope:*:2026.5 (#100); compare its hash too. The 2026-08-18 in-place re-publication (EAS 0158 added) was applied in place to the 2026.5 coordinates on 2026-11-13 (originals in docs/ with suffix -2026-08-18). The 3.0.22-hotfix changed only PEPPOL-EN16931-UBL.sch (rule P0112, 384 allowed for SK-SK); original in docs/ with suffix -2026-10-28. Upcoming releases are published below the constant page with a quarter suffix (e.g. /poacc/billing/3.0/2026-Q4/) before they replace the constant page. The 3.1.0 envelope rules (BR-SBDH-* case-insensitive) are registered as org.peppol.bis3.sbdh-envelope:*:2026.11.",
+      "notes": "Repo versions are YYYY.M release months (see README \"Peppol Validation Artefact Versioning\"). Mapping: '2025.11 = 3.0.20 (-hotfix swapped in place), 2026.5 = 3.0.21 (3.0.22-hotfix swapped in place, #106), 2026.11 = 3.1.0 (#107).' Billing, Self-Billing and Post-Award share one YYYY.M coordinate per release. QUESTION: 'code says published 2026-05-18, release notes say 2026-05-20.' The Billing and Self-Billing pages also offer PeppolBIS-Envelope-Rules.sch (SBDH envelope rules, Last-Modified 2026-08-18) - registered as org.peppol.bis3.sbdh-envelope:*:2026.5 (#100); compare its hash too. The 2026-08-18 in-place re-publication (EAS 0158 added) was applied in place to the 2026.5 coordinates on 2026-11-13 (originals in docs/ with suffix -2026-08-18). The 3.0.22-hotfix changed only PEPPOL-EN16931-UBL.sch (rule P0112, 384 allowed for SK-SK); original in docs/ with suffix -2026-10-28. Upcoming releases are published below the constant page with a quarter suffix (e.g. /poacc/billing/3.0/2026-Q4/) before they replace the constant page. The 3.1.0 envelope rules (BR-SBDH-* case-insensitive) are registered as org.peppol.bis3.sbdh-envelope:*:2026.11. 2026-12-04: the 2026-Q4 files were re-uploaded on 2026-11-27 and the constant-page files on 2026-11-23, without content changes; 2027-Q1/Q2 paths do not exist yet. The 2026-Q4 PeppolBIS-Envelope-Rules.sch (SHA-256 43be695f...) is byte-identical to rule-source/openpeppol/2026.11.",
       "issue": "https://github.com/phax/phive-rules/issues/107"
     },
     {
@@ -72,8 +72,8 @@
       "current-upstream": "3.1.0",
       "upstream-latest": "3.1.0 (2026 Q4 release, published 2026-11-23, mandatory 2027-02-22, at https://docs.peppol.eu/poacc/self-billing/3.0/2026-Q4/)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
-      "notes": "Mapping 2026.3 = 3.0.1, 2026.5 = 3.0.2, 2026.11 = 3.1.0. Both still not deprecated. The 2026-08-18 in-place re-publication (EAS 0158 added) was applied in place to the 2026.5 coordinates on 2026-11-13 (originals in docs/ with suffix -2026-08-18). The 2026-Q4 Self-Billing page still ships the unchanged 2026.5 PeppolBIS-Envelope-Rules.sch; the newer Billing version is used for both. Its CEN-EN16931-UBL.sch differs from the Billing copy only in an XML comment.",
+      "last-checked": "2026-12-04",
+      "notes": "Mapping 2026.3 = 3.0.1, 2026.5 = 3.0.2, 2026.11 = 3.1.0. Both still not deprecated. The 2026-08-18 in-place re-publication (EAS 0158 added) was applied in place to the 2026.5 coordinates on 2026-11-13 (originals in docs/ with suffix -2026-08-18). The 2026-Q4 Self-Billing page still ships the unchanged 2026.5 PeppolBIS-Envelope-Rules.sch; the newer Billing version is used for both. Its CEN-EN16931-UBL.sch differs from the Billing copy only in an XML comment. 2026-12-04: the 2026-Q4 page (re-uploaded 2026-11-27) still ships the 2026.5 envelope rules (SHA-256 96648791...).",
       "detect": "version on the release notes page AND Last-Modified / SHA-256 of the .sch files vs rule-source/openpeppol/<version>",
       "issue": "https://github.com/phax/phive-rules/issues/107"
     },
@@ -102,8 +102,8 @@
       "current-upstream": "3.1.0",
       "upstream-latest": "3.1.0 (2026 Q4 release, published 2026-11-23, mandatory 2027-02-22, at https://docs.peppol.eu/poacc/upgrade-3/2026-Q4/)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
-      "notes": "Mapping 2025.11 = 3.0.16, 2026.5 = 3.0.17, 2026.11 = 3.1.0. The 2026-08-18 in-place re-publication (EAS 0158 added) was applied in place to the 2026.5 coordinates on 2026-11-13 (originals in docs/ with suffix -2026-08-18). 3.1.0 examples Catalogue_Example.xml and catalogue-wo-response-use-case-5/6.xml violate the new PEPPOL-T19-B22701 (Item Property Name Code list) and are excluded from the tests.",
+      "last-checked": "2026-12-04",
+      "notes": "Mapping 2025.11 = 3.0.16, 2026.5 = 3.0.17, 2026.11 = 3.1.0. The 2026-08-18 in-place re-publication (EAS 0158 added) was applied in place to the 2026.5 coordinates on 2026-11-13 (originals in docs/ with suffix -2026-08-18). 3.1.0 examples Catalogue_Example.xml and catalogue-wo-response-use-case-5/6.xml violate the new PEPPOL-T19-B22701 (Item Property Name Code list) and are excluded from the tests. 2026-12-04: the 2026-Q4 Schematron ZIP was re-uploaded on 2026-11-27 (SHA-256 7dcca99b...); it differs from docs/BIS-Upgrade/PEPPOLBIS-Upgrade-Schematron-2026-11.zip only in the order of the top-level code list <let> declarations - semantically unchanged.",
       "detect": "version on the release notes page AND Last-Modified / SHA-256 of the Schematron ZIP contents vs rule-source/openpeppol/<version>",
       "issue": "https://github.com/phax/phive-rules/issues/107"
     },
@@ -140,7 +140,7 @@
       "current-upstream": "3.0.17",
       "upstream-latest": "3.0.17 (released 2026-06-08, mandatory 2026-09-08)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "The Schematron ZIP URL (peppolguide.sg/billing/files/SG-BIS-Billing3-Schematron.zip) is constant - watch the release notes."
     },
     {
@@ -155,7 +155,7 @@
       "url-status": "verified",
       "current": "1.0.2",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "1.0.1 and 1.0.2 only update the code lists to the latest Peppol BIS Billing 3 release (currency codes, units of measure, ICD, EAS) - verified by diffing SGBIS-TOB.sch. The repo coordinate is \"1.0\" while upstream uses 1.0.x - decide the DVR version for 1.0.2 (e.g. 1.0.2). Spec page: https://www.peppolguide.sg/po-balance/",
       "upstream-latest": "1.0.2 (released 2026-06-08, mandatory 2026-09-08); 1.0.1 (2025-12-11, mandatory 2026-03-11) was skipped",
       "detect": "top version on the release notes page; the Schematron ZIP URL https://www.peppolguide.sg/po-balance/files/SG-BIS-TOB-Schematron.zip is constant (Last-Modified 2026-06-11) - compare its hash",
@@ -209,7 +209,7 @@
       "current": "3.0.0",
       "upstream-latest": "peppol-directory-business-card-20180621.xsd (v3.0)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "XSD only, very stable."
     },
     {
@@ -234,7 +234,7 @@
       "current-upstream": "Peppol Logistics - Release 1.3.1 Hotfix",
       "upstream-latest": "Release 1.3.1 Hotfix (last updated 2026-09-16)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "Release name in the page header and the per-transaction syntax versions on the main page; the rules are in https://docs.peppol.eu/logistics/files/Schematron.zip and the examples in https://docs.peppol.eu/logistics/files/Examples.zip",
       "notes": "VES versions are the per-transaction syntax versions, not the release version. T123/T124 are validated against UBL 2.4, T120/T129 against UBL 2.1, all others against UBL 2.3. Two upstream examples were invalid and are fixed locally, marked with '[PH]' XML comments: ReceiptAdvice_Example_Full.xml (PEPPOL-T128-R023) and TransportationStatusRequest_Example_UseCase_04.xml (XSD element order). Re-apply when updating the examples."
     },
@@ -254,9 +254,9 @@
       "url": "https://peppol-docs.agid.gov.it/docs/attachments/",
       "url-status": "verified",
       "current": "3.2.1 (content of the 2026-08-17 re-publication, BIS 3.0.21)",
-      "upstream-latest": "3.2.1; all four ZIPs re-uploaded 2026-11-09 (Last-Modified) - contents identical to the 2026-08-17 re-publication except CRLF line endings in ENG/CEN/CEN-EN16931-UBL.sch; still based on Peppol BIS Billing 3.0.21 (without EAS 0158)",
+      "upstream-latest": "3.2.1; the Billing, Validator and Others ZIPs re-uploaded again on 2026-11-27 (Last-Modified; earlier 2026-11-09) - contents identical to the 2026-08-17 re-publication except CRLF line endings in ENG/CEN/CEN-EN16931-UBL.sch; still based on Peppol BIS Billing 3.0.21 (without EAS 0158)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "The directory itself is not listable (HTTP 404) - request the known files directly and compare Last-Modified / SHA-256: AGID-PEPPOL-Schematron-Billing-3.2.1.zip, AGID-PEPPOL-Validator-Billing-3.2.1.zip, AGID-PEPPOL-Schematron-Others-3.2.1.zip, AGID-Peppol-Esempi-Fattura-3.zip (the old names Esempi-*-3.2.1.zip return 404). Also probe the next version numbers. The TLS certificate chain fails curl's validation ('permitted subtree violation'), so the checker needs to tolerate that.",
       "notes": "AGID updates 3.2.1 in place without a version bump; the VES coordinates are kept (decision in #92). The ITA invoice folder lacks the wrapper AGID-EN16931-UBL.sch since 2026-08-17 - the previous one is kept (see phive-rules-peppol-italy/docs/README.md). Secondary: https://peppol-docs.agid.gov.it/docs/my_index_fatt-ENG.jsp shows \"Peppol BIS Billing 3.0.21.1(IT)\".",
       "issue": "https://github.com/phax/phive-rules/issues/92"
@@ -275,7 +275,7 @@
       "current": "1.1.3",
       "upstream-latest": "1.1.3 (2026-06-05)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24"
+      "last-checked": "2026-12-04"
     },
     {
       "id": "pint-ae",
@@ -294,7 +294,7 @@
       "current-upstream": "1.0.5",
       "upstream-latest": "1.0.5 (PDK 1.4.4, 2026-11-17)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "version AND the PDK release date in the page footer - hotfixes replace Schematrons in place under the same version",
       "notes": "Mapping 2026.3 = 1.0.3, 2026.5 = 1.0.4, 2026.11 = 1.0.5. QUESTION: '2026.3 VALID_PER is 2026-01-21 but its comment says \"from 2026-03-25\".' On 2026-11-24 the unversioned url (and /poac/ae/ae-tdd/) still showed 1.0.4 (PDK 2026-07-29); 1.0.5 is only published under https://docs.peppol.eu/poac/ae/v1.0.5/ - also probe the next versioned URL (v1.0.6/, v1.1.0/).",
       "issue": "https://github.com/phax/phive-rules/issues/103"
@@ -315,7 +315,7 @@
       "current": "1.1.3",
       "upstream-latest": "1.1.3 (2026-05-21)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24"
+      "last-checked": "2026-12-04"
     },
     {
       "id": "pint-eu",
@@ -332,7 +332,7 @@
       "current-upstream": "1.1.1",
       "upstream-latest": "1.1.1 (2026-06-09)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "Mapping 2025.10 = 1.0.0, 2025.11 = 1.0.1, 2026.6 = 1.1.1."
     },
     {
@@ -351,7 +351,7 @@
       "current": "1.1.3",
       "upstream-latest": "1.1.3 for all three (2026-05-18)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "Standard, NTR and SB are released together."
     },
     {
@@ -370,7 +370,7 @@
       "current": "1.3.1",
       "upstream-latest": "1.3.1 (2026-06-05)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "QUESTION: 1.2.1 is not deprecated, but the newer 1.3.0 is - intended?"
     },
     {
@@ -389,7 +389,7 @@
       "current": "1.0.1",
       "upstream-latest": "1.0.1 (PDK 1.4.4, 2026-07-29)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "version AND PDK release date - Schematrons were refreshed several times under the same version"
     },
     {
@@ -406,7 +406,7 @@
       "current": "1.4.1",
       "upstream-latest": "1.4.1 (2026-05-25)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24"
+      "last-checked": "2026-12-04"
     },
     {
       "id": "tdd-ae",
@@ -421,7 +421,7 @@
       "current": "1.0.5",
       "upstream-latest": "1.0.5 (2026-11-17)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "issue": "https://github.com/phax/phive-rules/issues/104",
       "notes": "On 2026-11-24 the unversioned url still showed 1.0.4; 1.0.5 is only at https://docs.peppol.eu/poac/ae/v1.0.5/ae-tdd/. The archived docs/AE TDD/ae-tdd-resources-dev-1.0.4.zip (2026-07-22) is older than the upstream 1.0.4 package (2026-07-29, message-only changes in ibr-tdd-44/45/55); the rule source peppol-ae-tdd-1.0.4.sch already matches 2026-07-29."
     },
@@ -438,7 +438,7 @@
       "current": "1.0.1",
       "upstream-latest": "1.0.1 (PDK 1.4.4, 2026-07-29)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "version AND PDK release date (in-place refreshes happened for 1.0.0)",
       "notes": "A 1.0.2 review candidate was announced to members (review period until 2026-12-07) - for review only, not tracked until released."
     },
@@ -454,7 +454,7 @@
       "url-status": "verified",
       "current": "1.1.0",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "Note the path /tdd/sk/, not /poac/sk/. Versioned pages exist since 1.1.0: https://docs.peppol.eu/tdd/sk/v1.1.0/tdd-sk/ (resources.zip there, Last-Modified 2026-11-20). On 2026-11-23 the unversioned url still showed 1.0.0 (2026-04-14) - also probe the next versioned URL (v1.1.1/, v1.2.0/). 1.1.0 is mandatory from 2026-11-25. The XSD in 1.1.0 is byte-identical to 1.0.0 (peppol-sk 2026-04-14). The two WithoutTaxes examples are not XSD valid (missing cbc:TaxAmount) and are excluded from the tests.",
       "upstream-latest": "1.1.0 (2026-11-20, PDK 1.4.4)",
       "detect": "version and release date on the page (release notes: https://docs.peppol.eu/tdd/sk/tdd-sk/release-notes/); resources package https://docs.peppol.eu/tdd/sk/tdd-sk/resources.zip for hash comparison",
@@ -473,7 +473,7 @@
       "current": "1.1.0",
       "upstream-latest": "1.1.0 (2026-09-14)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "QUESTION: the URL contains the version, so it cannot show a newer one. Is there a stable ViDA URL? The unversioned page https://test-docs.peppol.eu/vida/Vida-tdd/ (verified 2026-11-13, linked from https://test-docs.peppol.eu/vida/) shows 1.1.0 (15 Sep 2026) with identical Schematrons - candidate stable URL."
     },
     {
@@ -489,9 +489,9 @@
       "current": "2026.9.8",
       "upstream-latest": "package with last changelog entry 2026-09-08",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "redirects to a ZIP; compare ZIP hash and the date of the last changelog entry inside",
-      "notes": "The Schematron carries no version (title \"v0.3.4\" since 2025-01); the repo version is the changelog date. Since 2026-11-24 go.gov.sg returns an HTML page that redirects via JavaScript to https://file.go.gov.sg/gstinvoicenowreq-resources.zip (verified)."
+      "notes": "The Schematron carries no version (title \"v0.3.4\" since 2025-01); the repo version is the changelog date. go.gov.sg redirects to https://file.go.gov.sg/gstinvoicenowreq-resources.zip (on 2026-11-24 via an HTML page with JavaScript, on 2026-12-04 via HTTP 302). ZIP of 2026-12-04: Last-Modified 2026-09-08, SHA-256 3f2bddbc1c0ea1d2..."
     },
     {
       "id": "xrechnung",
@@ -511,7 +511,7 @@
       "current-upstream": "Schematron 2.6.0",
       "upstream-latest": "v2.6.0 (2026-09-02)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "compare the Schematron release version (2.x), not the XRechnung version - the coordinate may stay 3.0.2",
       "notes": "Tag names changed from \"release-2.4.0\" to \"v2.5.0\". validator-configuration-xrechnung (v2026-08-31) is reference material only. QUESTION: 3.0.0 and 3.0.1 are still not deprecated - intended?"
     },
@@ -550,7 +550,7 @@
       "current": "1.17.0",
       "upstream-latest": "PEPPOL_DK_CIUS_2026-08-03_v1.17.0.ff275f9.zip",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "file names PEPPOL_DK_CIUS_<date>_v<ver>.<sha>.zip",
       "notes": "Secondary signal is the Nemhandel RSS feed https://nemhandel.dk/nyheder_releases.xml"
     },
@@ -567,9 +567,9 @@
       "current": "1.17.2",
       "upstream-latest": "OIOUBL_Schematron_2026-05-01_v1.17.2.ec0bcd89.zip",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "file names OIOUBL_Schematron_<date>_v<ver>.<sha>.zip; ignore \"RC\" files (or report as early warning)",
-      "notes": "QUESTION: should RC packages trigger a notification?"
+      "notes": "QUESTION: should RC packages trigger a notification? 2026-12-04: newest RC still v1.17.RC (2026-01-15), no 1.18 RC."
     },
     {
       "id": "ehf-g3",
@@ -582,9 +582,9 @@
       "url": "https://github.com/anskaffelser/ehf-postaward-g3/releases",
       "url-status": "verified",
       "current": "release 2026-09 (no.ehf.g3:*:3.0.4, despatch-advice/payment-request 3.0.3, invoice-self-billing/creditnote-self-billing 3.0.0)",
-      "upstream-latest": "2026-09-29",
+      "upstream-latest": "2026-12-02 (no rule changes against 2026-09: compare_schematron.py empty, only Timestamp lines and README differ)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "Many upstream releases contain no rule changes (text only) - compare the asserts of the Schematron packages, not the release dates. Each release ships ehf-postaward-g3-schematron-<date>.zip. Self-Billing is based on the EN 16931 1.3.16 VES (the package only contains the SB rules).",
       "issue": "https://github.com/phax/phive-rules/issues/95"
     },
@@ -632,7 +632,7 @@
       "current": "2.0.3.14 (g-account 1.0.14, nlcius-cii 1.0.3.14)",
       "upstream-latest": "release 2026-11-27 (GitHub pre-release, in effect 2027-02-22)",
       "status": "up-to-date",
-      "last-checked": "2026-11-27",
+      "last-checked": "2026-12-04",
       "detect": "release tags are dates YYYY-MM-DD; old v2.0.x git tags are irrelevant",
       "notes": "Repo moved from Simplerinvoicing/validation (README.md:53 still has the old URL, which redirects). Upstream calls the G-Account version \"1.0.2.13\", the repo \"1.0.13\". Release 2026-11-27 implemented in 4.7.4 (2.0.3.12 deprecated, 2.0.3.13 kept active)."
     },
@@ -649,7 +649,7 @@
       "current": "3.1.0",
       "upstream-latest": "v3.1.0 (2022-12-20)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "Inactive since 2022. QUESTION: keep checking (low frequency) or treat as frozen?"
     },
     {
@@ -668,7 +668,7 @@
       "current": "1.4 (timecard 1.4.2)",
       "upstream-latest": "TimeCard v1.4.2 (2024-10-07, adds hour type \"Break\"); other three unchanged",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "gh api repos/setu-standards/xml-specifications/commits?path=setu/validator, or hash of the 4 source files",
       "notes": "Upstream sub-versions (1.4.1, 1.4.2) only appear in in-file changelog comments. QUESTION: 'adopt TimeCard 1.4.2, and as which DVR version?'",
       "issue": "https://github.com/phax/phive-rules/issues/94"
@@ -696,7 +696,7 @@
       "current-upstream": "1.4.0.04",
       "upstream-latest": "v1.4.0.04 (2026-09-04)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "tag name AND the commit SHA - tags were moved (v1.4.0.04 moved 5f76380b -> 97ba0f3d)",
       "notes": "Secondary: 'https://fnfe-mpe.org/ressources/ . Releases have no assets.' QUESTION: 'upstream 1.4.0.01 and 1.4.0.02 were never added - intended (checker only flags the latest)?' QUESTION: 'should 1.3.1 stay not deprecated next to 1.4.0-04?'"
     },
@@ -750,7 +750,7 @@
       "url-status": "verified",
       "current": "2.1.1",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "No upstream change since 2.1.1 (2021-02-26). The page also offers CIUS-PT for CEFACT (CII), which is not registered here.",
       "upstream-latest": "CIUS-PT para UBL2.1 (versão 2.1.1) de 26/02/2021",
       "detect": "compare the \"(versão x.y.z) de dd/mm/yyyy\" strings. The page redirects to set a cookie - the fetcher needs a cookie jar (curl -c/-b), otherwise it loops."
@@ -768,7 +768,7 @@
       "url-status": "verified",
       "current": "1.0.9",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "newest ro16931-ubl-<version>.zip link and Informatii_ver.<version>.txt on the page; the 1.0.9 ZIP (/static/10/eFactura/ro16931-ubl-1.0.9.zip) is byte-identical to docs/1.0.9. The server resets connections from non-browser clients - send a browser User-Agent, keep cookies from the page request and set the page as Referer.",
       "notes": "The page also offers a combined validator (roefacturavalidator_12122024.zip, UBL + CII) and CII examples; only UBL is registered here.",
       "upstream-latest": "ro16931-ubl-1.0.9 (Informatii_ver.1.0.9.txt; ZIP Last-Modified 2024-06-06)"
@@ -788,9 +788,9 @@
       "current-upstream": "validator 13.03.2026 (HRUBLSchematron_13032026-2.zip)",
       "upstream-latest": "\"Validator - dorađena verzija - u primjeni od 15.3.2026.\" 13.03.2026 (HRUBLSchematron_13032026-2.zip)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "date/label of the \"Validator\" document on the page; download https://porezna.gov.hr/fiskalizacija/api/dokumenti/197 and compare the hash (no version numbers upstream, the repo assigns 1.0.x itself)",
-      "notes": "HRUBLSchematron_13032026-2.zip differs from all rule sources in the repo (1.0.0-1.0.3): OIB check rewritten, HR-BR-53/HR-BR-54 split per party, HR-BR-56 moved, PaymentMeans due date rule changed, EN 16931 permission comment removed. It also contains HR-UBL-Schematron-Uputa.pdf. docs/UBL2.1 eRačun 2026-04-15.zip is stored but not used.",
+      "notes": "HRUBLSchematron_13032026-2.zip differs from all rule sources in the repo (1.0.0-1.0.3): OIB check rewritten, HR-BR-53/HR-BR-54 split per party, HR-BR-56 moved, PaymentMeans due date rule changed, EN 16931 permission comment removed. It also contains HR-UBL-Schematron-Uputa.pdf. docs/UBL2.1 eRačun 2026-04-15.zip is stored but not used. 2026-12-04: the page also lists the non-rule documents /206 \"Aplikacijski odgovor za odbijanje računa\" (28.07.2026) and /209 \"Opis poslovnih procesa\" (19.10.2026).",
       "issue": "https://github.com/phax/phive-rules/issues/93"
     },
     {
@@ -806,8 +806,8 @@
       "current": "1.0",
       "upstream-latest": "\"eIzvještavanje Schema\" 12.02.2026",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
-      "notes": "The download is byte-identical to docs/eIzvjestavanjeSchema-2026-02-09.zip (SHA-256 a559b9ef...). The same page has \"eFiskalizacija Schema\" (/api/dokumenti/175) (12.02.2026) and \"Tehnička specifikacija Fiskalizacija eRačuna i eIzvještavanje\", now /api/dokumenti/212 dated 06.11.2026 (was /186, 12.02.2026) - specification only, not checked for schema impact.",
+      "last-checked": "2026-12-04",
+      "notes": "The download is byte-identical to docs/eIzvjestavanjeSchema-2026-02-09.zip (SHA-256 a559b9ef...). The same page has \"eFiskalizacija Schema\" (/api/dokumenti/175) (12.02.2026) and \"Tehnička specifikacija Fiskalizacija eRačuna i eIzvještavanje\", now /api/dokumenti/222 dated 26.11.2026 (was /212, 06.11.2026 and /186, 12.02.2026) - specification only, not checked for schema impact.",
       "detect": "date of the document \"eIzvještavanje Schema\" on the page; download https://porezna.gov.hr/fiskalizacija/api/dokumenti/187 and compare the hash"
     },
     {
@@ -823,7 +823,7 @@
       "current": "6.0.2",
       "upstream-latest": "6.0.2 (2022-03-23)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "The URL in docs/readme.md (mvcr.cz) now redirects to an \"archiv\" host - the source may be moving. The repo patched two upstream Schematron errors (docs/readme.md); re-check them on a new release. QUESTION: 'is there a new canonical ISDOC home (e.g. isdoc.cz)?' https://isdoc.cz/ (verified 2026-11-13) shows the same \"Aktuální verze 6.0.2 z 23.3.2022\" and hosts the files under isdoc.cz/6.0.2/; the archive page links to it. https://github.com/isdoc/schema (linked from isdoc.cz) fixed repo patch 1 (satisfied -> satisfies) in commit b5863461 (2026-08-20), without a release; the StoreBatches bracket error (patch 2) is not fixed."
     },
     {
@@ -840,7 +840,7 @@
       "current": "1.0.0",
       "upstream-latest": "last commit 2022-06-16",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "notes": "Upstream looks abandoned; the official SEF spec was updated 2024-08-22 without a Schematron. Secondary: 'https://www.efaktura.gov.rs/'"
     },
     {
@@ -856,7 +856,7 @@
       "url-status": "verified",
       "current": "1.1.0",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "Technical Instruction version in the PDF file name on the page (currently \"Техничко упутство  1.6.0.pdf\"); UBL example versions on /tekst/5379/eotpremnica-ubl-primeri.php and /tekst/5427/eprijemnica-ubl-primeri.php; CustomizationID date suffix; official Schematron publication. System release notes: /tekst/6088/seo-azuriranja-i-verzije.php (currently 1.8.0 production since 2026-11-17 (webhook error code and performance fixes only) - no UBL/XSD/CustomizationID changes). The portal returns HTTP 403 without a browser User-Agent and Accept header.",
       "notes": "XSD-only validation; the business rules for future Schematron are extracted from section 1 (pages 4-37) of the Technical Instruction into docs/seo-business-rules.md. Section 1 is textually identical in 1.5.0 and 1.6.0 - the 1.6.0 changes are in the API part - so docs/seo-business-rules.md is still valid. docs/ holds 1.5.0 and 1.6.0. No official Schematron exists (issue #68).",
       "current-upstream": "Техничко упутство (Technical Instruction) 1.6.0 (docs/, section 1 identical to 1.5.0); UBL examples 1.1.0; CustomizationID suffix 2025.12",
@@ -880,9 +880,9 @@
       "current-upstream": "Schematron release 20260701 (e-FaturaPaketi Last-Modified 2026-08-24)",
       "upstream-latest": "e-FaturaPaketi (29).zip - same as docs/latest-release.md",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "Reuse MainGibArtefactDownloader (src/test/.../supplementary/tools): compares Last-Modified and the latest date in schematron/History.txt. Do not match the exact file name - GİB uses browser-style \"(NN)\" suffixes.",
-      "notes": "Rule updates keep the VES coordinate 1.2.1 (updated in place). 2026-11-24: e-Gider_Pusulasi_Paketi.rar (2026-09-15) and UserList_(Kullanici_Listeleri)_Kilavuzu_V.1.1.pdf (2026-09-30, replaces V.1.0) changed upstream - not used for validation, docs/latest-release.md not refreshed."
+      "notes": "Rule updates keep the VES coordinate 1.2.1 (updated in place). 2026-11-24: e-Gider_Pusulasi_Paketi.rar (2026-09-15) and UserList_(Kullanici_Listeleri)_Kilavuzu_V.1.1.pdf (2026-09-30, replaces V.1.0) changed upstream - not used for validation, docs/latest-release.md not refreshed. 2026-12-04: new Taksi_Mali_Cihaz_Fatura_Teknik_Kilavuzu_V.1.0.pdf (2026-11-27, guide for invoices of taxi fiscal devices) - not part of the rule package, which is unchanged; GİB may add Schematron checks for it later."
     },
     {
       "id": "ublbe",
@@ -898,7 +898,7 @@
       "current": "1.31",
       "upstream-latest": "GLOBALUBL.BE V1.31 (July 2024)",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "numbering jumped from 1.2.9 to 1.30 - compare as \"1.<int>\""
     },
     {
@@ -914,9 +914,190 @@
       "current": "3.4.6",
       "upstream-latest": "SDK 3.4.6 (stable), SDK 4.0.0 Beta",
       "status": "up-to-date",
-      "last-checked": "2026-11-24",
+      "last-checked": "2026-12-04",
       "detect": "SDK version on the page; do NOT compare the \"R\" number in the zip names",
       "notes": "Official download: https://sandbox.zatca.gov.sa/downloadSDK (Arabic version more up to date). New XSLs need the manual \"[PH]\" patches. SDK 4.0.0 is in beta."
+    },
+    {
+      "id": "brazil-nfe",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:nfe",
+        "br.gov.nfe:nfe-proc"
+      ],
+      "publisher": "ENCAT / Portal Nacional da NF-e",
+      "check": "web-page",
+      "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=BMPFMBoln3w=",
+      "url-status": "verified",
+      "current": "4.0.0-pl010h_v1_03",
+      "current-upstream": "PL_010h_v1.03.zip - Pacote de Liberação nº 010h (NT 2026.006 v1.00, NT 2026.008 v1.01, NT 2026.005 v1.00)",
+      "upstream-latest": "PL_010h_v1.03.zip - Pacote de Liberação nº 010h v.1.03 (NT 2026.006 v1.00, NT 2026.008 v1.01, NT 2026.005 v1.00), published 13/11/2026; changes leiauteNFe_v4.00.xsd (emit/tpRegimeIBSCBS, det/prod/cAtivSN, gPgtoVinc key selectors ./*) and DFeTiposBasicos_v1.00.xsd (TTribSN, gTribSN); adds event e412140; still no procNFe",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "newest \"Schemas XML NF-e - Pacote de Liberação\" entry in the list; the page needs a cookie jar (curl -c/-b) because of the AspxAutoDetectCookieSupport redirect; download links are opaque exibirArquivo.aspx?conteudo=<token> URLs",
+      "notes": "Covers NF-e (55) and NFC-e (65). The 010 packages contain no procNFe_v4.00.xsd - the one from PL_009p is used (it only includes leiauteNFe_v4.00.xsd). Event schemas (separate packages on the same page) are not registered. A new package = new DVR version 4.0.0-pl<package>_v<x>_<yy> and deprecation of the old one. Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0.",
+      "issue": "https://github.com/phax/phive-rules-foundations/issues/3"
+    },
+    {
+      "id": "brazil-cte",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:cte",
+        "br.gov.nfe:cte-proc",
+        "br.gov.nfe:cte-os",
+        "br.gov.nfe:cte-os-proc",
+        "br.gov.nfe:gtve",
+        "br.gov.nfe:gtve-proc",
+        "br.gov.nfe:cte-simp",
+        "br.gov.nfe:cte-simp-proc"
+      ],
+      "publisher": "ENCAT / SVRS (Sefaz Virtual RS)",
+      "check": "web-page",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Cte/Documentos",
+      "url-status": "verified",
+      "current": "4.0.0-nt2026_005_sn_v1_01",
+      "current-upstream": "PL_CTe_400_NT2026.005 RTC SN_1.01.zip",
+      "upstream-latest": "PL_CTe_400_NT2026.005 RTC SN_1.01.zip and PL_CTe_400_NT2026.004 RTC_1.02.zip (both 02/12/2026); SN 1.01 vs repo SN 1.00_corr: only TEmail pattern stricter ([^\\s@]+@[^\\s@]+\\.[^\\s@]{2,} instead of [^@]+@[^\\.]+\\..+) in cteTiposBasico",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "scrape the zip names from onclick=\"download_arquivo_estatico('CTE', 2, '<name>.zip')\" in the \"Schemas\" section of the listing page (newest first); download URL https://dfe-portal.svrs.rs.gov.br/CTE/DownloadArquivoEstatico/?sistema=CTE&tipoArquivo=2&nomeArquivo=<url-encoded name> - a non-existing name returns HTTP 200 with 0 bytes",
+      "notes": "Same package also at the national portal https://www.cte.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=0xlG1bdBass= (opaque links). Corrections get a new file name (e.g. _corr_2). The modal parts (infModal) are xs:any skip and therefore not validated. The NT 2026.005 SN packages (CT-e, NFCom, BP-e) are cumulative over NT 2026.004 - verified by XSD diff on 2026-11-13; only the newest package is stored. Implemented in phive-rules 5.1.0 (2026-12-04). Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0."
+    },
+    {
+      "id": "brazil-mdfe",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:mdfe",
+        "br.gov.nfe:mdfe-proc"
+      ],
+      "publisher": "ENCAT / SVRS (Sefaz Virtual RS)",
+      "check": "web-page",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Mdfe/Documentos",
+      "url-status": "verified",
+      "current": "3.0.0-nt2025_001_v1_04",
+      "current-upstream": "PL_MDFe_300b_NT012025_1.04.zip (inner folder PL_MDFe_300b_NT012025_1.05)",
+      "upstream-latest": "PL_MDFe_300b_NT012025_1.04.zip (25/04/2026), still the newest",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "scrape the zip names from onclick=\"download_arquivo_estatico('MDFE', 2, '<name>.zip')\" in the \"Schemas\" section of the listing page (newest first); download URL https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=2&nomeArquivo=<url-encoded name> - a non-existing name returns HTTP 200 with 0 bytes",
+      "notes": "maxOccurs 20000 in mdfeTiposBasico requires jdk.xml.maxOccurLimit to be raised (custom SchemaFactory in BrazilValidation). https://mdfe-portal.sefaz.rs.gov.br did not respond. Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0."
+    },
+    {
+      "id": "brazil-nfcom",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:nfcom",
+        "br.gov.nfe:nfcom-proc"
+      ],
+      "publisher": "ENCAT / SVRS (Sefaz Virtual RS)",
+      "check": "web-page",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/Documentos",
+      "url-status": "verified",
+      "current": "1.0.0-nt2026_005_sn_v1_01",
+      "current-upstream": "PL_NFCOM_1.00_NT2026.005 RTC SN 1.01.zip",
+      "upstream-latest": "PL_NFCOM_1.00_NT2026.005 RTC SN 1.01.zip and PL_NFCOM_1.00_NT2026.004 RTC_1.02.zip (both 02/12/2026); SN 1.01 vs repo SN 1.00: only TEmail pattern stricter ([^\\s@]+@[^\\s@]+\\.[^\\s@]{2,} instead of [^@]+@[^\\.]+\\..+) in nfcomTiposBasico",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "scrape the zip names from onclick=\"download_arquivo_estatico('NFCOM', 2, '<name>.zip')\" in the \"Schemas\" section of the listing page (newest first); download URL https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=<url-encoded name> - a non-existing name returns HTTP 200 with 0 bytes",
+      "notes": "Since NT 2026.004 cBenefUFDest must have 8 or 10 characters - the test file was adapted (nfcom-nt2026_005.xml). Implemented in phive-rules 5.1.0 (2026-12-04). Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0."
+    },
+    {
+      "id": "brazil-nf3e",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:nf3e",
+        "br.gov.nfe:nf3e-proc"
+      ],
+      "publisher": "ENCAT / SVRS (Sefaz Virtual RS)",
+      "check": "web-page",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/Documentos",
+      "url-status": "verified",
+      "current": "1.0.0-nt2026_004_v1_02",
+      "current-upstream": "PL_NF3E_1.00a_NT2026.004 RTC_1.02.zip",
+      "upstream-latest": "PL_NF3E_1.00a_NT2026.004 RTC_1.02.zip (02/12/2026), still no NT 2026.005 package; TEmail pattern stricter ([^\\s@]+@[^\\s@]+\\.[^\\s@]{2,} instead of [^@]+@[^\\.]+\\..+); DFeTiposBasicos gains TRegimeIBSCBS/TTribSN/gTribSN (identical to the CT-e SN 1.00_corr copy)",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "scrape the zip names from onclick=\"download_arquivo_estatico('NF3E', 2, '<name>.zip')\" in the \"Schemas\" section of the listing page (newest first); download URL https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=<url-encoded name> - a non-existing name returns HTTP 200 with 0 bytes",
+      "notes": "The NT 2026.004 RTC schema package appeared on 30/10/2026. Implemented in phive-rules 5.1.0 (2026-12-04). Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0."
+    },
+    {
+      "id": "brazil-bpe",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:bpe",
+        "br.gov.nfe:bpe-proc",
+        "br.gov.nfe:bpe-tm",
+        "br.gov.nfe:bpe-tm-proc",
+        "br.gov.nfe:bpe-ta"
+      ],
+      "publisher": "ENCAT / SVRS (Sefaz Virtual RS)",
+      "check": "web-page",
+      "url": "https://dfe-portal.svrs.rs.gov.br/BPE/Documentos",
+      "url-status": "verified",
+      "current": "1.0.0-nt2026_005_sn_v1_01",
+      "current-upstream": "PL_BPe_100b_NT2026.005 RTC SN_1.01.zip",
+      "upstream-latest": "PL_BPe_100b_NT2026.005 RTC SN_1.01.zip and PL_BPe_100b_NT2026.004 RTC 1.02.zip (both 02/12/2026); TEmail pattern stricter ([^\\s@]+@[^\\s@]+\\.[^\\s@]{2,} instead of [^@]+@[^\\.]+\\..+); optional indFornecimento removed from TBPeTM/infBPe/ide",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "scrape the zip names from onclick=\"download_arquivo_estatico('BPE', 2, '<name>.zip')\" in the \"Schemas\" section of the listing page (newest first); download URL https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=<url-encoded name> - a non-existing name returns HTTP 200 with 0 bytes",
+      "notes": "No official proc schema for BP-e TA. The ZIP contains a stray unreferenced DFeTiposBasicos_v1.00_old.xsd. Implemented in phive-rules 5.1.0 (2026-12-04). Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0."
+    },
+    {
+      "id": "brazil-nfag",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:nfag",
+        "br.gov.nfe:nfag-proc"
+      ],
+      "publisher": "ENCAT / SVRS (Sefaz Virtual RS)",
+      "check": "web-page",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/Documentos",
+      "url-status": "verified",
+      "current": "1.0.0-nt2026_004_v1_02",
+      "current-upstream": "PL_NFAg_NT2026.004 RTC_1.02.zip",
+      "upstream-latest": "PL_NFAg_NT2026.004 RTC_1.02.zip (02/12/2026); TEmail pattern stricter ([^\\s@]+@[^\\s@]+\\.[^\\s@]{2,} instead of [^@]+@[^\\.]+\\..+); DFeTiposBasicos gains TRegimeIBSCBS/TTribSN/gTribSN",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "scrape the zip names from onclick=\"download_arquivo_estatico('NFAG', 2, '<name>.zip')\" in the \"Schemas\" section of the listing page (newest first); download URL https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=<url-encoded name> - a non-existing name returns HTTP 200 with 0 bytes",
+      "notes": "NFAg (model 75, water/sanitation) is in production since 12/2025. The ZIP contains a stray unreferenced DFeTiposBasicos_v1.00_old.xsd. Implemented in phive-rules 5.1.0 (2026-12-04). Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0."
+    },
+    {
+      "id": "brazil-nfgas",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:nfgas",
+        "br.gov.nfe:nfgas-proc"
+      ],
+      "publisher": "ENCAT / SVRS (Sefaz Virtual RS)",
+      "check": "web-page",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/Documentos",
+      "url-status": "verified",
+      "current": "1.0.0-nt2026_004_v1_02",
+      "current-upstream": "PL_NFGas_NT2026.004 RTC_1.02.zip",
+      "upstream-latest": "PL_NFGas_NT2026.004 RTC_1.02.zip (02/12/2026); TEmail pattern stricter ([^\\s@]+@[^\\s@]+\\.[^\\s@]{2,} instead of [^@]+@[^\\.]+\\..+); DFeTiposBasicos gains TRegimeIBSCBS/TTribSN/gTribSN",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "scrape the zip names from onclick=\"download_arquivo_estatico('NFGAS', 2, '<name>.zip')\" in the \"Schemas\" section of the listing page (newest first); download URL https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=<url-encoded name> - a non-existing name returns HTTP 200 with 0 bytes",
+      "notes": "NFGas (model 76): homologation since 23/01/2026. QUESTION: is production open yet? The portal news of 31/08/2026 lists NFGas among the formats with NT 2026.002 in production. Implemented in phive-rules 5.1.0 (2026-12-04). Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0."
+    },
+    {
+      "id": "brazil-nfse",
+      "module": "phive-rules-brazil",
+      "coordinates": [
+        "br.gov.nfe:nfse-dps",
+        "br.gov.nfe:nfse"
+      ],
+      "publisher": "Receita Federal / CGNFS-e (NFS-e Padrão Nacional)",
+      "check": "web-page",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita",
+      "url-status": "verified",
+      "current": "1.1.0-v20261124",
+      "current-upstream": "esquemas-xsd-producao-restrita-20261124.zip (Produção Restrita, NT 009 follow-up)",
+      "upstream-latest": "Produção Restrita package esquemas-xsd-producao-restrita-20261124.zip (page \"Atualizado em 25/11/2026\"): indDest (required) and dest moved from TCRTCInfoIBSCBS to TCInfDPS (breaks existing documents), new optional verCalcIBSCBS, condominios, vAjusteBCIBSCBSComExt, cMun in TCAtvEvento; TCComExterior: vServMoeda removed, nDI/nRE replaced by nDUIMP/nDUE, new nFatura/vFatura/nContCambio, mdPrestacao 5; documentacao-atual still the 20260209 package, rtc page (02/12/2026) still the 20251210 package",
+      "status": "up-to-date",
+      "last-checked": "2026-12-04",
+      "detect": "\"Esquemas XSD\" links on .../documentacao-tecnica/producao-restrita, .../documentacao-tecnica/documentacao-atual and .../documentacao-tecnica/rtc, plus the Plone \"Atualizado em\" stamp (span.documentModified); go-live dates on https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/atualizacoes-e-implantacoes (the shorter /biblioteca/atualizacoes-e-implantacoes is 404). URLs are Plone slugs that change with every release.",
+      "notes": "The production package of 2026-02-09 is not used: its TSSerieDPS pattern ^0{0,4}\\d{1,5}$ rejects all real documents in XSD. The RTC-page package of 2025-12-10 does not compile (lookahead in regex). Group ID br.gov.nfe was chosen by the maintainer although the namespace is http://www.sped.fazenda.gov.br/nfse. Events (pedRegEvento/evento) and CNC are not registered. The 2026-10-20 package (NT 009) moved finNFSe into infDPS, moved cNBS and CST/cClassTrib and replaced vDedRed/gReeRepRes with vAjusteBC - test files adapted as *-nt009.xml. 2026-11-24: the rtc page was re-stamped 23/11/2026 for NT 010 (NFS-e Via layout, Manifestação do Adquirente) and Anexo VIII v1.02.00 only - no new XSD package. NFS-e Via XSDs (https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/arquivos-dos-esquemas-xsd, schemas_v1-01_atualizado.zip, 06/10/2026) are not registered. Implemented in phive-rules 5.1.0 (2026-12-04). Moved from phive-rules-foundations (5.0.6-5.0.8) to phive-rules in 5.1.0. The 2026-11-24 layout moved the mandatory indDest and dest from IBSCBS to infDPS - test files adapted as *-20261124.xml."
     },
     {
       "id": "estonian",
