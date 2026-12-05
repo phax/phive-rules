@@ -300,8 +300,10 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
-v5.1.0 - work in progress
+v5.1.0 - 2026-12-05
 * There is no v5.0.0 release: the version starts at 5.1.0, because `phive-rules-brazil` was already released as 5.0.6 to 5.0.8 from phive-rules-foundations
+* Java 21 is now the minimum requirement
+* Updated to phive 13.0.1, ph-schematron 11.2.0, phive-rules-shared 2.0.0, phive-rules-foundations 6.0.0 and phoxtrot 0.6.0
 * Moved the module `phive-rules-brazil` from [phive-rules-foundations](https://github.com/phax/phive-rules-foundations) into this project, because its schemas change too often for the foundations (Maven and VES coordinates unchanged).
   Its version is now managed by `phive-rules-bom` (no longer by `phive-rules-foundations-bom`, which does not contain it from v6.0.0 on).
 * Added the new Brazilian schema packages of 2026-12-02 and 2026-11-24 to `phive-rules-brazil` and deprecated the previous ones:
@@ -309,11 +311,9 @@ v5.1.0 - work in progress
   * NFCom `1.0.0-nt2026_005_sn_v1_01` and BP-e, BP-e TM and BP-e TA `1.0.0-nt2026_005_sn_v1_01` (NT 2026.005 RTC SN 1.01)
   * NF3e, NFAg and NFGas `1.0.0-nt2026_004_v1_02` (NT 2026.004 RTC 1.02)
   * All of them: stricter e-mail pattern `TEmail` (no whitespace, top-level domain with at least 2 characters); BP-e TM: the optional element `ide/indFornecimento` was removed; NF3e, NFAg and NFGas: `DFeTiposBasicos` gained the Simples Nacional types (`TRegimeIBSCBS`, `TTribSN`, optional `gTribSN`)
-  * NFS-e DPS and NFS-e `1.1.0-v20261124` (Produção Restrita package of 2026-11-24). **Not compatible with documents of the previous layout:** the mandatory `indDest` and the optional `dest` moved from `IBSCBS` to `infDPS`.
+  * NFS-e DPS and NFS-e `1.1.0-v20261124` (Produção Restrita package of 2026-11-24).
+    **Not compatible with documents of the previous layout:** the mandatory `indDest` and the optional `dest` moved from `IBSCBS` to `infDPS`.
     Also new: optional `verCalcIBSCBS`, `condominios`, `vAjusteBCIBSCBSComExt` and `cMun` in `TCAtvEvento`; in `TCComExterior` `vServMoeda` was removed, `nDI`/`nRE` were replaced by `nDUIMP`/`nDUE`, and `nFatura`, `vFatura` and `nContCambio` were added
-* Java 21 is now the minimum requirement
-* Updated to phive 13.0.1, ph-schematron 11.2.0, phive-rules-shared 2.0.0 and phive-rules-foundations 6.0.0
-* Updated to phoxtrot 0.6.0 (newer than the version ph-schematron 11.2.0 brings)
 * XSLT processor per Schematron XSLT chosen again with the benchmark of phoxtrot 0.5.2: 193 XSLT registrations moved from Saxon to phoxtrot (phoxtrot no longer more than 5% slower), 19 from phoxtrot to Saxon (Saxon more than 10% faster); about three quarters of all registrations now use phoxtrot
 * All modules use the shared XSLT processor instances of `PhiveRulesXsltProcessor` and the registry based test helpers of `PhiveRulesTestHelper` from phive-rules-shared 2.0.0
   * See the [phive migration guide](https://github.com/phax/phive#migration-from-v12-to-v13) for the API changes visible to users of these rules (e.g. `ValidationContext`, `ValidationExecutorPartial`)
