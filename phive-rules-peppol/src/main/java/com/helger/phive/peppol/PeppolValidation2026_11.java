@@ -332,7 +332,7 @@ public final class PeppolValidation2026_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL23Marshaller.getAllOrderCancellationXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (ORDER_CANCELLATION,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     // UBL 2.3!

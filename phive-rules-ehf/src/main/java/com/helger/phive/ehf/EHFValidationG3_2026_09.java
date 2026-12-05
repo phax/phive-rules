@@ -197,7 +197,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "catalogue-3.0/EHF-CATALOGUE-RESPONSE-3.0.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -284,7 +284,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "payment-request-3.0/EHF-P07-3.0-PAYMENT-REQUEST-3.0.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()

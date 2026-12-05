@@ -900,7 +900,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.3.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 

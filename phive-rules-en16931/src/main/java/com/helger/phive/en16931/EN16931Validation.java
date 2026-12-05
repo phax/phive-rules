@@ -323,7 +323,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII110Xslt,
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }

@@ -351,7 +351,7 @@ public class EHFValidationG2
                                                                        PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_DESPATCH_ADVICE_V1_0_10,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -493,7 +493,7 @@ public class EHFValidationG2
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201906 +
                                                                                               "OPENPEPPOL-UBL-T19.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (EHF_COMMON_V1_0_4B,
                                                                        PhiveRulesXsltProcessor.PHOXTROT,
@@ -799,7 +799,7 @@ public class EHFValidationG2
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "BIIRULES-UBL-T01.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_201912 +
                                                                                               "OPENPEPPOL-UBL-T01.xslt",

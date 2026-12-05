@@ -314,7 +314,7 @@ v5.1.0 - 2026-12-05
   * NFS-e DPS and NFS-e `1.1.0-v20261124` (Produção Restrita package of 2026-11-24).
     **Not compatible with documents of the previous layout:** the mandatory `indDest` and the optional `dest` moved from `IBSCBS` to `infDPS`.
     Also new: optional `verCalcIBSCBS`, `condominios`, `vAjusteBCIBSCBSComExt` and `cMun` in `TCAtvEvento`; in `TCComExterior` `vServMoeda` was removed, `nDI`/`nRE` were replaced by `nDUIMP`/`nDUE`, and `nFatura`, `vFatura` and `nContCambio` were added
-* XSLT processor per Schematron XSLT chosen again with the benchmark of phoxtrot 0.5.2: 193 XSLT registrations moved from Saxon to phoxtrot (phoxtrot no longer more than 5% slower), 19 from phoxtrot to Saxon (Saxon more than 10% faster); about three quarters of all registrations now use phoxtrot
+* XSLT processor per Schematron XSLT chosen again with the benchmark of phoxtrot 0.5.2: 193 XSLT registrations moved from Saxon to phoxtrot (phoxtrot no longer more than 5% slower), 4 from phoxtrot to Saxon (EHF T17 2018-11, Peppol AE TDD 1.0.4, Peppol SG Billing 2026.6: Saxon more than 10% faster, confirmed with phoxtrot 0.6.0); 752 of 936 registrations now use phoxtrot
 * All modules use the shared XSLT processor instances of `PhiveRulesXsltProcessor` and the registry based test helpers of `PhiveRulesTestHelper` from phive-rules-shared 2.0.0
   * See the [phive migration guide](https://github.com/phax/phive#migration-from-v12-to-v13) for the API changes visible to users of these rules (e.g. `ValidationContext`, `ValidationExecutorPartial`)
 * Removed the deprecated module `phive-rules-api` - use `phive-rules-shared` instead

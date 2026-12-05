@@ -203,7 +203,7 @@ public final class PeppolValidationPintJP_NTR
                    .deprecated ()
                    .validFrom (V1_1_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
@@ -215,7 +215,7 @@ public final class PeppolValidationPintJP_NTR
                    .deprecated ()
                    .validFrom (V1_1_1_VALID_PER_UTC)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
