@@ -240,7 +240,7 @@ public final class PeppolValidation2026_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (DESPATCH_ADVICE,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -250,7 +250,7 @@ public final class PeppolValidation2026_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (CATALOGUE,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -260,7 +260,7 @@ public final class PeppolValidation2026_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (CATALOGUE_RESPONSE,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -280,7 +280,7 @@ public final class PeppolValidation2026_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (ORDER_RESPONSE,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -290,7 +290,7 @@ public final class PeppolValidation2026_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (PUNCH_OUT,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -321,7 +321,7 @@ public final class PeppolValidation2026_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL23Marshaller.getAllOrderChangeXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (ORDER_CHANGE,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     // UBL 2.3!
@@ -332,7 +332,7 @@ public final class PeppolValidation2026_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL23Marshaller.getAllOrderCancellationXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (ORDER_CANCELLATION,
-                                                                       PhiveRulesXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.SAXON,
                                                                        null))
                  .registerInto (aRegistry);
     // UBL 2.3!

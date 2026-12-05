@@ -178,7 +178,7 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .basedOn (aVESInv_1_0_1)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -187,7 +187,7 @@ public final class PeppolValidationPintMY
                    .deprecated ()
                    .basedOn (aVESCN_1_0_1)
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -303,7 +303,7 @@ public final class PeppolValidationPintMY
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -315,7 +315,7 @@ public final class PeppolValidationPintMY
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -370,7 +370,7 @@ public final class PeppolValidationPintMY
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -382,7 +382,7 @@ public final class PeppolValidationPintMY
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRBilling, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
 
@@ -395,7 +395,7 @@ public final class PeppolValidationPintMY
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -407,7 +407,7 @@ public final class PeppolValidationPintMY
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -462,7 +462,7 @@ public final class PeppolValidationPintMY
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -474,7 +474,7 @@ public final class PeppolValidationPintMY
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPRSelfBilling, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }

@@ -164,7 +164,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "advanced-ordering-3.0/EHF-P09-3.0-ORDER-INITIATION.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -186,7 +186,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "catalogue-3.0/EHF-CATALOGUE-3.0.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -197,7 +197,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "catalogue-3.0/EHF-CATALOGUE-RESPONSE-3.0.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.SAXON,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -208,7 +208,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "despatch-advice-3.0/EHF-DESPATCH-ADVICE-3.0.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -251,7 +251,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "order-agreement-3.0/EHF-ORDER-AGREEMENT-3.0.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -262,7 +262,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "ordering-3.0/EHF-ORDER-3.0.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -284,7 +284,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "payment-request-3.0/EHF-P07-3.0-PAYMENT-REQUEST-3.0.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.SAXON,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -316,7 +316,7 @@ public final class EHFValidationG3_2026_09
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl22 (new ClassPathResource (sXSLT +
                                                                                               "reminder-3.0/EHF-P06-3.0-REMINDER.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 

@@ -87,7 +87,7 @@ public final class PeppolValidationMLS
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (BASE_PATH_SCH +
                                                                                                 "1.0.1/xslt/peppol-mls-1.0.1.xslt",
                                                                                                 _getCL ()),
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }

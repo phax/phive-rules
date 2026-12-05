@@ -254,7 +254,7 @@ public final class OIOUBLValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "OIOUBL_OrderCancellation_Schematron.xslt",
                                                                                                 _getCL ()),
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()

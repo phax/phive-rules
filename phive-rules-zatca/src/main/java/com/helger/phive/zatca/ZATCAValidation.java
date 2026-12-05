@@ -142,7 +142,7 @@ public final class ZATCAValidation
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
                                                                                                 "20210819_ZATCA_E-invoice_Validation_Rules.xsl",
                                                                                                 _getCL ()),
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_SA))
                    .registerInto (aRegistry);
     }

@@ -469,7 +469,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260216_BR-FR-CDV-Schematron-CDAR_V1.3.0.xslt",
                                                                                                   _getCL ()),
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -578,7 +578,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260430_BR-FR-CDV-Schematron-CDAR_V1.3.1.xslt",
                                                                                                   _getCL ()),
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -694,7 +694,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260630_BR-FR-CDV-Schematron-CDAR_V1.4.0.xslt",
                                                                                                   _getCL ()),
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -812,7 +812,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260804_BR-FR-CDV-Schematron-CDAR_V1.4.0.03.xslt",
                                                                                                   _getCL ()),
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -929,7 +929,7 @@ public final class FranceCTCValidation
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource (sPrefix0 +
                                                                                                   "20260903_BR-FR-CDV-Schematron-CDAR_V1.4.0.04.xslt",
                                                                                                   _getCL ()),
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);

@@ -313,6 +313,8 @@ v5.1.0 - work in progress
     Also new: optional `verCalcIBSCBS`, `condominios`, `vAjusteBCIBSCBSComExt` and `cMun` in `TCAtvEvento`; in `TCComExterior` `vServMoeda` was removed, `nDI`/`nRE` were replaced by `nDUIMP`/`nDUE`, and `nFatura`, `vFatura` and `nContCambio` were added
 * Java 21 is now the minimum requirement
 * Updated to phive 13.0.1, ph-schematron 11.2.0, phive-rules-shared 2.0.0 and phive-rules-foundations 6.0.0
+* Updated to phoxtrot 0.6.0 (newer than the version ph-schematron 11.2.0 brings)
+* XSLT processor per Schematron XSLT chosen again with the benchmark of phoxtrot 0.5.2: 193 XSLT registrations moved from Saxon to phoxtrot (phoxtrot no longer more than 5% slower), 19 from phoxtrot to Saxon (Saxon more than 10% faster); about three quarters of all registrations now use phoxtrot
 * All modules use the shared XSLT processor instances of `PhiveRulesXsltProcessor` and the registry based test helpers of `PhiveRulesTestHelper` from phive-rules-shared 2.0.0
   * See the [phive migration guide](https://github.com/phax/phive#migration-from-v12-to-v13) for the API changes visible to users of these rules (e.g. `ValidationContext`, `ValidationExecutorPartial`)
 * Removed the deprecated module `phive-rules-api` - use `phive-rules-shared` instead

@@ -117,7 +117,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (ADVANCED_DESPATCH_ADVICE,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -126,7 +126,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllWeightStatementXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (WEIGHT_STATEMENT,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -135,7 +135,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL24Marshaller.getAllTransportExecutionPlanRequestXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl24 (TRANSPORT_EXECUTION_PLAN_REQUEST,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -144,7 +144,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL24Marshaller.getAllTransportExecutionPlanXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl24 (TRANSPORT_EXECUTION_PLAN,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -162,7 +162,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllTransportationStatusRequestXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (TRANSPORTATION_STATUS_REQUEST,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -171,7 +171,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllTransportationStatusXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (TRANSPORTATION_STATUS,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -180,7 +180,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllReceiptAdviceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (RECEIPT_ADVICE,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -189,7 +189,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (APPLICATION_RESPONSE,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }

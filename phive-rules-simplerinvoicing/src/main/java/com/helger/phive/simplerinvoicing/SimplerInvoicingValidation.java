@@ -408,7 +408,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllOrderXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (ORDER_SI123,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -447,7 +447,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -456,7 +456,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -900,7 +900,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.3.xslt",
                                                                                               _getCL ()),
-                                                                       PhiveRulesXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.SAXON,
                                                                        null))
                  .registerInto (aRegistry);
 

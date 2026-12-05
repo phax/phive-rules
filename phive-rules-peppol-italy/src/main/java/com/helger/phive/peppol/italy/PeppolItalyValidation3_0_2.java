@@ -138,7 +138,7 @@ public final class PeppolItalyValidation3_0_2
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.order ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               PhiveRulesXsltProcessor.SAXON,
+                                                               PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -149,7 +149,7 @@ public final class PeppolItalyValidation3_0_2
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER_AGREEMENT,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               PhiveRulesXsltProcessor.SAXON,
+                                                               PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -160,7 +160,7 @@ public final class PeppolItalyValidation3_0_2
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER_RESPONSE,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               PhiveRulesXsltProcessor.SAXON,
+                                                               PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
   }

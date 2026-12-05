@@ -84,7 +84,7 @@ Each `{Format}Validation.java` class:
 ### XSLT processor and time zone (since v5.1.0)
 
 Every `createXslt…` call passes the XSLT processor explicitly - `PhiveRulesXsltProcessor.SAXON` or `PhiveRulesXsltProcessor.PHOXTROT` from `phive-rules-shared` - plus a time zone (`null` = system default). The processors are immutable, so all modules share these two instances. Never create a processor instance inline. The per-module package-private `CXsltProcessor` classes of the 5.1.0 development phase were removed.
-- The processor was chosen per XSLT by a benchmark over the test files (Saxon vs phoxtrot, identical results required): phoxtrot unless it was more than 5% slower in steady state; Saxon for XSLTs without test files. When adding a new version of a rule set, carry over the processor of the previous version, and use phoxtrot if Saxon cannot compile the XSLT.
+- The processor was chosen per XSLT by a benchmark over the test files (Saxon vs phoxtrot, identical results required): phoxtrot unless it was more than 5% slower in steady state; Saxon for XSLTs without test files. Re-checked with phoxtrot 0.5.2 (phoxtrot `docs/benchmarks/2026-12-05-phive-rules-0.5.2.md`): Saxon to phoxtrot when phoxtrot is no longer more than 5% slower, phoxtrot back to Saxon only when Saxon is more than 10% faster (single runs, the margin avoids switching on noise). A call site that registers several XSLTs (loops, as in ZUGFeRD) is decided on their summed times. When adding a new version of a rule set, carry over the processor of the previous version, and use phoxtrot if Saxon cannot compile the XSLT.
 - Saxon 13.1 cannot compile some XSLTs (`IllegalStateException: Bad parent pointer in expression tree`, in its loop lifting optimisation): OIOUBL 1.17.2, France CTC Flux2 0.1/1.2.0 and EHF T10/T14 - these must stay on phoxtrot until Saxon is fixed ([Saxon issue 7357](https://saxonica.plan.io/issues/7357)).
 - XSLTs that use `current-date()`, `current-dateTime()` or `implicit-timezone()` get the time zone of the issuing country (public `TIME_ZONE_SA`, `TIME_ZONE_NO`, `TIME_ZONE_TR`, `TIME_ZONE_OM` constants in `ZATCAValidation`, `EHFValidationG2`, `TurkeyEFaturaValidation`, `PeppolValidationPintOM`). Check new XSLTs for these functions (`.xslt` and `.xsl` files).
 
@@ -107,6 +107,7 @@ When adding a new module or a new VES coordinate, follow the **DVR Coordinate na
 |---|---|
 | `phive-bom` (13.0.1) | PHIVE validation engine |
 | `ph-schematron` (11.2.0) | Schematron processing (Saxon 13 and phoxtrot as XSLT processors) |
+| `phoxtrot` (0.6.0) | Pure Java XSLT processor; its BOM is imported before the ph-schematron BOM to get a newer version than ph-schematron's |
 | `ph-ubl` (10.3.0) | OASIS UBL bindings |
 | `ph-cii` (4.1.4) | UN/CEFACT CII bindings |
 | `peppol-commons` (13.4.1) | Peppol utilities |

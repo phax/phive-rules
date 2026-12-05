@@ -80,6 +80,8 @@
     <ph-cii.version>4.1.4</ph-cii.version>
     <ph-sbdh.version>6.1.0</ph-sbdh.version>
     <ph-schematron.version>11.2.0</ph-schematron.version>
+    <!-- Newer than the version of the ph-schematron BOM (imported first, so it wins) -->
+    <phoxtrot.version>0.6.0</phoxtrot.version>
     <ph-ubl.version>10.3.0</ph-ubl.version>
   </properties>
   
@@ -89,6 +91,13 @@
         <groupId>com.helger.commons</groupId>
         <artifactId>ph-commons-bom</artifactId>
         <version>12.9.0</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.helger.phoxtrot</groupId>
+        <artifactId>phoxtrot-bom</artifactId>
+        <version>${phoxtrot.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

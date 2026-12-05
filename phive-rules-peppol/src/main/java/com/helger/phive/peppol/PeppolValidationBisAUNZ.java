@@ -107,7 +107,7 @@ public final class PeppolValidationBisAUNZ
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResInv, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResShared, aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
@@ -119,7 +119,7 @@ public final class PeppolValidationBisAUNZ
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResInv, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResShared, aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
@@ -133,7 +133,7 @@ public final class PeppolValidationBisAUNZ
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResSB, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResShared, aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
@@ -145,7 +145,7 @@ public final class PeppolValidationBisAUNZ
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResSB, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResShared, aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
@@ -169,7 +169,7 @@ public final class PeppolValidationBisAUNZ
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResInv, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResShared, aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
@@ -181,7 +181,7 @@ public final class PeppolValidationBisAUNZ
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResInv, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (aResShared, aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,

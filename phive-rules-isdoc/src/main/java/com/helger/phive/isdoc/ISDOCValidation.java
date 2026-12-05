@@ -101,7 +101,7 @@ public final class ISDOCValidation
                                                  _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource ("/external/schematron/isdoc/6.0.2/isdoc-6.0.2.xslt",
                                                                      _getCL ()),
-                                              PhiveRulesXsltProcessor.PHOXTROT))
+                                              PhiveRulesXsltProcessor.SAXON))
                  .registerInto (aRegistry);
   }
 }

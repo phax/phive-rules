@@ -323,7 +323,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII110Xslt,
-                                                                           PhiveRulesXsltProcessor.PHOXTROT,
+                                                                           PhiveRulesXsltProcessor.SAXON,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -393,7 +393,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII131Xslt,
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -435,7 +435,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII134Xslt,
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -449,7 +449,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII135Xslt,
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -463,7 +463,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII136Xslt,
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -492,7 +492,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII137Xslt,
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -506,7 +506,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII138Xslt,
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -548,7 +548,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (CCIID16B.getXSDResource ())
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (aInvoiceCII1311Xslt,
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .registerInto (aRegistry);
     }
@@ -663,7 +663,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aInvoiceUBL100Xslt,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -672,7 +672,7 @@ public final class EN16931Validation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aInvoiceUBL100Xslt,
-                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }

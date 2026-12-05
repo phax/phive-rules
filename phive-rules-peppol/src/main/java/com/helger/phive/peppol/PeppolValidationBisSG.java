@@ -141,13 +141,13 @@ public final class PeppolValidationBisSG
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_CEN_2023_07, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_PEPPOL_2023_07, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_2023_07, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -156,13 +156,13 @@ public final class PeppolValidationBisSG
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_CEN_2023_07, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_PEPPOL_2023_07, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_2023_07, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -282,10 +282,10 @@ public final class PeppolValidationBisSG
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_PEPPOL_2026_06, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_2026_06, aNSCtxInvoice,
-                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -298,10 +298,10 @@ public final class PeppolValidationBisSG
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_PEPPOL_2026_06, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (BIS3_BILLING_SG_2026_06, aNSCtxCreditNote,
-                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -316,7 +316,7 @@ public final class PeppolValidationBisSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH +
                                                                                         "ob-1.0/xslt/SGBIS-TOB.xslt",
                                                                                         _getCL ()), aNSCtxOrder,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -331,7 +331,7 @@ public final class PeppolValidationBisSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH +
                                                                                         "ob-1.0.2/xslt/SGBIS-TOB.xslt",
                                                                                         _getCL ()), aNSCtxOrder,
-                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }

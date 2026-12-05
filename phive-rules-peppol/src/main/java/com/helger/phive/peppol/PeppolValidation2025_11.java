@@ -218,7 +218,7 @@ public final class PeppolValidation2025_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (CATALOGUE,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -258,7 +258,7 @@ public final class PeppolValidation2025_11
                  .validFrom (VALID_PER_UTC)
                  .addXSD (UBL21Marshaller.getAllCatalogueXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (PUNCH_OUT,
-                                                                       PhiveRulesXsltProcessor.SAXON,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()

@@ -89,7 +89,7 @@ public final class PeppolItalyValidation2_2_9
                  .addSchematron (PhiveRulesHelper.createXslt2 (DESPATCH_ADVICE,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.despatchAdvice ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               PhiveRulesXsltProcessor.SAXON,
+                                                               PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -100,7 +100,7 @@ public final class PeppolItalyValidation2_2_9
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER,
                                                                PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.order ()
                                                                                                                         .getRootElementNamespaceURI ()),
-                                                               PhiveRulesXsltProcessor.SAXON,
+                                                               PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()

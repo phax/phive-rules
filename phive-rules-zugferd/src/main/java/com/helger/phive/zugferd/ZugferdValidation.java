@@ -388,7 +388,7 @@ public final class ZugferdValidation
                                                                                                sFilenameSuffix +
                                                                                                ".xslt",
                                                                                                _getCL ()),
-                                                                        PhiveRulesXsltProcessor.SAXON,
+                                                                        PhiveRulesXsltProcessor.PHOXTROT,
                                                                         null);
 
       // Register as Zugferd
@@ -588,7 +588,7 @@ public final class ZugferdValidation
                                                                                                   eProfile.getFilenameSuffix24onwards () +
                                                                                                   ".xslt",
                                                                                                   _getCL ()),
-                                                                           PhiveRulesXsltProcessor.SAXON,
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
                                                                            null))
                    .addAlias (_createFacturXAlias (aVESID, eProfile))
                    .registerInto (aRegistry);
