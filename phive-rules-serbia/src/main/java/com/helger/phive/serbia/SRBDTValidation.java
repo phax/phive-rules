@@ -31,6 +31,7 @@ import com.helger.phive.en16931.EN16931Validation;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 
@@ -106,7 +107,7 @@ public final class SRBDTValidation
                    .displayNamePrefix ("Serbia SRBDT UBL Credit Note ")
                    .basedOn (aVESUBLCreditNote_1_3_8)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -114,7 +115,7 @@ public final class SRBDTValidation
                    .displayNamePrefix ("Serbia SRBDT UBL Invoice ")
                    .basedOn (aVESUBLInvoice_1_3_8)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }

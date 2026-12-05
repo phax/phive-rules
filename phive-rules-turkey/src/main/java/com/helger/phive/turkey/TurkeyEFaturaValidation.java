@@ -30,6 +30,7 @@ import com.helger.io.resource.IReadableResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.sbdh.CSBDH;
@@ -106,7 +107,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -115,7 +116,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -124,7 +125,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -133,7 +134,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllReceiptAdviceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
 
@@ -151,7 +152,7 @@ public final class TurkeyEFaturaValidation
                    .notDeprecated ()
                    .addXSD (aZarfXSDs.getCopyAsList ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aSchematron,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          TIME_ZONE_TR))
                    .registerInto (aRegistry);
     }

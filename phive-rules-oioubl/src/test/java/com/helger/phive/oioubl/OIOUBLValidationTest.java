@@ -20,11 +20,10 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import com.helger.io.resource.IReadableResource;
-import com.helger.phive.api.executor.IValidationExecutor;
-import com.helger.phive.api.executorset.IValidationExecutorSet;
+import com.helger.base.string.StringImplode;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.phive.oioubl.mock.CTestFiles;
-import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.phive.rules.shared.PhiveRulesTestHelper;
 
 /**
  * Test class for class {@link OIOUBLValidation}.
@@ -36,12 +35,8 @@ public final class OIOUBLValidationTest
   @Test
   public void testFilesExist ()
   {
-    for (final IValidationExecutorSet <IValidationSourceXML> aVES : CTestFiles.VES_REGISTRY.getAll ())
-      for (final IValidationExecutor <IValidationSourceXML> aVE : aVES)
-      {
-        final IReadableResource aRes = aVE.getValidationArtefact ().getRuleResource ();
-        assertTrue (aRes.toString (), aRes.exists ());
-      }
+    final ICommonsList <String> aFailures = PhiveRulesTestHelper.getAllMissingRuleResources (CTestFiles.VES_REGISTRY);
+    assertTrue (StringImplode.getImploded ('\n', aFailures), aFailures.isEmpty ());
   }
 
   @Test
@@ -51,10 +46,7 @@ public final class OIOUBLValidationTest
     if ("true".equals (System.getenv ("GITHUB_ACTIONS")))
       return;
 
-    for (final IValidationExecutorSet <IValidationSourceXML> aVES : CTestFiles.VES_REGISTRY.getAll ())
-      for (final IValidationExecutor <IValidationSourceXML> aVE : aVES)
-      {
-        assertTrue (com.helger.phive.rules.shared.PhiveRulesTestHelper.isContentCorrect (aVE));
-      }
+    final ICommonsList <String> aFailures = PhiveRulesTestHelper.getAllIncorrectRuleResources (CTestFiles.VES_REGISTRY);
+    assertTrue (StringImplode.getImploded ('\n', aFailures), aFailures.isEmpty ());
   }
 }

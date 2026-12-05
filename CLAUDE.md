@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Two sibling repositories hold parts of the same ecosystem, with the same Maven group `com.helger.phive.rules` and unchanged VES coordinates:
 - [phive-rules-foundations](https://github.com/phax/phive-rules-foundations) (`../phive-rules-foundations`, version line 6.x since phive-rules 5.1.0; 5.x before) — the XSD-only foundational formats. **`phive-rules` depends on it**, so it must be installed/released first.
-- [phive-rules-legacy](https://github.com/phax/phive-rules-legacy) (`../phive-rules-legacy`, version line in lockstep, since 4.6.0) — the outdated rule sets: `phive-rules-peppol-legacy`, `phive-rules-oioubl-legacy` and `phive-rules-all-legacy`. **It depends on `phive-rules`**, so it is built/released last.
+- [phive-rules-legacy](https://github.com/phax/phive-rules-legacy) (`../phive-rules-legacy`, version line in lockstep from 4.6.0 through 4.x; phive-rules-legacy 5.0.0 builds on phive-rules 5.1.0) — the outdated rule sets: `phive-rules-peppol-legacy`, `phive-rules-oioubl-legacy` and `phive-rules-all-legacy`. **It depends on `phive-rules`**, so it is built/released last.
 
 Full release order: `phive-rules-shared` → `phive-rules-foundations` → `phive-rules` → `phive-rules-legacy`.
 
@@ -59,7 +59,8 @@ The shared helpers used by all format modules live in the external `phive-rules-
 - `DVRHelper` — creates `DVRCoordinate` instances with version parsing
 - `PhiveRulesHelper` — `createXslt1/2/3 (res, nsCtx, xsltProcessor, timeZone)` for prebuilt XSLT executors; `requireVESID (registry, coord)` looks up a prerequisite VES and throws `PhiveRulesInitializationException` if it is not yet registered
 - `PhiveRulesUBLHelper` / `PhiveRulesCIIHelper` — format-specific XSLT executors with the matching namespace context (`createXslt2Ubl21 (res, xsltProcessor, timeZone)`, `createXslt2CiiD16B (...)` etc.; the old `createXSLT_UBL21 (res)` style methods are deprecated)
-- `PhiveRulesTestHelper` — test utilities
+- `PhiveRulesXsltProcessor` — the two shared, immutable XSLT processor instances `SAXON` and `PHOXTROT` (since 2.0.0)
+- `PhiveRulesTestHelper` — test utilities: `isContentCorrect (executor)`, and on a whole VES registry `getAllMissingRuleResources`, `getAllIncorrectRuleResources` and `getAllTestFileFailures (registry, testFiles[, afterEachFile])`. They return lists of failure messages (no JUnit dependency); every module's `{Format}ValidationTest` (`testFilesExist`, `testSchematronsValid`) and `ValidationExecutionManagerFuncTest` just assert that these lists are empty
 - `IValidationRulesRegistrarSPI` — the SPI every rule module implements; `ValidationRulesRegistrar.registerAllValidationRules (registry)` discovers and registers all of them from the classpath
 
 ### Validation Registration Pattern
@@ -73,7 +74,7 @@ Each `{Format}Validation.java` class:
                 .vesID (VID_…)
                 .displayNamePrefix ("…")
                 .addXSD (…)
-                .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt, CXsltProcessor.PHOXTROT, null))
+                .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt, PhiveRulesXsltProcessor.PHOXTROT, null))
                 .registerInto (aRegistry);
    ```
    Mark superseded VES with `.deprecated ()`.
@@ -82,7 +83,7 @@ Each `{Format}Validation.java` class:
 
 ### XSLT processor and time zone (since v5.1.0)
 
-Every `createXslt…` call passes the XSLT processor explicitly - `CXsltProcessor.SAXON` or `CXsltProcessor.PHOXTROT` - plus a time zone (`null` = system default). `CXsltProcessor` is a package-private constants class in the package of every rule module (one per module); the processors are immutable, so all classes of a module share these two instances. Never create a processor instance inline. A new rule module gets its own `CXsltProcessor` (copy it from a sibling module).
+Every `createXslt…` call passes the XSLT processor explicitly - `PhiveRulesXsltProcessor.SAXON` or `PhiveRulesXsltProcessor.PHOXTROT` from `phive-rules-shared` - plus a time zone (`null` = system default). The processors are immutable, so all modules share these two instances. Never create a processor instance inline. The per-module package-private `CXsltProcessor` classes of the 5.1.0 development phase were removed.
 - The processor was chosen per XSLT by a benchmark over the test files (Saxon vs phoxtrot, identical results required): phoxtrot unless it was more than 5% slower in steady state; Saxon for XSLTs without test files. When adding a new version of a rule set, carry over the processor of the previous version, and use phoxtrot if Saxon cannot compile the XSLT.
 - Saxon 13.1 cannot compile some XSLTs (`IllegalStateException: Bad parent pointer in expression tree`, in its loop lifting optimisation): OIOUBL 1.17.2, France CTC Flux2 0.1/1.2.0 and EHF T10/T14 - these must stay on phoxtrot until Saxon is fixed ([Saxon issue 7357](https://saxonica.plan.io/issues/7357)).
 - XSLTs that use `current-date()`, `current-dateTime()` or `implicit-timezone()` get the time zone of the issuing country (public `TIME_ZONE_SA`, `TIME_ZONE_NO`, `TIME_ZONE_TR`, `TIME_ZONE_OM` constants in `ZATCAValidation`, `EHFValidationG2`, `TurkeyEFaturaValidation`, `PeppolValidationPintOM`). Check new XSLTs for these functions (`.xslt` and `.xsl` files).

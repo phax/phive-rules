@@ -27,13 +27,14 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.junit.Test;
 
+import com.helger.base.string.StringImplode;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.datetime.helper.PDTFactory;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.diver.api.version.DVRVersionException;
-import com.helger.io.resource.IReadableResource;
-import com.helger.phive.api.executor.IValidationExecutor;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.executorset.IValidationExecutorSetAlias;
+import com.helger.phive.rules.shared.PhiveRulesTestHelper;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.zugferd.mock.CTestFiles;
 
@@ -50,20 +51,15 @@ public final class ZugferdValidationTest
   @Test
   public void testFilesExist ()
   {
-    for (final IValidationExecutorSet <IValidationSourceXML> aVES : CTestFiles.VES_REGISTRY.getAll ())
-      for (final IValidationExecutor <IValidationSourceXML> aVE : aVES)
-      {
-        final IReadableResource aRes = aVE.getValidationArtefact ().getRuleResource ();
-        assertTrue (aRes.toString (), aRes.exists ());
-      }
+    final ICommonsList <String> aFailures = PhiveRulesTestHelper.getAllMissingRuleResources (CTestFiles.VES_REGISTRY);
+    assertTrue (StringImplode.getImploded ('\n', aFailures), aFailures.isEmpty ());
   }
 
   @Test
   public void testSchematronsValid ()
   {
-    for (final IValidationExecutorSet <IValidationSourceXML> aVES : CTestFiles.VES_REGISTRY.getAll ())
-      for (final IValidationExecutor <IValidationSourceXML> aVE : aVES)
-        assertTrue (com.helger.phive.rules.shared.PhiveRulesTestHelper.isContentCorrect (aVE));
+    final ICommonsList <String> aFailures = PhiveRulesTestHelper.getAllIncorrectRuleResources (CTestFiles.VES_REGISTRY);
+    assertTrue (StringImplode.getImploded ('\n', aFailures), aFailures.isEmpty ());
   }
 
   @NonNull

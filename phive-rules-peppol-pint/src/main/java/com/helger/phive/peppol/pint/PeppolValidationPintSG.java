@@ -31,6 +31,7 @@ import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.ubl21.UBL21Marshaller;
@@ -133,12 +134,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed-inv.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules-inv.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -149,12 +150,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed-cn.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules-cn.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -171,12 +172,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -188,12 +189,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -210,12 +211,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -227,12 +228,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -249,12 +250,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -266,12 +267,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.SAXON,
+                                                                 PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
     }
@@ -288,12 +289,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
                                                                                         _getCL ()), aNSCtxInvoice,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -305,12 +306,12 @@ public final class PeppolValidationPintSG
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
                                                                                         _getCL ()), aNSCtxCreditNote,
-                                                                 CXsltProcessor.PHOXTROT,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
     }

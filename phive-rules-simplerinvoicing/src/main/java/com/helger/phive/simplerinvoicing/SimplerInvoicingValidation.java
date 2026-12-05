@@ -27,6 +27,7 @@ import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesCIIHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.ubl21.UBL21Marshaller;
@@ -344,7 +345,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (INVOICE_SI10,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -358,7 +359,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (INVOICE_SI11,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -372,7 +373,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (INVOICE_SI12,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       final ClassPathResource ORDER_SI12 = new ClassPathResource (PATH_SI + "si-ubl-1.2-purchaseorder.xslt", _getCL ());
@@ -382,7 +383,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllOrderXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (ORDER_SI12,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -396,7 +397,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (INVOICE_SI123,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       final ClassPathResource ORDER_SI123 = new ClassPathResource (PATH_SI + "si-ubl-1.2.3-purchaseorder.xslt",
@@ -407,7 +408,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllOrderXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (ORDER_SI123,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -421,7 +422,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (INVOICE_SI124,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       final ClassPathResource ORDER_SI124 = new ClassPathResource (PATH_SI + "si-ubl-1.2.4-purchaseorder.xslt",
@@ -432,7 +433,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllOrderXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (ORDER_SI124,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -446,7 +447,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -455,7 +456,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -469,7 +470,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -478,7 +479,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -492,7 +493,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -501,7 +502,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -515,7 +516,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -524,7 +525,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -538,7 +539,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -547,7 +548,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -561,7 +562,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -570,7 +571,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -584,7 +585,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -593,7 +594,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -607,7 +608,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -616,7 +617,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -630,7 +631,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -639,7 +640,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -653,7 +654,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -662,7 +663,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -676,7 +677,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -685,7 +686,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -699,7 +700,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -708,7 +709,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -722,7 +723,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -731,7 +732,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -745,7 +746,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -754,7 +755,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -768,7 +769,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -777,7 +778,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -791,7 +792,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -800,7 +801,7 @@ public final class SimplerInvoicingValidation
                    .deprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -814,7 +815,7 @@ public final class SimplerInvoicingValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -823,7 +824,7 @@ public final class SimplerInvoicingValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -837,7 +838,7 @@ public final class SimplerInvoicingValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -846,7 +847,7 @@ public final class SimplerInvoicingValidation
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aRes,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
     }
@@ -860,7 +861,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -873,7 +874,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.1.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -886,7 +887,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.2.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -899,7 +900,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.3.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -912,7 +913,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.4.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -925,7 +926,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.5.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -938,7 +939,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.6.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -951,7 +952,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.7.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -964,7 +965,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.8.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -977,7 +978,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.9.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -990,7 +991,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.10.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -1003,7 +1004,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.11.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -1016,7 +1017,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.12.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -1029,7 +1030,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.13.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -1042,7 +1043,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (PATH_SI +
                                                                                               "si-ubl-2.0-ext-gaccount-1.0.14.xslt",
                                                                                               _getCL ()),
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
 
@@ -1057,7 +1058,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1070,7 +1071,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.1.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1083,7 +1084,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.2.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1096,7 +1097,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.3.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1109,7 +1110,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.4.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1122,7 +1123,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.5.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1135,7 +1136,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.6.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1148,7 +1149,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.7.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1161,7 +1162,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.8.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1174,7 +1175,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.9.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1189,7 +1190,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.11.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1202,7 +1203,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.12.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1215,7 +1216,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.13.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
 
@@ -1228,7 +1229,7 @@ public final class SimplerInvoicingValidation
                  .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD16B (new ClassPathResource (PATH_NL_CIUS +
                                                                                                 "nlcius-cii-1.0.3.14.xslt",
                                                                                                 _getCL ()),
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                  .registerInto (aRegistry);
   }

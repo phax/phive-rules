@@ -16,7 +16,6 @@
  */
 package com.helger.phive.singapore;
 
-
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
@@ -29,6 +28,7 @@ import com.helger.phive.api.executor.IValidationExecutor;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.partial.PartialContext;
 import com.helger.phive.xml.partial.ValidationExecutorPartial;
@@ -126,7 +126,7 @@ public final class SingaporeIRASValidation
                                                                       .build ()));
       aExecutors.add (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix + "non_peppol_doc_validation.xslt",
                                                                            _getCL ()), aNSCtx,
-                                                    CXsltProcessor.PHOXTROT,
+                                                    PhiveRulesXsltProcessor.PHOXTROT,
                                                     null));
 
       VesXmlBuilder.builder ()

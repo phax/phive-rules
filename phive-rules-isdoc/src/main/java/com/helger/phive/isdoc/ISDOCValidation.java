@@ -26,6 +26,7 @@ import com.helger.io.resource.IReadableResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.schematron.ValidationExecutorSchematron;
 import com.helger.phive.xml.source.IValidationSourceXML;
@@ -89,7 +90,7 @@ public final class ISDOCValidation
                                                  _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource ("/external/schematron/isdoc/6.0.1/isdoc-6.0.1.xslt",
                                                                      _getCL ()),
-                                              CXsltProcessor.SAXON))
+                                              PhiveRulesXsltProcessor.SAXON))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (VID_ISDOC_602)
@@ -100,7 +101,7 @@ public final class ISDOCValidation
                                                  _getCL ()))
                  .addSchematron (_createXSLT (new ClassPathResource ("/external/schematron/isdoc/6.0.2/isdoc-6.0.2.xslt",
                                                                      _getCL ()),
-                                              CXsltProcessor.PHOXTROT))
+                                              PhiveRulesXsltProcessor.PHOXTROT))
                  .registerInto (aRegistry);
   }
 }

@@ -25,6 +25,7 @@ import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.xml.namespace.IIterableNamespaceContext;
@@ -90,7 +91,7 @@ public final class SvefakturaValidation
                  .addXSD (new ClassPathResource ("/external/schemas/1.0/maindoc/SFTI-BasicInvoice-1.0.xsd", _getCL ()))
                  .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource ("/external/schemas/1.0/svenfaktura-1.0-sch.xslt",
                                                                                       _getCL ()), NS_CTX,
-                                                               CXsltProcessor.SAXON,
+                                                               PhiveRulesXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
 

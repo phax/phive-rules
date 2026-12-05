@@ -25,6 +25,7 @@ import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 
@@ -81,7 +82,7 @@ public final class FranceFlux10Validation
                  .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix +
                                                                                       "1.0/xslt/PPF_Flux10_v1_0.xslt",
                                                                                       _getCL ()), null,
-                                                               CXsltProcessor.SAXON,
+                                                               PhiveRulesXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
 
@@ -94,7 +95,7 @@ public final class FranceFlux10Validation
                  .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix +
                                                                                       "1.1/xslt/PPF_Flux10_v1_1.xslt",
                                                                                       _getCL ()), null,
-                                                               CXsltProcessor.SAXON,
+                                                               PhiveRulesXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
   }

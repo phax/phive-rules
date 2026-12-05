@@ -27,6 +27,7 @@ import com.helger.io.resource.IReadableResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.ubl21.UBL21Marshaller;
@@ -84,10 +85,10 @@ public final class PeppolValidation2026_03
                  .notDeprecated ()
                  .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aCENSB,
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aPeppolSB,
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
@@ -96,10 +97,10 @@ public final class PeppolValidation2026_03
                  .notDeprecated ()
                  .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aCENSB,
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aPeppolSB,
-                                                                       CXsltProcessor.PHOXTROT,
+                                                                       PhiveRulesXsltProcessor.PHOXTROT,
                                                                        null))
                  .registerInto (aRegistry);
   }

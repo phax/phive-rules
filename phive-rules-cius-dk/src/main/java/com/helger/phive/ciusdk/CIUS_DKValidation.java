@@ -37,6 +37,7 @@ import com.helger.phive.peppol.PeppolValidation2026_05;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 
@@ -111,7 +112,7 @@ public final class CIUS_DKValidation
                    .notDeprecated ()
                    .basedOn (aVESCN)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);
@@ -121,7 +122,7 @@ public final class CIUS_DKValidation
                    .notDeprecated ()
                    .basedOn (aVESInv)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .validFrom (aValidFrom)
                    .registerInto (aRegistry);

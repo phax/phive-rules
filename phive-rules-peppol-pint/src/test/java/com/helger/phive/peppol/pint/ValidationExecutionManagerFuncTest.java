@@ -16,23 +16,14 @@
  */
 package com.helger.phive.peppol.pint;
 
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import java.util.Locale;
-
 import org.junit.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-import com.helger.phive.api.execute.ValidationContext;
-import com.helger.phive.api.execute.ValidationExecutionManager;
-import com.helger.phive.api.executorset.IValidationExecutorSet;
-import com.helger.phive.api.mock.PhiveTestFile;
-import com.helger.phive.api.result.ValidationResultList;
+import com.helger.base.string.StringImplode;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.phive.peppol.pint.mock.CTestFiles;
-import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.phive.xml.source.ValidationSourceXML;
+import com.helger.phive.rules.shared.PhiveRulesTestHelper;
 
 /**
  * Test class that runs a complete validation of all PINT good-case test files.
@@ -41,32 +32,11 @@ import com.helger.phive.xml.source.ValidationSourceXML;
  */
 public final class ValidationExecutionManagerFuncTest
 {
-  private static final Logger LOGGER = LoggerFactory.getLogger (ValidationExecutionManagerFuncTest.class);
-
   @Test
   public void testApplyCompleteValidation ()
   {
-    for (final PhiveTestFile aTestFile : CTestFiles.getAllTestFiles ())
-    {
-      final IValidationExecutorSet <IValidationSourceXML> aExecutors = CTestFiles.VES_REGISTRY.getOfID (aTestFile.getVESID ());
-      assertNotNull (aExecutors);
-
-      LOGGER.info ("Validating " +
-                   aTestFile.getResource ().getPath () +
-                   " against " +
-                   aExecutors.size () +
-                   " validation layers using " +
-                   aTestFile.getVESID ().getAsSingleID ());
-
-      // Read as desired type
-      final IValidationSourceXML aSource = ValidationSourceXML.create (aTestFile.getResource ());
-      final ValidationResultList aErrors = ValidationExecutionManager.executeValidation (aExecutors,
-                                                                                         aSource,
-                                                                                         ValidationContext.createDefault (Locale.US));
-      if (aTestFile.isGoodCase ())
-        assertTrue (aErrors.getAllErrors ().toString (), aErrors.containsNoError ());
-      else
-        assertTrue (aErrors.containsAtLeastOneError ());
-    }
+    final ICommonsList <String> aFailures = PhiveRulesTestHelper.getAllTestFileFailures (CTestFiles.VES_REGISTRY,
+                                                                                         CTestFiles.getAllTestFiles ());
+    assertTrue (StringImplode.getImploded ('\n', aFailures), aFailures.isEmpty ());
   }
 }

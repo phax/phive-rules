@@ -26,6 +26,7 @@ import com.helger.io.resource.IReadableResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
 import com.helger.phive.rules.shared.DVRHelper;
 import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
+import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.ubl21.UBL21Marshaller;
@@ -116,7 +117,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (ADVANCED_DESPATCH_ADVICE,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -125,7 +126,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllWeightStatementXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (WEIGHT_STATEMENT,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -134,7 +135,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL24Marshaller.getAllTransportExecutionPlanRequestXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl24 (TRANSPORT_EXECUTION_PLAN_REQUEST,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -143,7 +144,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL24Marshaller.getAllTransportExecutionPlanXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl24 (TRANSPORT_EXECUTION_PLAN,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -152,7 +153,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllWaybillXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (WAYBILL,
-                                                                         CXsltProcessor.PHOXTROT,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -161,7 +162,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllTransportationStatusRequestXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (TRANSPORTATION_STATUS_REQUEST,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -170,7 +171,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllTransportationStatusXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (TRANSPORTATION_STATUS,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -179,7 +180,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL23Marshaller.getAllReceiptAdviceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl23 (RECEIPT_ADVICE,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
@@ -188,7 +189,7 @@ public final class PeppolValidationLogistics
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllApplicationResponseXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (APPLICATION_RESPONSE,
-                                                                         CXsltProcessor.SAXON,
+                                                                         PhiveRulesXsltProcessor.SAXON,
                                                                          null))
                    .registerInto (aRegistry);
     }
