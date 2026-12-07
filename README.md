@@ -300,7 +300,7 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
-v5.1.1 - work in progress
+v5.1.1 - 2026-12-07
 * Added the France PPF Flux 1 validation rules v1.2 (2026-11-30), VES coordinates `fr.ctc.flux1:ubl-invoice-demarrage:1.2`, `fr.ctc.flux1:ubl-creditnote-demarrage:1.2`, `fr.ctc.flux1:cii-demarrage:1.2`, `fr.ctc.flux1:ubl-invoice-cible:1.2`, `fr.ctc.flux1:ubl-creditnote-cible:1.2` and `fr.ctc.flux1:cii-cible:1.2`, and deprecated the 1.1 rules.
   See [issue #110](https://github.com/phax/phive-rules/issues/110).
   The rules are taken from the AIFE package "AIFE - PPF_Flux1_v1.2", whose Schematron files carry the internal version `v0_5` and refer to Annexe 7 v1.9 - they were renamed to `..._1_9_..._v1_2.sch` to match the package version.
