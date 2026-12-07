@@ -47,7 +47,11 @@ public final class FranceFlux10Validation
   public static final DVRCoordinate VID_FR_FLUX10_REPORT_1_0 = DVRHelper.createCoordinate (GROUP_ID, "report", "1.0");
 
   // v1.1
+  @Deprecated (forRemoval = false)
   public static final DVRCoordinate VID_FR_FLUX10_REPORT_1_1 = DVRHelper.createCoordinate (GROUP_ID, "report", "1.1");
+
+  // v1.2
+  public static final DVRCoordinate VID_FR_FLUX10_REPORT_1_2 = DVRHelper.createCoordinate (GROUP_ID, "report", "1.2");
 
   private FranceFlux10Validation ()
   {}
@@ -68,8 +72,8 @@ public final class FranceFlux10Validation
   {
     ValueEnforcer.notNull (aRegistry, "Registry");
 
-    // The AIFE XSDs are published separately from the Schematron rules - the v1.1 Schematron
-    // package contains no XSDs, so the ones from XSD_Flux10.zip are still used
+    // The AIFE XSDs are published separately from the Schematron rules - the v1.1 and v1.2
+    // Schematron packages contain no XSDs, so the ones from XSD_Flux10.zip are still used
     final String sXsdPrefix = "/external/schemas/flux10/1.0/";
     final String sPrefix = "/external/schematron/flux10/";
 
@@ -90,10 +94,23 @@ public final class FranceFlux10Validation
     VesXmlBuilder.builder ()
                  .vesID (VID_FR_FLUX10_REPORT_1_1)
                  .displayNamePrefix ("France PPF Flux 10 e-reporting ")
-                 .notDeprecated ()
+                 .deprecated ()
                  .addXSD (new ClassPathResource (sXsdPrefix + "ereporting.xsd", _getCL ()))
                  .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix +
                                                                                       "1.1/xslt/PPF_Flux10_v1_1.xslt",
+                                                                                      _getCL ()), null,
+                                                               PhiveRulesXsltProcessor.SAXON,
+                                                               null))
+                 .registerInto (aRegistry);
+
+    // v1.2
+    VesXmlBuilder.builder ()
+                 .vesID (VID_FR_FLUX10_REPORT_1_2)
+                 .displayNamePrefix ("France PPF Flux 10 e-reporting ")
+                 .notDeprecated ()
+                 .addXSD (new ClassPathResource (sXsdPrefix + "ereporting.xsd", _getCL ()))
+                 .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix +
+                                                                                      "1.2/xslt/PPF_Flux10_v1_2.xslt",
                                                                                       _getCL ()), null,
                                                                PhiveRulesXsltProcessor.SAXON,
                                                                null))

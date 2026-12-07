@@ -300,6 +300,25 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
+v5.1.1 - work in progress
+* Added the France PPF Flux 1 validation rules v1.2 (2026-11-30), VES coordinates `fr.ctc.flux1:ubl-invoice-demarrage:1.2`, `fr.ctc.flux1:ubl-creditnote-demarrage:1.2`, `fr.ctc.flux1:cii-demarrage:1.2`, `fr.ctc.flux1:ubl-invoice-cible:1.2`, `fr.ctc.flux1:ubl-creditnote-cible:1.2` and `fr.ctc.flux1:cii-cible:1.2`, and deprecated the 1.1 rules.
+  See [issue #110](https://github.com/phax/phive-rules/issues/110).
+  The rules are taken from the AIFE package "AIFE - PPF_Flux1_v1.2", whose Schematron files carry the internal version `v0_5` and refer to Annexe 7 v1.9 - they were renamed to `..._1_9_..._v1_2.sch` to match the package version.
+  The AIFE XSDs are unchanged - they are still the ones published with the Flux 1 v1.0 package.
+  Rule changes:
+    * The invoicing period rule `G6.25` became `G6.20` and now also accepts an end date equal to the start date (all four Schematrons; Cible also on line level)
+    * The rule on the exemption reason code `VATEX-FR-CNWVAT` now also allows the document types `502` and `503` (all four Schematrons)
+    * Cible only: `G6.10` no longer requires a VAT rate for a document level allowance with the VAT category code `O`, and the new rule `G6.17` requires a VAT rate for a document level charge unless the VAT category code is `O`
+* Added the France PPF Flux 10 validation rules v1.2 (2026-11-30), VES coordinate `fr.ctc.flux10:report:1.2`, and deprecated the 1.1 rules.
+  See [issue #110](https://github.com/phax/phive-rules/issues/110).
+  The rules are taken from the AIFE package "AIFE - PPF_Flux10_v1.2", which contains the Schematron file `PPF_Flux10_1_9_v0_5.sch` only (renamed to `PPF_Flux10_v1_2.sch`).
+  The AIFE XSDs are unchanged - they are still the ones from `XSD_Flux10.zip`.
+  Rule changes:
+    * The invoicing period rule `G6.25` became `G6.20` and now also accepts an end date equal to the start date (invoice and line level)
+    * The rule on the exemption reason code `VATEX-FR-CNWVAT` now also allows the document types `502` and `503`
+    * `G2.19`: the seller and buyer identifiers with the scheme `0228` (RIDET) must have 9 or 10 characters and those with the scheme `0229` (TAHITI) exactly 9 characters - previously they had to consist of digits only
+    * The payment subtotal amounts (`Payment/SubTotals/Amount`, rule `G1.16` became `G7.07`) may now be negative
+
 v5.1.0 - 2026-12-05
 * There is no v5.0.0 release: the version starts at 5.1.0, because `phive-rules-brazil` was already released as 5.0.6 to 5.0.8 from phive-rules-foundations
 * Java 21 is now the minimum requirement
