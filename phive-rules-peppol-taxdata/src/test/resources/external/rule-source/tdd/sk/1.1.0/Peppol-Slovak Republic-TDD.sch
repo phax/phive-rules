@@ -309,11 +309,13 @@
 		</rule>
 
 		<rule context="/pxs:TaxData/pxs:ReportedTransaction/pxs:ReportedDocument/pxs:DocumentLine/cac:Price">
-			<assert id="ibr-tdd-82" flag="fatal" test="count(*[not(self::cbc:PriceAmount)]) = 0">[ibr-tdd-82] - The cac:Price (BG-29) element MUST NOT contain elements other than cbc:PriceAmount (BT-146).</assert>
+			<assert id="ibr-tdd-82" flag="fatal" test="count(*[not(self::cbc:PriceAmount or self::cbc:BaseQuantity)]) = 0">[ibr-tdd-82] - The cac:Price (BG-29) element MUST NOT contain elements other than cbc:PriceAmount (BT-146) and cbc:BaseQuantity (BT-149).</assert>
 
 			<assert id="ibr-tdd-83" flag="fatal" test="every $e in cbc:PriceAmount satisfies exists($e/@currencyID)">[ibr-tdd-83] - The cbc:PriceAmount (BT-146) element MUST have the attribute 'currencyID'.</assert>
 
 			<assert id="ibr-tdd-100" flag="fatal" test="count(cbc:PriceAmount/@*[not(local-name() = 'currencyID')]) = 0">[ibr-tdd-100] - The cbc:PriceAmount (BT-146) element MUST NOT have attributes other than 'currencyID'.</assert>
+
+			<assert id="ibr-tdd-101" flag="fatal" test="count(cbc:BaseQuantity/@*[not(local-name() = 'unitCode')]) = 0">[ibr-tdd-101] - The cbc:BaseQuantity (BT-149) element MUST NOT have attributes other than 'unitCode' (BT-150).</assert>
 		</rule>
 
 		<rule context="/pxs:TaxData/pxs:ReportedTransaction/pxs:ReportedDocument/cac:BillingReference">

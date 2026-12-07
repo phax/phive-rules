@@ -318,6 +318,11 @@ v5.1.1 - work in progress
     * The rule on the exemption reason code `VATEX-FR-CNWVAT` now also allows the document types `502` and `503`
     * `G2.19`: the seller and buyer identifiers with the scheme `0228` (RIDET) must have 9 or 10 characters and those with the scheme `0229` (TAHITI) exactly 9 characters - previously they had to consist of digits only
     * The payment subtotal amounts (`Payment/SubTotals/Amount`, rule `G1.16` became `G7.07`) may now be negative
+* Updated the Peppol SK TDD 1.1.0 rules (`org.peppol.taxdata:sk:1.1.0`) in place to the 1.1.0-hotfix (2026-12-04)
+  * `ibr-tdd-82` allows the Item price base quantity (`cac:Price/cbc:BaseQuantity`, BT-149) again
+  * New rule `ibr-tdd-101`: the price base quantity must not have attributes other than `unitCode` (BT-150)
+  * New rule `PEPPOL-EN16931-R130`: the unit code of the price base quantity must be the same as the one of the invoiced quantity
+  * Updated to peppol-sk 1.1.0
 
 v5.1.0 - 2026-12-05
 * There is no v5.0.0 release: the version starts at 5.1.0, because `phive-rules-brazil` was already released as 5.0.6 to 5.0.8 from phive-rules-foundations

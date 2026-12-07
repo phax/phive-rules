@@ -210,6 +210,7 @@ public final class CTestFiles
                       "buyer-without-vat-identifier.xml",
                       "commercial-invoice-without-preceding-reference.xml",
                       "corrected-invoice-with-preceding-reference.xml",
+                      "item-price-with-base-quantity.xml",
                       "SB-Allowance-example.xml",
                       "SB-base-creditnote-correction.xml",
                       "SB-base-example.xml",

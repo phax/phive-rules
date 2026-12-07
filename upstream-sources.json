@@ -454,9 +454,9 @@
       "url-status": "verified",
       "current": "1.1.0",
       "status": "up-to-date",
-      "last-checked": "2026-12-04",
-      "notes": "Note the path /tdd/sk/, not /poac/sk/. Versioned pages exist since 1.1.0: https://docs.peppol.eu/tdd/sk/v1.1.0/tdd-sk/ (resources.zip there, Last-Modified 2026-11-20). On 2026-11-23 the unversioned url still showed 1.0.0 (2026-04-14) - also probe the next versioned URL (v1.1.1/, v1.2.0/). 1.1.0 is mandatory from 2026-11-25. The XSD in 1.1.0 is byte-identical to 1.0.0 (peppol-sk 2026-04-14). The two WithoutTaxes examples are not XSD valid (missing cbc:TaxAmount) and are excluded from the tests.",
-      "upstream-latest": "1.1.0 (2026-11-20, PDK 1.4.4)",
+      "last-checked": "2026-12-07",
+      "notes": "Note the path /tdd/sk/, not /poac/sk/. Versioned pages exist since 1.1.0: https://docs.peppol.eu/tdd/sk/v1.1.0/tdd-sk/ (resources.zip there). The 1.1.0-hotfix (2026-12-04: ibr-tdd-82 allows BT-149 again, new ibr-tdd-101 and PEPPOL-EN16931-R130) was applied in place to the 1.1.0 coordinate on 2026-12-07, taken from peppol-sk 1.1.0 (rule-source/2026-12-04, docs/tdd-sk-resources-2026-12-04.zip). On 2026-11-23 the unversioned url still showed 1.0.0 (2026-04-14) - also probe the next versioned URL (v1.1.1/, v1.2.0/). 1.1.0 is mandatory from 2026-11-25. The XSD in 1.1.0 is byte-identical to 1.0.0 (peppol-sk 2026-04-14). The two WithoutTaxes examples are not XSD valid (missing cbc:TaxAmount) and are excluded from the tests.",
+      "upstream-latest": "1.1.0-hotfix (2026-12-04)",
       "detect": "version and release date on the page (release notes: https://docs.peppol.eu/tdd/sk/tdd-sk/release-notes/); resources package https://docs.peppol.eu/tdd/sk/tdd-sk/resources.zip for hash comparison",
       "issue": "https://github.com/phax/phive-rules/issues/105"
     },

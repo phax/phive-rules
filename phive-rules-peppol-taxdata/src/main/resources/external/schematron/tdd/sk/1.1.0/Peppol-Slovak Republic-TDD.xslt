@@ -1930,15 +1930,15 @@
 
 		<!--ASSERT -->
 <xsl:choose>
-      <xsl:when test="count(*[not(self::cbc:PriceAmount)]) = 0" />
+      <xsl:when test="count(*[not(self::cbc:PriceAmount or self::cbc:BaseQuantity)]) = 0" />
       <xsl:otherwise>
-        <svrl:failed-assert test="count(*[not(self::cbc:PriceAmount)]) = 0">
+        <svrl:failed-assert test="count(*[not(self::cbc:PriceAmount or self::cbc:BaseQuantity)]) = 0">
           <xsl:attribute name="id">ibr-tdd-82</xsl:attribute>
           <xsl:attribute name="flag">fatal</xsl:attribute>
           <xsl:attribute name="location">
             <xsl:apply-templates mode="schematron-select-full-path" select="." />
           </xsl:attribute>
-          <svrl:text>[ibr-tdd-82] - The cac:Price (BG-29) element MUST NOT contain elements other than cbc:PriceAmount (BT-146).</svrl:text>
+          <svrl:text>[ibr-tdd-82] - The cac:Price (BG-29) element MUST NOT contain elements other than cbc:PriceAmount (BT-146) and cbc:BaseQuantity (BT-149).</svrl:text>
         </svrl:failed-assert>
       </xsl:otherwise>
     </xsl:choose>
@@ -1969,6 +1969,21 @@
             <xsl:apply-templates mode="schematron-select-full-path" select="." />
           </xsl:attribute>
           <svrl:text>[ibr-tdd-100] - The cbc:PriceAmount (BT-146) element MUST NOT have attributes other than 'currencyID'.</svrl:text>
+        </svrl:failed-assert>
+      </xsl:otherwise>
+    </xsl:choose>
+
+		<!--ASSERT -->
+<xsl:choose>
+      <xsl:when test="count(cbc:BaseQuantity/@*[not(local-name() = 'unitCode')]) = 0" />
+      <xsl:otherwise>
+        <svrl:failed-assert test="count(cbc:BaseQuantity/@*[not(local-name() = 'unitCode')]) = 0">
+          <xsl:attribute name="id">ibr-tdd-101</xsl:attribute>
+          <xsl:attribute name="flag">fatal</xsl:attribute>
+          <xsl:attribute name="location">
+            <xsl:apply-templates mode="schematron-select-full-path" select="." />
+          </xsl:attribute>
+          <svrl:text>[ibr-tdd-101] - The cbc:BaseQuantity (BT-149) element MUST NOT have attributes other than 'unitCode' (BT-150).</svrl:text>
         </svrl:failed-assert>
       </xsl:otherwise>
     </xsl:choose>
