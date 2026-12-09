@@ -300,7 +300,7 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
-v5.1.2 - work in progress
+v5.1.2 - 2026-12-09
 * Added support for ZUGFeRD 2.6 / Factur-X 1.10.0 - all profiles (XML only), based on the English rule set, VES coordinates `de.zugferd:{minimum,basicwl,basic,en16931,extended}:2.6` with the Factur-X aliases `fr.factur-x:{minimum,basicwl,basic,en16931,extended}:1.10.0`.
   The rule set is marked as valid from 2027-01-04, the effective date stated in the Factur-X 1.10.0 release metadata.
   The XSLTs were generated from the `.sch` files of the distribution, which contain exactly the same assertions as the XSLTs shipped with it.
