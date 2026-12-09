@@ -300,6 +300,14 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
+v5.1.2 - work in progress
+* Added support for ZUGFeRD 2.6 / Factur-X 1.10.0 - all profiles (XML only), based on the English rule set, VES coordinates `de.zugferd:{minimum,basicwl,basic,en16931,extended}:2.6` with the Factur-X aliases `fr.factur-x:{minimum,basicwl,basic,en16931,extended}:1.10.0`.
+  The rule set is marked as valid from 2027-01-04, the effective date stated in the Factur-X 1.10.0 release metadata.
+  The XSLTs were generated from the `.sch` files of the distribution, which contain exactly the same assertions as the XSLTs shipped with it.
+  The ZUGFeRD 2.6 distribution marks the MINIMUM and BASIC WL examples as "no-longer-supported", but still contains the XML Schemas and Schematrons of these profiles, so they are registered as well
+* ZUGFeRD 2.6 Extended contains the faster implementation of rule `BR-FXEXT-08` from `de.zugferd:extended:2.5.2-ph1` upstream (only the error message no longer contains the line ID), so no patched `2.6-ph1` version is needed.
+  The pseudo versions `latest` and `latest-release` of all ZUGFeRD/Factur-X profiles now resolve to 2.6 / 1.10.0, while `latest-active` resolves to 2.5.2 (2.5.2-ph1 for Extended) until 2027-01-03
+
 v5.1.1 - 2026-12-07
 * Added the France PPF Flux 1 validation rules v1.2 (2026-11-30), VES coordinates `fr.ctc.flux1:ubl-invoice-demarrage:1.2`, `fr.ctc.flux1:ubl-creditnote-demarrage:1.2`, `fr.ctc.flux1:cii-demarrage:1.2`, `fr.ctc.flux1:ubl-invoice-cible:1.2`, `fr.ctc.flux1:ubl-creditnote-cible:1.2` and `fr.ctc.flux1:cii-cible:1.2`, and deprecated the 1.1 rules.
   See [issue #110](https://github.com/phax/phive-rules/issues/110).

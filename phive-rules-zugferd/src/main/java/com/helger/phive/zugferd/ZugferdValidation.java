@@ -230,6 +230,26 @@ public final class ZugferdValidation
                                                                                                  EZugferdProfile.EXTENDED.getArtifactID (),
                                                                                                  "2.5.2-ph1");
 
+  // v2.6 - effective date according to the Factur-X 1.10.0 release metadata
+  public static final LocalDate VALID_FROM_2_6 = PDTFactory.createLocalDate (2027, Month.JANUARY, 4);
+  public static final OffsetDateTime VALID_FROM_2_6_UTC = PDTFactory.createOffsetDateTimeUTC (VALID_FROM_2_6);
+
+  public static final DVRCoordinate VID_ZUGFERD_2_6_MINIMUM = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
+                                                                                          EZugferdProfile.MINIMUM.getArtifactID (),
+                                                                                          "2.6");
+  public static final DVRCoordinate VID_ZUGFERD_2_6_BASIC_WL = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
+                                                                                           EZugferdProfile.BASIC_WL.getArtifactID (),
+                                                                                           "2.6");
+  public static final DVRCoordinate VID_ZUGFERD_2_6_BASIC = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
+                                                                                        EZugferdProfile.BASIC.getArtifactID (),
+                                                                                        "2.6");
+  public static final DVRCoordinate VID_ZUGFERD_2_6_EN16931 = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
+                                                                                          EZugferdProfile.EN16931.getArtifactID (),
+                                                                                          "2.6");
+  public static final DVRCoordinate VID_ZUGFERD_2_6_EXTENDED = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
+                                                                                           EZugferdProfile.EXTENDED.getArtifactID (),
+                                                                                           "2.6");
+
   // Global version map
   private static final ICommonsMap <DVRVersion, DVRVersion> ZUGFERD_TO_FACTURX_MAP = new CommonsHashMap <> ();
   static
@@ -243,6 +263,7 @@ public final class ZugferdValidation
     ZUGFERD_TO_FACTURX_MAP.put (DVRVersion.parseOrNull ("2.5"), DVRVersion.parseOrNull ("1.0.9"));
     ZUGFERD_TO_FACTURX_MAP.put (DVRVersion.parseOrNull ("2.5.2"), DVRVersion.parseOrNull ("1.0.9-2"));
     ZUGFERD_TO_FACTURX_MAP.put (DVRVersion.parseOrNull ("2.5.2-ph1"), DVRVersion.parseOrNull ("1.0.9-2-ph1"));
+    ZUGFERD_TO_FACTURX_MAP.put (DVRVersion.parseOrNull ("2.6"), DVRVersion.parseOrNull ("1.10.0"));
   }
 
   private ZugferdValidation ()
@@ -632,6 +653,32 @@ public final class ZugferdValidation
                    .notDeprecated ()
                    .validFrom (VALID_FROM_2_5_2_UTC)
                    .addXSD (getXSDResource24onwards ("2.5.2", eProfile))
+                   .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource ("/external/schematron/" +
+                                                                                                  sZugferdVersion +
+                                                                                                  "/FACTUR-X_" +
+                                                                                                  eProfile.getFilenameSuffix24onwards () +
+                                                                                                  ".xslt",
+                                                                                                  _getCL ()),
+                                                                           PhiveRulesXsltProcessor.PHOXTROT,
+                                                                           null))
+                   .addAlias (_createFacturXAlias (aVESID, eProfile))
+                   .registerInto (aRegistry);
+    }
+
+    // Zugferd 2.6 / Factur-X 1.10.0 - contains the faster BR-FXEXT-08 of 2.5.2-ph1 upstream
+    for (final EZugferdProfile eProfile : EZugferdProfile.values ())
+    {
+      final String sZugferdVersion = "2.6";
+      final DVRCoordinate aVESID = DVRHelper.createCoordinate (GROUP_ID_ZUGFERD,
+                                                               eProfile.getArtifactID (),
+                                                               sZugferdVersion);
+
+      VesXmlBuilder.builder ()
+                   .vesID (aVESID)
+                   .displayName ("ZUGFeRD " + sZugferdVersion + " (" + eProfile.getDisplayName () + ")")
+                   .notDeprecated ()
+                   .validFrom (VALID_FROM_2_6_UTC)
+                   .addXSD (getXSDResource24onwards (sZugferdVersion, eProfile))
                    .addSchematron (PhiveRulesCIIHelper.createXslt2CiiD22B (new ClassPathResource ("/external/schematron/" +
                                                                                                   sZugferdVersion +
                                                                                                   "/FACTUR-X_" +

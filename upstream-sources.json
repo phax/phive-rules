@@ -529,12 +529,12 @@
       "check": "manual",
       "url": "https://www.ferd-net.de/",
       "url-status": "verified",
-      "current": "2.5.2",
-      "current-upstream": "Factur-X 1.0.9-2",
-      "upstream-latest": "2.5.2 (homepage \"ZUGFeRD 2.5.2 veröffentlicht\")",
+      "current": "2.6",
+      "current-upstream": "Factur-X 1.10.0",
+      "upstream-latest": "2.6.0 (Factur-X 1.10.0, released 2026-12-08, effective 2027-01-04)",
       "status": "up-to-date",
-      "last-checked": "2026-09-30",
-      "notes": "No public download link - the packages have to be obtained manually. The homepage only announces new versions (currently \"ZUGFeRD 2.5.2 veröffentlicht\"). New versions must also be added to ZUGFERD_TO_FACTURX_MAP."
+      "last-checked": "2026-12-09",
+      "notes": "No public download link - the packages have to be obtained manually. The homepage only announces new versions. New versions must also be added to ZUGFERD_TO_FACTURX_MAP. 2.6 contains the BR-FXEXT-08 rewrite of 2.5.2-ph1 upstream."
     },
     {
       "id": "cius-dk",

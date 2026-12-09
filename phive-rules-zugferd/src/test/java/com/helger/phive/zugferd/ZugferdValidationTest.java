@@ -47,6 +47,10 @@ public final class ZugferdValidationTest
 {
   private static final OffsetDateTime DT_BEFORE_2_5_2 = PDTFactory.createOffsetDateTimeUTC (2026, Month.AUGUST, 31);
   private static final OffsetDateTime DT_AFTER_2_5_2 = PDTFactory.createOffsetDateTimeUTC (2026, Month.SEPTEMBER, 2);
+  private static final OffsetDateTime DT_AFTER_2_6 = PDTFactory.createOffsetDateTimeUTC (2027, Month.JANUARY, 5);
+
+  private static final String LATEST_ZUGFERD_VERSION = "2.6";
+  private static final String LATEST_FACTURX_VERSION = "1.10";
 
   @Test
   public void testFilesExist ()
@@ -101,14 +105,14 @@ public final class ZugferdValidationTest
   }
 
   @NonNull
-  private static String _getLatestZugferdVersion (@NonNull final EZugferdProfile eProfile)
+  private static String _getLatestZugferdVersion252 (@NonNull final EZugferdProfile eProfile)
   {
     // Only Extended has a "-ph1" version, which sorts after the plain version
     return eProfile == EZugferdProfile.EXTENDED ? "2.5.2-ph1" : "2.5.2";
   }
 
   @NonNull
-  private static String _getLatestFacturXVersion (@NonNull final EZugferdProfile eProfile)
+  private static String _getLatestFacturXVersion252 (@NonNull final EZugferdProfile eProfile)
   {
     return eProfile == EZugferdProfile.EXTENDED ? "1.0.9-2-ph1" : "1.0.9-2";
   }
@@ -151,15 +155,15 @@ public final class ZugferdValidationTest
     for (final EZugferdProfile eProfile : EZugferdProfile.values ())
     {
       final IValidationExecutorSetAlias <IValidationSourceXML> aAlias = _resolveFacturX (eProfile, "latest", null);
-      assertEquals (_getLatestFacturXVersion (eProfile), aAlias.getID ().getVersionString ());
-      assertEquals (_getLatestZugferdVersion (eProfile), aAlias.getSourceVES ().getID ().getVersionString ());
+      assertEquals (LATEST_FACTURX_VERSION, aAlias.getID ().getVersionString ());
+      assertEquals (LATEST_ZUGFERD_VERSION, aAlias.getSourceVES ().getID ().getVersionString ());
 
       // Must be the same as resolving the ZUGFeRD side
       final IValidationExecutorSet <IValidationSourceXML> aZugferd = _resolve (ZugferdValidation.GROUP_ID_ZUGFERD,
                                                                                eProfile,
                                                                                "latest",
                                                                                null);
-      assertEquals (_getLatestZugferdVersion (eProfile), aZugferd.getID ().getVersionString ());
+      assertEquals (LATEST_ZUGFERD_VERSION, aZugferd.getID ().getVersionString ());
       assertEquals (aZugferd, aAlias.getSourceVES ());
     }
   }
@@ -169,8 +173,7 @@ public final class ZugferdValidationTest
   {
     // No Snapshot versions are registered, so this is the same as "latest"
     for (final EZugferdProfile eProfile : EZugferdProfile.values ())
-      assertEquals (_getLatestFacturXVersion (eProfile),
-                    _resolveFacturX (eProfile, "latest-release", null).getID ().getVersionString ());
+      assertEquals (LATEST_FACTURX_VERSION, _resolveFacturX (eProfile, "latest-release", null).getID ().getVersionString ());
   }
 
   @Test
@@ -179,17 +182,23 @@ public final class ZugferdValidationTest
     for (final EZugferdProfile eProfile : EZugferdProfile.values ())
     {
       // Factur-X 1.0.9-2 (ZUGFeRD 2.5.2) is valid from 2026-09-01 onwards only
+      // Factur-X 1.10.0 (ZUGFeRD 2.6) is valid from 2027-01-04 onwards only
       assertEquals ("1.0.9", _resolveFacturX (eProfile, "latest-active", DT_BEFORE_2_5_2).getID ().getVersionString ());
-      assertEquals (_getLatestFacturXVersion (eProfile),
+      assertEquals (_getLatestFacturXVersion252 (eProfile),
                     _resolveFacturX (eProfile, "latest-active", DT_AFTER_2_5_2).getID ().getVersionString ());
+      assertEquals (LATEST_FACTURX_VERSION,
+                    _resolveFacturX (eProfile, "latest-active", DT_AFTER_2_6).getID ().getVersionString ());
 
       // Same behaviour on the ZUGFeRD side
       assertEquals ("2.5",
                     _resolve (ZugferdValidation.GROUP_ID_ZUGFERD, eProfile, "latest-active", DT_BEFORE_2_5_2).getID ()
                                                                                                              .getVersionString ());
-      assertEquals (_getLatestZugferdVersion (eProfile),
+      assertEquals (_getLatestZugferdVersion252 (eProfile),
                     _resolve (ZugferdValidation.GROUP_ID_ZUGFERD, eProfile, "latest-active", DT_AFTER_2_5_2).getID ()
                                                                                                             .getVersionString ());
+      assertEquals (LATEST_ZUGFERD_VERSION,
+                    _resolve (ZugferdValidation.GROUP_ID_ZUGFERD, eProfile, "latest-active", DT_AFTER_2_6).getID ()
+                                                                                                          .getVersionString ());
     }
   }
 
@@ -200,8 +209,10 @@ public final class ZugferdValidationTest
     {
       assertEquals ("1.0.9",
                     _resolveFacturX (eProfile, "latest-release-active", DT_BEFORE_2_5_2).getID ().getVersionString ());
-      assertEquals (_getLatestFacturXVersion (eProfile),
+      assertEquals (_getLatestFacturXVersion252 (eProfile),
                     _resolveFacturX (eProfile, "latest-release-active", DT_AFTER_2_5_2).getID ().getVersionString ());
+      assertEquals (LATEST_FACTURX_VERSION,
+                    _resolveFacturX (eProfile, "latest-release-active", DT_AFTER_2_6).getID ().getVersionString ());
     }
   }
 
