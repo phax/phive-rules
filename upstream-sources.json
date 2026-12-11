@@ -350,12 +350,13 @@
       "check": "web-page",
       "url": "https://docs.peppol.eu/poac/eu/",
       "url-status": "verified",
-      "current": "2026.6",
-      "current-upstream": "1.1.1",
-      "upstream-latest": "1.1.1 (2026-06-09)",
+      "current": "2026.12",
+      "current-upstream": "1.1.2",
+      "upstream-latest": "1.1.2 (PDK 1.4.4, 2026-12-07, Q4 2026 release, mandatory from 2027-03-08, https://docs.peppol.eu/poac/eu/upcoming/)",
       "status": "up-to-date",
-      "last-checked": "2026-12-04",
-      "notes": "Mapping 2025.10 = 1.0.0, 2025.11 = 1.0.1, 2026.6 = 1.1.1."
+      "last-checked": "2026-12-11",
+      "notes": "Mapping 2025.10 = 1.0.0, 2025.11 = 1.0.1, 2026.6 = 1.1.1, 2026.12 = 1.1.2. Q4 2026 release added from /upcoming/ (mandatory 2027-03-08), previous version kept active until then; switch the url back to the constant page once published there.",
+      "issue": "https://github.com/phax/phive-rules/issues/116"
     },
     {
       "id": "pint-jp",

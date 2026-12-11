@@ -68,6 +68,14 @@ public final class PeppolValidationPintEU
                                                                                                             "creditnote",
                                                                                                             "2026.6");
 
+  // 1.1.2 published 2026-12-07, mandatory from 2027-03-08
+  public static final DVRCoordinate VID_OPENPEPPOL_EU_PINT_INVOICE_2026_12 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                        "invoice",
+                                                                                                        "2026.12");
+  public static final DVRCoordinate VID_OPENPEPPOL_EU_PINT_CREDIT_NOTE_2026_12 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                            "creditnote",
+                                                                                                            "2026.12");
+
   private PeppolValidationPintEU ()
   {}
 
@@ -215,6 +223,55 @@ public final class PeppolValidationPintEU
       VesXmlBuilder.builder ()
                    .vesID (VID_OPENPEPPOL_EU_PINT_CREDIT_NOTE_2026_6)
                    .displayName ("Peppol PINT EU Credit Note (UBL) 2026-6" + sAkaVersion)
+                   .notDeprecated ()
+                   .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-UBL-validation-preprocessed.xslt",
+                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-EN16931-aligned-rules.xslt",
+                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-jurisdiction-aligned-rules.xslt",
+                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .registerInto (aRegistry);
+    }
+
+    // 2026.12 (aka 1.1.2)
+    {
+      final String sBase = BASE_PATH + "1.1.2/xslt/";
+      final String sBaseBilling = sBase + "";
+      final String sAkaVersion = " (aka 1.1.2)";
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_EU_PINT_INVOICE_2026_12)
+                   .displayName ("Peppol PINT EU Invoice (UBL) 2026-12" + sAkaVersion)
+                   .notDeprecated ()
+                   .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-UBL-validation-preprocessed.xslt",
+                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-EN16931-aligned-rules.xslt",
+                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-jurisdiction-aligned-rules.xslt",
+                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .registerInto (aRegistry);
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_EU_PINT_CREDIT_NOTE_2026_12)
+                   .displayName ("Peppol PINT EU Credit Note (UBL) 2026-12" + sAkaVersion)
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +

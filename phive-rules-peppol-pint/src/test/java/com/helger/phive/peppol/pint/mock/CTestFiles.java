@@ -108,6 +108,9 @@ public final class CTestFiles
                                                              PeppolValidationPintEU.VID_OPENPEPPOL_EU_PINT_INVOICE_2026_6,
                                                              PeppolValidationPintEU.VID_OPENPEPPOL_EU_PINT_CREDIT_NOTE_2026_6,
 
+                                                             PeppolValidationPintEU.VID_OPENPEPPOL_EU_PINT_INVOICE_2026_12,
+                                                             PeppolValidationPintEU.VID_OPENPEPPOL_EU_PINT_CREDIT_NOTE_2026_12,
+
                                                              /* PINT Japan */
                                                              PeppolValidationPintJP.VID_OPENPEPPOL_JP_PINT_INVOICE_012,
                                                              PeppolValidationPintJP.VID_OPENPEPPOL_JP_PINT_CREDIT_NOTE_012,
@@ -542,6 +545,24 @@ public final class CTestFiles
     if (aVESID.equals (PeppolValidationPintEU.VID_OPENPEPPOL_EU_PINT_CREDIT_NOTE_2026_6))
     {
       return _getAll ("pint-eu/1.1.1/", "base-creditnote-correction.xml");
+    }
+
+    // 2026.12 (aka 1.1.2)
+    if (aVESID.equals (PeppolValidationPintEU.VID_OPENPEPPOL_EU_PINT_INVOICE_2026_12))
+    {
+      return _getAll ("pint-eu/1.1.2/",
+                      "Allowance-example.xml",
+                      "Vat-category-S.xml",
+                      "base-example.xml",
+                      "base-negative-inv-correction.xml",
+                      "sales-order-example.xml",
+                      "vat-category-E.xml",
+                      "vat-category-O.xml",
+                      "vat-category-Z.xml");
+    }
+    if (aVESID.equals (PeppolValidationPintEU.VID_OPENPEPPOL_EU_PINT_CREDIT_NOTE_2026_12))
+    {
+      return _getAll ("pint-eu/1.1.2/", "base-creditnote-correction.xml");
     }
 
     /* Peppol JP */
