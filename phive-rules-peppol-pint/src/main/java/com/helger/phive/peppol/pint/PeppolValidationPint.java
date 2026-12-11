@@ -59,5 +59,7 @@ public final class PeppolValidationPint
     PeppolValidationPintMY.init (aRegistry);
     PeppolValidationPintOM.init (aRegistry);
     PeppolValidationPintSG.init (aRegistry);
+    // Requires the PINT SG VES
+    PeppolValidationPintSGSbdhEnvelope.init (aRegistry);
   }
 }

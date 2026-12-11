@@ -426,10 +426,12 @@
       "check": "web-page",
       "url": "https://docs.peppol.eu/poac/sg/",
       "url-status": "verified",
-      "current": "1.4.1",
-      "upstream-latest": "1.4.1 (2026-05-25)",
+      "current": "1.5.0",
+      "upstream-latest": "1.5.0 (PDK 1.4.4, 2026-12-04, Q4 2026 release, mandatory from 2027-03-08, https://docs.peppol.eu/poac/sg/upcoming/)",
       "status": "up-to-date",
-      "last-checked": "2026-12-04"
+      "last-checked": "2026-12-11",
+      "issue": "https://github.com/phax/phive-rules/issues/115",
+      "notes": "1.5.0 also ships SG-Envelope-Rules.sch (BR-SBDH-1/2, warnings) - registered as org.peppol.pint.sg.sbdh-envelope:invoice/creditnote (PeppolValidationPintSGSbdhEnvelope). Q4 2026 release added from /upcoming/ (mandatory 2027-03-08), previous version kept active until then; switch the url back to the constant page once published there."
     },
     {
       "id": "tdd-ae",

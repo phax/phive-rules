@@ -40,6 +40,7 @@ import com.helger.phive.peppol.pint.PeppolValidationPintJP_SB;
 import com.helger.phive.peppol.pint.PeppolValidationPintMY;
 import com.helger.phive.peppol.pint.PeppolValidationPintOM;
 import com.helger.phive.peppol.pint.PeppolValidationPintSG;
+import com.helger.phive.peppol.pint.PeppolValidationPintSGSbdhEnvelope;
 import com.helger.phive.xml.source.IValidationSourceXML;
 
 /**
@@ -203,7 +204,14 @@ public final class CTestFiles
                                                              PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_CREDIT_NOTE_1_4_0,
 
                                                              PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_INVOICE_1_4_1,
-                                                             PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_CREDIT_NOTE_1_4_1, })
+                                                             PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_CREDIT_NOTE_1_4_1,
+
+                                                             PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_INVOICE_1_5_0,
+                                                             PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_CREDIT_NOTE_1_5_0,
+
+                                                             /* PINT Singapore in SBDH */
+                                                             PeppolValidationPintSGSbdhEnvelope.VID_SBDH_INVOICE_1_5_0,
+                                                             PeppolValidationPintSGSbdhEnvelope.VID_SBDH_CREDIT_NOTE_1_5_0, })
       for (final IReadableResource aRes : getAllMatchingTestFiles (aVESID))
       {
         assertTrue ("Not existing test file: " + aRes.getPath (), aRes.exists ());
@@ -1244,6 +1252,42 @@ public final class CTestFiles
     if (aVESID.equals (PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_CREDIT_NOTE_1_4_1))
     {
       return _getAll ("pint-sg/1.4.1/", "PINT-SG CN example 01 - Credit Note.xml");
+    }
+
+    // 1.5.0
+    if (aVESID.equals (PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_INVOICE_1_5_0))
+    {
+      return _getAll ("pint-sg/1.5.0/",
+                      "PINT-SG INV example 02 - full valid invoice 1.xml",
+                      "PINT-SG INV example 03 - Allowances and Charges.xml",
+                      "PINT-SG INV example 04 - none GST registered.xml",
+                      "PINT-SG INV example 05 - AGD compliant with II and PO reference.xml",
+                      "PINT-SG INV example 06 - Foreign currency.xml",
+                      "PINT-SG INV example 07 - Foreign buyer.xml",
+                      "PINT-SG INV example 08 - Factored invoice.xml",
+                      "PINT-SG INV example 09 - Zero rated GST.xml",
+                      "PINT-SG INV example 10 - Prepayment.xml",
+                      "PINT-SG INV example 11 - Decimals.xml",
+                      "PINT-SG INV example 12 - SG bank transfer.xml",
+                      "PINT-SG INV example 13 - SG GIRO.xml",
+                      "PINT-SG INV example 14 - PayNow.xml",
+                      "PINT-SG INV example 15 - Credit card.xml",
+                      "PINT-SG INV example 16 - GST in SGD.xml");
+    }
+    if (aVESID.equals (PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_CREDIT_NOTE_1_5_0))
+    {
+      return _getAll ("pint-sg/1.5.0/", "PINT-SG CN example 01 - Credit Note.xml");
+    }
+
+    /* PINT Singapore in SBDH */
+    // 1.5.0
+    if (aVESID.equals (PeppolValidationPintSGSbdhEnvelope.VID_SBDH_INVOICE_1_5_0))
+    {
+      return _getAll ("pint-sg/1.5.0/sbdh/", "sbdh-PINT-SG INV example 02 - full valid invoice 1.xml");
+    }
+    if (aVESID.equals (PeppolValidationPintSGSbdhEnvelope.VID_SBDH_CREDIT_NOTE_1_5_0))
+    {
+      return _getAll ("pint-sg/1.5.0/sbdh/", "sbdh-PINT-SG CN example 01 - Credit Note.xml");
     }
 
     throw new IllegalArgumentException ("Invalid VESID: " + aVESID);

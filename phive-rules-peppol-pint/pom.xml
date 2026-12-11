@@ -63,6 +63,11 @@
       <groupId>com.helger.phive.rules</groupId>
       <artifactId>phive-rules-shared</artifactId>
     </dependency>
+    <dependency>
+      <groupId>com.helger</groupId>
+      <artifactId>ph-sbdh</artifactId>
+      <version>${ph-sbdh.version}</version>
+    </dependency>
 
     <dependency>
       <groupId>junit</groupId>
@@ -219,8 +224,8 @@
               <goal>convert</goal>
             </goals>
             <configuration>
-              <schematronDirectory>src/test/resources/external/rule-source/pint-sg/1.4.0</schematronDirectory>
-              <xsltDirectory>src/main/resources/external/schematron/pint-sg/1.4.0/xslt</xsltDirectory>
+              <schematronDirectory>src/test/resources/external/rule-source/pint-sg/1.5.0</schematronDirectory>
+              <xsltDirectory>src/main/resources/external/schematron/pint-sg/1.5.0/xslt</xsltDirectory>
             </configuration>
           </execution>
           -->

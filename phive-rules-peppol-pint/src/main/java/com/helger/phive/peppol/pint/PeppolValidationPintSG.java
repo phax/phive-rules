@@ -103,6 +103,16 @@ public final class PeppolValidationPintSG
                                                                                                                "creditnote",
                                                                                                                "1.4.1");
 
+  // 1.5.0 - published 2026-12-04, mandatory from 2027-03-08
+  public static final LocalDate V1_5_0_VALID_PER = PDTFactory.createLocalDate (2027, Month.MARCH, 8);
+  public static final OffsetDateTime V1_5_0_VALID_PER_UTC = PDTFactory.createOffsetDateTimeUTC (V1_5_0_VALID_PER);
+  public static final DVRCoordinate VID_OPENPEPPOL_SG_PINT_UBL_INVOICE_1_5_0 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                           "invoice",
+                                                                                                           "1.5.0");
+  public static final DVRCoordinate VID_OPENPEPPOL_SG_PINT_UBL_CREDIT_NOTE_1_5_0 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                               "creditnote",
+                                                                                                               "1.5.0");
+
   private PeppolValidationPintSG ()
   {}
 
@@ -302,6 +312,45 @@ public final class PeppolValidationPintSG
                    .displayName ("Peppol PINT Singapore Credit Note (UBL) 1.4.1")
                    .notDeprecated ()
                    .validFrom (V1_4_1_VALID_PER_UTC)
+                   .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-UBL-validation-preprocessed.xslt",
+                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-jurisdiction-aligned-rules.xslt",
+                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .registerInto (aRegistry);
+    }
+
+    // 1.5.0
+    {
+      final String sBaseBilling = BASE_PATH + "1.5.0/xslt/";
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_SG_PINT_UBL_INVOICE_1_5_0)
+                   .displayName ("Peppol PINT Singapore Invoice (UBL) 1.5.0")
+                   .notDeprecated ()
+                   .validFrom (V1_5_0_VALID_PER_UTC)
+                   .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-UBL-validation-preprocessed.xslt",
+                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
+                                                                                        "PINT-jurisdiction-aligned-rules.xslt",
+                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .registerInto (aRegistry);
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_SG_PINT_UBL_CREDIT_NOTE_1_5_0)
+                   .displayName ("Peppol PINT Singapore Credit Note (UBL) 1.5.0")
+                   .notDeprecated ()
+                   .validFrom (V1_5_0_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",

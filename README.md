@@ -310,6 +310,10 @@ v5.1.3 - work in progress
     New rule `aligned-ibr-006-aunz` on the tax representative party, changed `aligned-ibrp-005`
   * Added PINT MY 1.3.2, VES coordinates `org.peppol.pint.my:{invoice,creditnote,invoice-self-billing,creditnote-self-billing}:1.3.2`. See [issue #114](https://github.com/phax/phive-rules/issues/114).
     Changed `aligned-ibrp-ttx-09` and `ibr-04-my`
+  * Added PINT SG 1.5.0, VES coordinates `org.peppol.pint.sg:invoice:1.5.0` and `org.peppol.pint.sg:creditnote:1.5.0`. See [issue #115](https://github.com/phax/phive-rules/issues/115).
+    New GST categories (`DS`, `ES33`, `ESN33`, `NA`, `OS`, `SR-DSPS`, `SR-GMS`, `SRLVG`, `SROVR-LVG`), rewritten `BR-105-GST-SG` to `BR-108-GST-SG`, changed `BR-CL-17-GST-SG`, `BR-CL-18-GST-SG`, `BR-CO-17-GST-SG` and `BR-NG-01-GST-SG`
+  * Added the new PINT SG 1.5.0 documents in a Peppol Business Message Envelope (SBDH), VES coordinates `org.peppol.pint.sg.sbdh-envelope:invoice:1.5.0` and `org.peppol.pint.sg.sbdh-envelope:creditnote:1.5.0`. See [issue #115](https://github.com/phax/phive-rules/issues/115).
+    They apply the PINT SG 1.5.0 VES on the payload and the new "SG Envelope Rules" (`BR-SBDH-1` and `BR-SBDH-2`, warnings) on the envelope, similar to the Peppol BIS Billing SBDH envelope VES
 
 v5.1.2 - 2026-12-09
 * Added support for ZUGFeRD 2.6 / Factur-X 1.10.0 - all profiles (XML only), based on the English rule set, VES coordinates `de.zugferd:{minimum,basicwl,basic,en16931,extended}:2.6` with the Factur-X aliases `fr.factur-x:{minimum,basicwl,basic,en16931,extended}:1.10.0`.
