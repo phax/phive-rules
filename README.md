@@ -308,6 +308,8 @@ v5.1.3 - work in progress
     The rules equal PINT Billing 1.1.4 except for the type code rule `ibr-cl-01`
   * Added PINT A-NZ 1.1.4, VES coordinates `org.peppol.pint.aunz:{invoice,creditnote,invoice-self-billing,creditnote-self-billing}:1.1.4`. See [issue #113](https://github.com/phax/phive-rules/issues/113).
     New rule `aligned-ibr-006-aunz` on the tax representative party, changed `aligned-ibrp-005`
+  * Added PINT MY 1.3.2, VES coordinates `org.peppol.pint.my:{invoice,creditnote,invoice-self-billing,creditnote-self-billing}:1.3.2`. See [issue #114](https://github.com/phax/phive-rules/issues/114).
+    Changed `aligned-ibrp-ttx-09` and `ibr-04-my`
 
 v5.1.2 - 2026-12-09
 * Added support for ZUGFeRD 2.6 / Factur-X 1.10.0 - all profiles (XML only), based on the English rule set, VES coordinates `de.zugferd:{minimum,basicwl,basic,en16931,extended}:2.6` with the Factur-X aliases `fr.factur-x:{minimum,basicwl,basic,en16931,extended}:1.10.0`.
