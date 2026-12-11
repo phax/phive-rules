@@ -300,7 +300,7 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
-v5.1.3 - work in progress
+v5.1.3 - 2026-12-11
 * Added the Peppol PINT Q4 2026 release (published 2026-12-04 to 2026-12-07, mandatory from 2027-03-08). The new VES are marked as valid from 2027-03-08; the previous versions stay active until then.
   Rule changes common to PINT General and all specialisations: `ibr-056` was removed, `ibr-126` (amounts) was added, `ibr-073`, `ibr-082` and `ibr-124` moved to new contexts, and about 30 tests changed
   * Added PINT Billing 1.1.4, VES coordinates `org.peppol.pint:invoice:1.1.4` and `org.peppol.pint:credit-note:1.1.4`. See [issue #111](https://github.com/phax/phive-rules/issues/111)
