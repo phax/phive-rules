@@ -35,7 +35,7 @@ import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
-import com.helger.ubl21.UBL21Marshaller;
+import com.helger.ubl21.EUBL21DocumentType;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
 /**
@@ -173,10 +173,8 @@ public final class PeppolValidationPintMY
     final IValidationExecutorSet <IValidationSourceXML> aVESCN_1_0_1 = PhiveRulesHelper.requireVESID (aRegistry,
                                                                                                       PeppolValidationPintBase.VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_0_1);
 
-    final MapBasedNamespaceContext aNSCtxInvoice = PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.invoice ()
-                                                                                                            .getRootElementNamespaceURI ());
-    final MapBasedNamespaceContext aNSCtxCreditNote = PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.creditNote ()
-                                                                                                               .getRootElementNamespaceURI ());
+    final MapBasedNamespaceContext aNSCtxInvoice = PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.INVOICE.getRootElementNamespaceURI ());
+    final MapBasedNamespaceContext aNSCtxCreditNote = PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.CREDIT_NOTE.getRootElementNamespaceURI ());
 
     final String BASE_PATH = "external/schematron/pint-my/";
 

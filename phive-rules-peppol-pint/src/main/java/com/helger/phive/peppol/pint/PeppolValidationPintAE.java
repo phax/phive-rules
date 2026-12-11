@@ -34,6 +34,7 @@ import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.ubl21.EUBL21DocumentType;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -115,10 +116,8 @@ public final class PeppolValidationPintAE
   {
     ValueEnforcer.notNull (aRegistry, "Registry");
 
-    final MapBasedNamespaceContext aNSCtxInvoice = PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.invoice ()
-                                                                                                            .getRootElementNamespaceURI ());
-    final MapBasedNamespaceContext aNSCtxCreditNote = PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.creditNote ()
-                                                                                                               .getRootElementNamespaceURI ());
+    final MapBasedNamespaceContext aNSCtxInvoice = PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.INVOICE.getRootElementNamespaceURI ());
+    final MapBasedNamespaceContext aNSCtxCreditNote = PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.CREDIT_NOTE.getRootElementNamespaceURI ());
 
     final String BASE_PATH = "external/schematron/pint-ae/";
 
@@ -135,12 +134,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
@@ -152,12 +153,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.SAXON,
                                                                  null))
                    .registerInto (aRegistry);
@@ -171,12 +174,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -188,12 +193,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -212,12 +219,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -229,12 +238,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -248,12 +259,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -265,12 +278,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -289,12 +304,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -306,12 +323,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -325,12 +344,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxInvoice,
+                                                                                        _getCL ()),
+                                                                 aNSCtxInvoice,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);
@@ -342,12 +363,14 @@ public final class PeppolValidationPintAE
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-UBL-validation-preprocessed.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (sBaseSelfBilling +
                                                                                         "PINT-jurisdiction-aligned-rules.xslt",
-                                                                                        _getCL ()), aNSCtxCreditNote,
+                                                                                        _getCL ()),
+                                                                 aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
                    .registerInto (aRegistry);

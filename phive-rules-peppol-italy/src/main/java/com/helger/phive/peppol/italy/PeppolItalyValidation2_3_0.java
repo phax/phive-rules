@@ -30,6 +30,7 @@ import com.helger.phive.rules.shared.PhiveRulesUBLHelper;
 import com.helger.phive.rules.shared.PhiveRulesXsltProcessor;
 import com.helger.phive.xml.executorset.VesXmlBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
+import com.helger.ubl21.EUBL21DocumentType;
 import com.helger.ubl21.UBL21Marshaller;
 
 /**
@@ -101,8 +102,7 @@ public final class PeppolItalyValidation2_3_0
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllDespatchAdviceXSDs ())
                  .addSchematron (PhiveRulesHelper.createXslt2 (DESPATCH_ADVICE,
-                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.despatchAdvice ()
-                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.DESPATCH_ADVICE.getRootElementNamespaceURI ()),
                                                                PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
@@ -112,8 +112,7 @@ public final class PeppolItalyValidation2_3_0
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                  .addSchematron (PhiveRulesHelper.createXslt2 (INVOICE,
-                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.invoice ()
-                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.INVOICE.getRootElementNamespaceURI ()),
                                                                PhiveRulesXsltProcessor.SAXON,
                                                                null))
                  .registerInto (aRegistry);
@@ -123,8 +122,7 @@ public final class PeppolItalyValidation2_3_0
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderXSDs ())
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER,
-                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.order ()
-                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.ORDER.getRootElementNamespaceURI ()),
                                                                PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
@@ -134,8 +132,7 @@ public final class PeppolItalyValidation2_3_0
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER_AGREEMENT,
-                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
-                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.ORDER_RESPONSE.getRootElementNamespaceURI ()),
                                                                PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);
@@ -145,8 +142,7 @@ public final class PeppolItalyValidation2_3_0
                  .deprecated ()
                  .addXSD (UBL21Marshaller.getAllOrderResponseXSDs ())
                  .addSchematron (PhiveRulesHelper.createXslt2 (ORDER_RESPONSE,
-                                                               PhiveRulesUBLHelper.createUBL21NSContext (UBL21Marshaller.orderResponse ()
-                                                                                                                        .getRootElementNamespaceURI ()),
+                                                               PhiveRulesUBLHelper.createUBL21NSContext (EUBL21DocumentType.ORDER_RESPONSE.getRootElementNamespaceURI ()),
                                                                PhiveRulesXsltProcessor.PHOXTROT,
                                                                null))
                  .registerInto (aRegistry);

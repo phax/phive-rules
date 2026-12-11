@@ -37,7 +37,7 @@ import com.helger.phive.xml.schematron.ValidationExecutorSchematronBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.xsd.ValidationExecutorXSD;
 import com.helger.sbdh.CSBDH;
-import com.helger.ubl21.UBL21Marshaller;
+import com.helger.ubl21.EUBL21DocumentType;
 import com.helger.ubl21.UBL21NamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -152,8 +152,8 @@ public final class PeppolValidationSbdhEnvelope2026_11
     // The rules address the SBDH envelope as well as the contained Invoice and Credit Note
     final MapBasedNamespaceContext aNSCtx = UBL21NamespaceContext.getInstance ().getClone ();
     aNSCtx.addMapping ("sh", CSBDH.SBDH_NS);
-    aNSCtx.addMapping ("ubl", UBL21Marshaller.invoice ().getRootElementNamespaceURI ());
-    aNSCtx.addMapping ("cn", UBL21Marshaller.creditNote ().getRootElementNamespaceURI ());
+    aNSCtx.addMapping ("ubl", EUBL21DocumentType.INVOICE.getRootElementNamespaceURI ());
+    aNSCtx.addMapping ("cn", EUBL21DocumentType.CREDIT_NOTE.getRootElementNamespaceURI ());
 
     // The envelope rules only apply to BIS Billing and Self-Billing documents (the Schematron
     // itself additionally checks the ProfileID)

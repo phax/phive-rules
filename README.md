@@ -316,6 +316,7 @@ v5.1.3 - work in progress
     They apply the PINT SG 1.5.0 VES on the payload and the new "SG Envelope Rules" (`BR-SBDH-1` and `BR-SBDH-2`, warnings) on the envelope, similar to the Peppol BIS Billing SBDH envelope VES
   * Added PINT EU 1.1.2, VES coordinates `org.peppol.pint.eu:invoice:2026.12` and `org.peppol.pint.eu:creditnote:2026.12`. See [issue #116](https://github.com/phax/phive-rules/issues/116).
     `BR-AF-01` to `BR-AF-04` were replaced by `BR-IG-01` to `BR-IG-04`; in the jurisdiction rules the German payment means rules compare codes as strings, the electronic address scheme list gained `0244` and `9959` and lost 12 schemes, and the ISO 4217 list gained `STN` and lost `STD`
+* The UBL 2.1 namespace URIs for the Schematron namespace contexts are now taken from `EUBL21DocumentType` instead of creating a `UBL21Marshaller`, which speeds up the registration
 
 v5.1.2 - 2026-12-09
 * Added support for ZUGFeRD 2.6 / Factur-X 1.10.0 - all profiles (XML only), based on the English rule set, VES coordinates `de.zugferd:{minimum,basicwl,basic,en16931,extended}:2.6` with the Factur-X aliases `fr.factur-x:{minimum,basicwl,basic,en16931,extended}:1.10.0`.

@@ -36,6 +36,7 @@ import com.helger.phive.xml.partial.PartialContext;
 import com.helger.phive.xml.partial.ValidationExecutorPartial;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.xsd.ValidationExecutorXSD;
+import com.helger.ubl21.EUBL21DocumentType;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl21.UBL21NamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
@@ -113,7 +114,7 @@ public final class EnergieEFactuurValidation
   {
     ValueEnforcer.notNull (aRegistry, "Registry");
 
-    final String sUBL21InvoiceNamespaceURI = UBL21Marshaller.invoice ().getRootElementNamespaceURI ();
+    final String sUBL21InvoiceNamespaceURI = EUBL21DocumentType.INVOICE.getRootElementNamespaceURI ();
 
     final IValidationExecutorSet <IValidationSourceXML> aSI11 = PhiveRulesHelper.requireVESID (aRegistry,
                                                                                                SimplerInvoicingValidation.VID_SI_INVOICE_V11);

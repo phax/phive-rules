@@ -40,6 +40,7 @@ import com.helger.phive.xml.schematron.ValidationExecutorSchematronBuilder;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.xsd.ValidationExecutorXSD;
 import com.helger.sbdh.CSBDH;
+import com.helger.ubl21.EUBL21DocumentType;
 import com.helger.ubl21.UBL21NamespaceContext;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -129,10 +130,8 @@ public final class PeppolValidationPintSGSbdhEnvelope
     // The rules address the SBDH envelope as well as the contained Invoice and Credit Note
     final MapBasedNamespaceContext aNSCtx = UBL21NamespaceContext.getInstance ().getClone ();
     aNSCtx.addMapping ("sh", CSBDH.SBDH_NS);
-    aNSCtx.addMapping ("ubl",
-                       oasis.names.specification.ubl.schema.xsd.invoice_21.ObjectFactory._Invoice_QNAME.getNamespaceURI ());
-    aNSCtx.addMapping ("cn",
-                       oasis.names.specification.ubl.schema.xsd.creditnote_21.ObjectFactory._CreditNote_QNAME.getNamespaceURI ());
+    aNSCtx.addMapping ("ubl", EUBL21DocumentType.INVOICE.getRootElementNamespaceURI ());
+    aNSCtx.addMapping ("cn", EUBL21DocumentType.CREDIT_NOTE.getRootElementNamespaceURI ());
     SchematronNamespaceBeautifier.addMappings (aNSCtx);
 
     final String BASE_PATH = "external/schematron/pint-sg/";
