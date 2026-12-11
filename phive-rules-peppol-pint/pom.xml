@@ -135,8 +135,8 @@
               <goal>convert</goal>
             </goals>
             <configuration>
-              <schematronDirectory>src/test/resources/external/rule-source/pint-aunz/1.1.2</schematronDirectory>
-              <xsltDirectory>src/main/resources/external/schematron/pint-aunz/1.1.2/xslt</xsltDirectory>
+              <schematronDirectory>src/test/resources/external/rule-source/pint-aunz/1.1.4</schematronDirectory>
+              <xsltDirectory>src/main/resources/external/schematron/pint-aunz/1.1.4/xslt</xsltDirectory>
             </configuration>
           </execution>
           -->
