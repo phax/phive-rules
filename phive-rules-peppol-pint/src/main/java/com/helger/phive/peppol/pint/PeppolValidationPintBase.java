@@ -16,10 +16,15 @@
  */
 package com.helger.phive.peppol.pint;
 
+import java.time.LocalDate;
+import java.time.Month;
+import java.time.OffsetDateTime;
+
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSetRegistry;
@@ -85,6 +90,24 @@ public final class PeppolValidationPintBase
   public static final DVRCoordinate VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_1_3 = DVRHelper.createCoordinate (GROUP_ID,
                                                                                                         "credit-note",
                                                                                                         "1.1.3");
+
+  // 1.1.4 - published 2026-12-07, mandatory from 2027-03-08
+  public static final LocalDate V1_1_4_VALID_PER = PDTFactory.createLocalDate (2027, Month.MARCH, 8);
+  public static final OffsetDateTime V1_1_4_VALID_PER_UTC = PDTFactory.createOffsetDateTimeUTC (V1_1_4_VALID_PER);
+  public static final DVRCoordinate VID_OPENPEPPOL_PINT_INVOICE_1_1_4 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                    "invoice",
+                                                                                                    "1.1.4");
+  public static final DVRCoordinate VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_1_4 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                        "credit-note",
+                                                                                                        "1.1.4");
+
+  // PINT Self Billing 1.1.4 - published 2026-12-07, mandatory from 2027-03-08
+  public static final DVRCoordinate VID_OPENPEPPOL_PINT_INVOICE_SELF_BILLING_1_1_4 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                                 "invoice-self-billing",
+                                                                                                                 "1.1.4");
+  public static final DVRCoordinate VID_OPENPEPPOL_PINT_CREDIT_NOTE_SELF_BILLING_1_1_4 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                                     "credit-note-self-billing",
+                                                                                                                     "1.1.4");
 
   private PeppolValidationPintBase ()
   {}
@@ -228,6 +251,60 @@ public final class PeppolValidationPintBase
                    .vesID (VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_1_3)
                    .displayNamePrefix ("OpenPeppol PINT Credit Note (UBL) ")
                    .notDeprecated ()
+                   .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 null))
+                   .registerInto (aRegistry);
+    }
+
+    // 1.1.4 - December 2026
+    {
+      final ClassPathResource aRes = new ClassPathResource (BASE_PATH +
+                                                            "1.1.4/xslt/PINT-UBL-validation-preprocessed.xslt",
+                                                            _getCL ());
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_PINT_INVOICE_1_1_4)
+                   .displayNamePrefix ("OpenPeppol PINT Invoice (UBL) ")
+                   .notDeprecated ()
+                   .validFrom (V1_1_4_VALID_PER_UTC)
+                   .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 null))
+                   .registerInto (aRegistry);
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_PINT_CREDIT_NOTE_1_1_4)
+                   .displayNamePrefix ("OpenPeppol PINT Credit Note (UBL) ")
+                   .notDeprecated ()
+                   .validFrom (V1_1_4_VALID_PER_UTC)
+                   .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 null))
+                   .registerInto (aRegistry);
+    }
+
+    // Self Billing 1.1.4 - December 2026
+    {
+      final ClassPathResource aRes = new ClassPathResource ("external/schematron/pint-sb/" +
+                                                            "1.1.4/xslt/PINT-UBL-validation-preprocessed.xslt",
+                                                            _getCL ());
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_PINT_INVOICE_SELF_BILLING_1_1_4)
+                   .displayNamePrefix ("OpenPeppol PINT Invoice Self-Billing (UBL) ")
+                   .notDeprecated ()
+                   .validFrom (V1_1_4_VALID_PER_UTC)
+                   .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 null))
+                   .registerInto (aRegistry);
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_PINT_CREDIT_NOTE_SELF_BILLING_1_1_4)
+                   .displayNamePrefix ("OpenPeppol PINT Credit Note Self-Billing (UBL) ")
+                   .notDeprecated ()
+                   .validFrom (V1_1_4_VALID_PER_UTC)
                    .addXSD (UBL21Marshaller.getAllCreditNoteXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (aRes, aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.SAXON,

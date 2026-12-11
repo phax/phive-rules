@@ -300,6 +300,13 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
+v5.1.3 - work in progress
+* Added the Peppol PINT Q4 2026 release (published 2026-12-04 to 2026-12-07, mandatory from 2027-03-08). The new VES are marked as valid from 2027-03-08; the previous versions stay active until then.
+  Rule changes common to PINT General and all specialisations: `ibr-056` was removed, `ibr-126` (amounts) was added, `ibr-073`, `ibr-082` and `ibr-124` moved to new contexts, and about 30 tests changed
+  * Added PINT Billing 1.1.4, VES coordinates `org.peppol.pint:invoice:1.1.4` and `org.peppol.pint:credit-note:1.1.4`. See [issue #111](https://github.com/phax/phive-rules/issues/111)
+  * Added the new PINT Self Billing 1.1.4, VES coordinates `org.peppol.pint:invoice-self-billing:1.1.4` and `org.peppol.pint:credit-note-self-billing:1.1.4`. See [issue #112](https://github.com/phax/phive-rules/issues/112).
+    The rules equal PINT Billing 1.1.4 except for the type code rule `ibr-cl-01`
+
 v5.1.2 - 2026-12-09
 * Added support for ZUGFeRD 2.6 / Factur-X 1.10.0 - all profiles (XML only), based on the English rule set, VES coordinates `de.zugferd:{minimum,basicwl,basic,en16931,extended}:2.6` with the Factur-X aliases `fr.factur-x:{minimum,basicwl,basic,en16931,extended}:1.10.0`.
   The rule set is marked as valid from 2027-01-04, the effective date stated in the Factur-X 1.10.0 release metadata.
