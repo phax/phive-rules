@@ -87,7 +87,6 @@ public final class PhiveRulesValidation
     ValueEnforcer.notNull (aRegistry, "Registry");
 
     // Foundations
-    BrazilValidation.initBrazil (aRegistry);
     CIIValidation.initCII (aRegistry);
     CRSValidation.initCRS (aRegistry);
     EbInterfaceValidation.initEbInterface (aRegistry);
@@ -104,6 +103,7 @@ public final class PhiveRulesValidation
     // Must be before France, because the France Extended CTC CII rules use the Factur-X XSDs
     ZugferdValidation.initZugferd (aRegistry);
     // The rest in alphabetical order, except where explicitly stated
+    BrazilValidation.initBrazil (aRegistry);
     CIUS_PTValidation.initCIUS_PT (aRegistry);
     CIUS_ROValidation.initCIUS_RO (aRegistry);
     FranceValidation.initFrance (aRegistry);
