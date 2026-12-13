@@ -300,6 +300,10 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
+v5.1.4 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added a version class with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP` to every module, read from the build-time generated `<artifactId>-version.properties` of that module - e.g. `CPhiveRulesEn16931Version` in `phive-rules-en16931`, `CPhiveRulesPeppolVersion` in `phive-rules-peppol` or `CPhiveRulesAllVersion` in `phive-rules-all`
+
 v5.1.3 - 2026-12-11
 * Added the Peppol PINT Q4 2026 release (published 2026-12-04 to 2026-12-07, mandatory from 2027-03-08). The new VES are marked as valid from 2027-03-08; the previous versions stay active until then.
   Rule changes common to PINT General and all specialisations: `ibr-056` was removed, `ibr-126` (amounts) was added, `ibr-073`, `ibr-082` and `ibr-124` moved to new contexts, and about 30 tests changed

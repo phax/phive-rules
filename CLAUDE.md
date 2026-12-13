@@ -18,6 +18,8 @@ When retiring a rule set to `phive-rules-legacy`, move the registration code **a
 
 Part of the Peppol solution stack: https://github.com/phax/peppol
 
+Every jar module exposes its own version at runtime via a `CPhiveRules<Module>Version` class in its root package (e.g. `com.helger.phive.en16931.CPhiveRulesEn16931Version.BUILD_VERSION` and `BUILD_TIMESTAMP`, `com.helger.phive.rules.all.CPhiveRulesAllVersion` in `phive-rules-all`), read from the Maven-filtered `src/main/resources/<artifactId>-version.properties` of that module via ph-commons `BuildVersionInfo.readFromClassPath` (needs ph-commons 12.9.2 or later). Each module POM filters all `*.properties` resources of that module, so do not add `.properties` files there containing `${...}` that must stay literal.
+
 ## Build Commands
 
 ```bash
