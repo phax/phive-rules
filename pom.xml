@@ -79,7 +79,7 @@
     <peppol-vida.version>0.11.3</peppol-vida.version>
     <ph-cii.version>4.1.4</ph-cii.version>
     <ph-sbdh.version>6.1.0</ph-sbdh.version>
-    <ph-schematron.version>11.2.1</ph-schematron.version>
+    <ph-schematron.version>11.2.2</ph-schematron.version>
     <!-- Newer than the version of the ph-schematron BOM (imported first, so it wins) -->
     <phoxtrot.version>0.6.1</phoxtrot.version>
     <ph-ubl.version>10.3.0</ph-ubl.version>
