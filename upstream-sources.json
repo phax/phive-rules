@@ -574,9 +574,10 @@
       "url": "https://git.erst.dk/api/v4/projects/openebusiness%2Fcommon/repository/tree?path=released/peppol",
       "url-status": "verified",
       "current": "1.17.0",
-      "upstream-latest": "PEPPOL_DK_CIUS_2026-08-03_v1.17.0.ff275f9.zip",
-      "status": "up-to-date",
-      "last-checked": "2026-12-04",
+      "upstream-latest": "PEPPOL_DK_CIUS_2026-12-08_v1.17.1 (announced on nemhandel.dk, mandatory 2026-12-14 12:00 CET; GitLab unreachable on 2026-12-15)",
+      "status": "update-pending",
+      "last-checked": "2026-12-15",
+      "issue": "https://github.com/phax/phive-rules/issues/118",
       "detect": "file names PEPPOL_DK_CIUS_<date>_v<ver>.<sha>.zip",
       "notes": "Secondary signal is the Nemhandel RSS feed https://nemhandel.dk/nyheder_releases.xml"
     },
