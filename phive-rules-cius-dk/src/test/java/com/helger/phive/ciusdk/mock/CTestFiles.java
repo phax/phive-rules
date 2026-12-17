@@ -54,7 +54,9 @@ public final class CTestFiles
   {
     final ICommonsList <PhiveTestFile> ret = new CommonsArrayList <> ();
     for (final DVRCoordinate aESID : new DVRCoordinate [] { CIUS_DKValidation.VID_CIUS_DK_UBL_CREDITNOTE_1170,
-                                                            CIUS_DKValidation.VID_CIUS_DK_UBL_INVOICE_1170 })
+                                                            CIUS_DKValidation.VID_CIUS_DK_UBL_INVOICE_1170,
+                                                            CIUS_DKValidation.VID_CIUS_DK_UBL_CREDITNOTE_1171,
+                                                            CIUS_DKValidation.VID_CIUS_DK_UBL_INVOICE_1171 })
       for (final IReadableResource aRes : getAllMatchingTestFiles (aESID))
       {
         assertTrue ("Not existing test file: " + aRes.getPath (), aRes.exists ());
@@ -71,15 +73,17 @@ public final class CTestFiles
 
     final String sPrefix = "/external/test-files/";
 
-    // 1.17.0
-    if (aVESID.equals (CIUS_DKValidation.VID_CIUS_DK_UBL_CREDITNOTE_1170))
+    // 1.17.0 and 1.17.1 - the examples of the 1.17.1 package are identical to the ones of 1.17.0
+    if (aVESID.equals (CIUS_DKValidation.VID_CIUS_DK_UBL_CREDITNOTE_1170) ||
+        aVESID.equals (CIUS_DKValidation.VID_CIUS_DK_UBL_CREDITNOTE_1171))
     {
       return new CommonsArrayList <> (new String [] { "BIS3_CreditNote_Example_DK_Supplier_Master.xml",
                                                       "BIS3_CreditNote_Example_DK_Supplier_Minor.xml",
                                                       "base-creditnote-correction.xml" },
                                       x -> new ClassPathResource (sPrefix + "1.17.0/" + x));
     }
-    if (aVESID.equals (CIUS_DKValidation.VID_CIUS_DK_UBL_INVOICE_1170))
+    if (aVESID.equals (CIUS_DKValidation.VID_CIUS_DK_UBL_INVOICE_1170) ||
+        aVESID.equals (CIUS_DKValidation.VID_CIUS_DK_UBL_INVOICE_1171))
     {
       return new CommonsArrayList <> (new String [] { "Allowance-example.xml",
                                                       "BIS3_Invoice_Example_DK_Supplier_Master.xml",

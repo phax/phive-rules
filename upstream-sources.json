@@ -573,13 +573,13 @@
       "check": "gitlab-tree",
       "url": "https://git.erst.dk/api/v4/projects/openebusiness%2Fcommon/repository/tree?path=released/peppol",
       "url-status": "verified",
-      "current": "1.17.0",
-      "upstream-latest": "PEPPOL_DK_CIUS_2026-12-08_v1.17.1 (announced on nemhandel.dk, mandatory 2026-12-14 12:00 CET; GitLab unreachable on 2026-12-15)",
-      "status": "update-pending",
-      "last-checked": "2026-12-15",
+      "current": "1.17.1",
+      "upstream-latest": "PEPPOL_DK_CIUS_2026-12-08_v1.17.1.5196adf.zip",
+      "status": "up-to-date",
+      "last-checked": "2026-12-17",
       "issue": "https://github.com/phax/phive-rules/issues/118",
       "detect": "file names PEPPOL_DK_CIUS_<date>_v<ver>.<sha>.zip",
-      "notes": "Secondary signal is the Nemhandel RSS feed https://nemhandel.dk/nyheder_releases.xml"
+      "notes": "Secondary signal is the Nemhandel RSS feed https://nemhandel.dk/nyheder_releases.xml. The ERST GitLab (git.erst.dk / rep.erst.dk) timed out from outside Denmark in 2026-12; the 1.17.1 package was then posted as an attachment to the issue. 1.17.1 only updated the bundled Peppol Schematrons (3.0.22 hotfix); DK-EN16931-UBL.sch and the examples were unchanged."
     },
     {
       "id": "oioubl",

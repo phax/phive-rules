@@ -116,9 +116,9 @@
               <goal>convert</goal>
             </goals>
             <configuration>
-              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/1.17.0</schematronDirectory>
+              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/1.17.1</schematronDirectory>
               <schematronPattern>*.sch</schematronPattern>
-              <xsltDirectory>${basedir}/src/main/resources/external/schematron/1.17.0</xsltDirectory>
+              <xsltDirectory>${basedir}/src/main/resources/external/schematron/1.17.1</xsltDirectory>
             </configuration>
           </execution>
          -->

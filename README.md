@@ -303,6 +303,8 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 v5.1.4 - work in progress
 * Requires at least ph-commons 12.9.2
 * Added a version class with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP` to every module, read from the build-time generated `<artifactId>-version.properties` of that module - e.g. `CPhiveRulesEn16931Version` in `phive-rules-en16931`, `CPhiveRulesPeppolVersion` in `phive-rules-peppol` or `CPhiveRulesAllVersion` in `phive-rules-all`
+* Added the Danish Peppol CIUS 1.17.1 (2026-12-08), VES coordinates `dk.gov.erst.cius-dk:ubl-invoice:1.17.1` and `dk.gov.erst.cius-dk:ubl-creditnote:1.17.1`, marked as valid from 2026-12-14 12:00 CET. The 1.17.0 VES are deprecated. See [issue #118](https://github.com/phax/phive-rules/issues/118).
+  The Danish Schematron `DK-EN16931-UBL.sch` and the examples are unchanged; the only change of the package is the update of the bundled Peppol Schematrons to the 3.0.22 hotfix, which `eu.peppol.bis3:invoice:2026.5` resp. `eu.peppol.bis3:creditnote:2026.5` already contain. So 1.17.1 validates exactly like 1.17.0
 
 v5.1.3 - 2026-12-11
 * Added the Peppol PINT Q4 2026 release (published 2026-12-04 to 2026-12-07, mandatory from 2027-03-08). The new VES are marked as valid from 2027-03-08; the previous versions stay active until then.

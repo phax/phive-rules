@@ -54,12 +54,22 @@ public final class CIUS_DKValidation
   public static final String GROUP_ID = "dk.gov.erst.cius-dk";
 
   // Version 1.17.0
+  @Deprecated
   public static final DVRCoordinate VID_CIUS_DK_UBL_CREDITNOTE_1170 = DVRHelper.createCoordinate (GROUP_ID,
                                                                                                   "ubl-creditnote",
                                                                                                   "1.17.0");
+  @Deprecated
   public static final DVRCoordinate VID_CIUS_DK_UBL_INVOICE_1170 = DVRHelper.createCoordinate (GROUP_ID,
                                                                                                "ubl-invoice",
                                                                                                "1.17.0");
+
+  // Version 1.17.1
+  public static final DVRCoordinate VID_CIUS_DK_UBL_CREDITNOTE_1171 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                  "ubl-creditnote",
+                                                                                                  "1.17.1");
+  public static final DVRCoordinate VID_CIUS_DK_UBL_INVOICE_1171 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                               "ubl-invoice",
+                                                                                               "1.17.1");
 
   private CIUS_DKValidation ()
   {}
@@ -109,7 +119,7 @@ public final class CIUS_DKValidation
       VesXmlBuilder.builder ()
                    .vesID (VID_CIUS_DK_UBL_CREDITNOTE_1170)
                    .displayNamePrefix ("CIUS-DK UBL Credit Note ")
-                   .notDeprecated ()
+                   .deprecated ()
                    .basedOn (aVESCN)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
                                                                          PhiveRulesXsltProcessor.PHOXTROT,
@@ -118,6 +128,36 @@ public final class CIUS_DKValidation
                    .registerInto (aRegistry);
       VesXmlBuilder.builder ()
                    .vesID (VID_CIUS_DK_UBL_INVOICE_1170)
+                   .displayNamePrefix ("CIUS-DK UBL Invoice ")
+                   .deprecated ()
+                   .basedOn (aVESInv)
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
+                                                                         null))
+                   .validFrom (aValidFrom)
+                   .registerInto (aRegistry);
+    }
+
+    // V1.17.1 referencing Peppol BIS Billing 3.0.22 (hotfix)
+    {
+      // Mandatory use from 2026-12-14 12:00 CET
+      final OffsetDateTime aValidFrom = PDTFactory.createLocalDate (2026, Month.DECEMBER, 14)
+                                                  .atTime (LocalTime.NOON)
+                                                  .atOffset (ZoneOffset.ofHours (1));
+      final ClassPathResource aXslt = new ClassPathResource ("/external/schematron/1.17.1/DK-EN16931-UBL.xslt",
+                                                             _getCL ());
+      VesXmlBuilder.builder ()
+                   .vesID (VID_CIUS_DK_UBL_CREDITNOTE_1171)
+                   .displayNamePrefix ("CIUS-DK UBL Credit Note ")
+                   .notDeprecated ()
+                   .basedOn (aVESCN)
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
+                                                                         null))
+                   .validFrom (aValidFrom)
+                   .registerInto (aRegistry);
+      VesXmlBuilder.builder ()
+                   .vesID (VID_CIUS_DK_UBL_INVOICE_1171)
                    .displayNamePrefix ("CIUS-DK UBL Invoice ")
                    .notDeprecated ()
                    .basedOn (aVESInv)
