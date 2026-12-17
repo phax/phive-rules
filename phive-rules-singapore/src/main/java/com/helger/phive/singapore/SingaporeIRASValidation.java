@@ -76,6 +76,26 @@ public final class SingaporeIRASValidation
                                                                                                       "invoicenow-gst",
                                                                                                       "2026.9.8");
 
+  /**
+   * IRAS GST InvoiceNow data submission, state of 2026-12-07. The Schematron title now claims
+   * "v0.4"; as before, the date of the last entry of the accompanying changelog is used as the
+   * version.
+   */
+  public static final DVRCoordinate VID_SG_IRAS_INVOICENOW_GST_2026_12_7 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                       "invoicenow-gst",
+                                                                                                       "2026.12.7");
+
+  /**
+   * IRAS GST InvoiceNow data submission, state of 2026-12-07, with a local fix of rule
+   * <code>IRASC5-102</code>: upstream compares the SBDH Sender with the endpoint IDs of all
+   * contained payloads at once, which is an XPath type error (XPTY0004) for a bulk submission with
+   * more than one payload. The fixed rule is evaluated per payload. As <code>-ph1</code> sorts after
+   * the plain version, this is what the pseudo version <code>latest</code> resolves to.
+   */
+  public static final DVRCoordinate VID_SG_IRAS_INVOICENOW_GST_2026_12_7_PH1 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                           "invoicenow-gst",
+                                                                                                           "2026.12.7-ph1");
+
   private SingaporeIRASValidation ()
   {}
 
@@ -132,6 +152,78 @@ public final class SingaporeIRASValidation
 
       VesXmlBuilder.builder ()
                    .vesID (VID_SG_IRAS_INVOICENOW_GST_2026_9_8)
+                   .displayNamePrefix ("Singapore IRAS GST InvoiceNow data submission ")
+                   .notDeprecated ()
+                   .addExecutorsManually (aExecutors)
+                   .registerInto (aRegistry);
+    }
+
+    // 2026.12.7
+    {
+      final String sPrefix = "/external/schematron/invoicenow-gst/2026.12.7/xslt/";
+
+      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aExecutors = new CommonsArrayList <> ();
+      // The envelope must be present - this is what makes an unwrapped UBL document fail
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (new CommonsArrayList <> (CSBDH.SBDH_XSDS)),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/sh:StandardBusinessDocumentHeader",
+                                                                              aNSCtx)
+                                                                      .exactNodeCount (1)
+                                                                      .build ()));
+      // Every contained payload is validated on its own, so a bulk submission works
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (UBL21Marshaller.getAllInvoiceXSDs ()),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/ubl:Invoice",
+                                                                              aNSCtx)
+                                                                      .build ()));
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (UBL21Marshaller.getAllCreditNoteXSDs ()),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/cn:CreditNote",
+                                                                              aNSCtx)
+                                                                      .build ()));
+      aExecutors.add (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix + "non_peppol_doc_validation.xslt",
+                                                                           _getCL ()), aNSCtx,
+                                                    PhiveRulesXsltProcessor.PHOXTROT,
+                                                    null));
+
+      VesXmlBuilder.builder ()
+                   .vesID (VID_SG_IRAS_INVOICENOW_GST_2026_12_7)
+                   .displayNamePrefix ("Singapore IRAS GST InvoiceNow data submission ")
+                   .notDeprecated ()
+                   .addExecutorsManually (aExecutors)
+                   .registerInto (aRegistry);
+    }
+
+    // 2026.12.7-ph1 - with a fixed IRASC5-102 for bulk submissions
+    {
+      final String sPrefix = "/external/schematron/invoicenow-gst/2026.12.7-ph1/xslt/";
+
+      final ICommonsList <IValidationExecutor <IValidationSourceXML>> aExecutors = new CommonsArrayList <> ();
+      // The envelope must be present - this is what makes an unwrapped UBL document fail
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (new CommonsArrayList <> (CSBDH.SBDH_XSDS)),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/sh:StandardBusinessDocumentHeader",
+                                                                              aNSCtx)
+                                                                      .exactNodeCount (1)
+                                                                      .build ()));
+      // Every contained payload is validated on its own, so a bulk submission works
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (UBL21Marshaller.getAllInvoiceXSDs ()),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/ubl:Invoice",
+                                                                              aNSCtx)
+                                                                      .build ()));
+      aExecutors.add (ValidationExecutorPartial.create (ValidationExecutorXSD.create (UBL21Marshaller.getAllCreditNoteXSDs ()),
+                                                        PartialContext.builder ()
+                                                                      .xpath ("/sh:StandardBusinessDocument/cn:CreditNote",
+                                                                              aNSCtx)
+                                                                      .build ()));
+      aExecutors.add (PhiveRulesHelper.createXslt2 (new ClassPathResource (sPrefix + "non_peppol_doc_validation.xslt",
+                                                                           _getCL ()), aNSCtx,
+                                                    PhiveRulesXsltProcessor.PHOXTROT,
+                                                    null));
+
+      VesXmlBuilder.builder ()
+                   .vesID (VID_SG_IRAS_INVOICENOW_GST_2026_12_7_PH1)
                    .displayNamePrefix ("Singapore IRAS GST InvoiceNow data submission ")
                    .notDeprecated ()
                    .addExecutorsManually (aExecutors)

@@ -44,17 +44,26 @@ public final class CTestFiles
     SingaporeIRASValidation.initSingaporeIRAS (VES_REGISTRY);
   }
 
-  private static final String PREFIX = "/external/test-files/invoicenow-gst/2026.9.8/";
-
   private CTestFiles ()
   {}
+
+  @NonNull
+  private static String _getPrefix (@NonNull final DVRCoordinate aVESID)
+  {
+    // The patched -ph1 version uses the test files of the version it is based on
+    final String sFolder = aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7_PH1) ? "2026.12.7"
+                                                                                                             : aVESID.getVersionString ();
+    return "/external/test-files/invoicenow-gst/" + sFolder + "/";
+  }
 
   @NonNull
   @ReturnsMutableCopy
   public static ICommonsList <PhiveTestFile> getAllTestFiles ()
   {
     final ICommonsList <PhiveTestFile> ret = new CommonsArrayList <> ();
-    for (final DVRCoordinate aVESID : new DVRCoordinate [] { SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_9_8 })
+    for (final DVRCoordinate aVESID : new DVRCoordinate [] { SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_9_8,
+                                                             SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7,
+                                                             SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7_PH1 })
     {
       for (final IReadableResource aRes : getAllMatchingTestFiles (aVESID))
       {
@@ -121,13 +130,16 @@ public final class CTestFiles
   {
     ValueEnforcer.notNull (aVESID, "DVRCoordinate");
 
-    if (aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_9_8))
+    if (aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_9_8) ||
+        aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7) ||
+        aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7_PH1))
     {
+      final String sPrefix = _getPrefix (aVESID);
       // "B_invalid_sender.xml" and "Bulk_invalid_1.xml" are negative cases of the IRAS
       // accreditation test script, but what makes them invalid (a Sender identifier that is not the
       // accredited one, and bulk document UUIDs that do not match the payload) is checked by the
       // IRAS backend and not by the Schematron. They are good cases here.
-      return new CommonsArrayList <> (new String [] { "A_cr.xml",
+      final ICommonsList <IReadableResource> ret = new CommonsArrayList <> (new String [] { "A_cr.xml",
                                                       "A_cr_BIS.xml",
                                                       "A_invoice.xml",
                                                       "A_invoice_1.xml",
@@ -144,7 +156,14 @@ public final class CTestFiles
                                                       "D_invoice_purchase.xml",
                                                       "E_cr_purchase.xml",
                                                       "E_invoice_purchase.xml",
-                                                      "F_pcp.xml" }, s -> new ClassPathResource (PREFIX + s));
+                                                      "F_pcp.xml" }, s -> new ClassPathResource (sPrefix + s));
+      if (aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7))
+      {
+        // The unmodified rule IRASC5-102 of 2026.12.7 fails with an XPath type error (XPTY0004) on
+        // every bulk submission with more than one payload - see 2026.12.7-ph1
+        ret.removeIf (x -> x.getPath ().contains ("/Bulk_"));
+      }
+      return ret;
     }
 
     throw new IllegalArgumentException ("Invalid DVRCoordinate: " + aVESID);
@@ -165,19 +184,27 @@ public final class CTestFiles
   {
     ValueEnforcer.notNull (aVESID, "DVRCoordinate");
 
-    if (aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_9_8))
+    if (aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_9_8) ||
+        aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7) ||
+        aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7_PH1))
     {
+      final String sPrefix = _getPrefix (aVESID);
       final ICommonsList <IReadableResource> ret = new CommonsArrayList <> (new String [] { "B_cr_invalid.xml",
                                                                                             "Bulk_invalid_2.xml",
                                                                                             "C_sti_invalid.xml",
                                                                                             "D_invoice_purchase_invalid.xml",
                                                                                             "E_cr_purchas_invalid.xml" },
-                                                                            s -> new ClassPathResource (PREFIX + s));
+                                                                            s -> new ClassPathResource (sPrefix + s));
       // Not from IRAS - derived from the samples above to pin down the two things the partial XML
       // Schema layer adds: the SBDH envelope is mandatory, and every payload of a bulk submission
       // is validated, not just the first one
       ret.addAll (new CommonsArrayList <> (new String [] { "bare-ubl-invoice.xml", "bulk-second-invoice-no-id.xml" },
-                                           s -> new ClassPathResource (PREFIX + "derived/" + s)));
+                                           s -> new ClassPathResource (sPrefix + "derived/" + s)));
+      if (aVESID.equals (SingaporeIRASValidation.VID_SG_IRAS_INVOICENOW_GST_2026_12_7))
+      {
+        // Would only fail because of the XPath type error of IRASC5-102 - see above
+        ret.removeIf (x -> x.getPath ().contains ("/Bulk_"));
+      }
       return ret;
     }
 

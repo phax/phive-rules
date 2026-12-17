@@ -116,9 +116,20 @@
             </goals>
             <id>invoicenow-gst</id>
             <configuration>
-              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/invoicenow-gst/2026.9.8</schematronDirectory>
+              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/invoicenow-gst/2026.12.7</schematronDirectory>
               <schematronPattern>*.sch</schematronPattern>
-              <xsltDirectory>${basedir}/src/main/resources/external/schematron/invoicenow-gst/2026.9.8/xslt</xsltDirectory>
+              <xsltDirectory>${basedir}/src/main/resources/external/schematron/invoicenow-gst/2026.12.7/xslt</xsltDirectory>
+            </configuration>
+          </execution>
+          <execution>
+            <goals>
+              <goal>convert</goal>
+            </goals>
+            <id>invoicenow-gst-ph1</id>
+            <configuration>
+              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/invoicenow-gst/2026.12.7-ph1</schematronDirectory>
+              <schematronPattern>*.sch</schematronPattern>
+              <xsltDirectory>${basedir}/src/main/resources/external/schematron/invoicenow-gst/2026.12.7-ph1/xslt</xsltDirectory>
             </configuration>
           </execution>
        -->
