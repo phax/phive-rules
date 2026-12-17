@@ -58,6 +58,8 @@ public final class PeppolValidation
     PeppolValidationBisEurope.init (aRegistry);
     PeppolValidationBisAUNZ.init (aRegistry);
     PeppolValidationBisSG.init (aRegistry);
+    // Requires the SG BIS Billing VES
+    PeppolValidationBisSGSbdhEnvelope.init (aRegistry);
     PeppolValidationDirectory.init (aRegistry);
     PeppolValidationMLS.init (aRegistry);
     PeppolValidationReporting.init (aRegistry);

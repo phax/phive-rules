@@ -170,6 +170,18 @@
           -->
           <!--
           <execution>
+            <id>sg-peppol-billing</id>
+            <goals>
+              <goal>convert</goal>
+            </goals>
+            <configuration>
+              <schematronDirectory>src/test/resources/external/rule-source/sg-peppol/2026.12</schematronDirectory>
+              <xsltDirectory>src/main/resources/external/schematron/peppol-sg/2026.12/xslt</xsltDirectory>
+            </configuration>
+          </execution>
+          -->
+          <!--
+          <execution>
             <id>mls</id>
             <goals>
               <goal>convert</goal>
