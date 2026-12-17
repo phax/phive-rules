@@ -48,6 +48,7 @@ public final class CTestFiles
   private CTestFiles ()
   {}
 
+  @SuppressWarnings ("deprecation")
   @NonNull
   @ReturnsMutableCopy
   public static ICommonsList <PhiveTestFile> getAllTestFiles ()
@@ -55,6 +56,7 @@ public final class CTestFiles
     final ICommonsList <PhiveTestFile> ret = new CommonsArrayList <> ();
     for (final DVRCoordinate aESID : new DVRCoordinate [] { CIUS_DKValidation.VID_CIUS_DK_UBL_CREDITNOTE_1170,
                                                             CIUS_DKValidation.VID_CIUS_DK_UBL_INVOICE_1170,
+
                                                             CIUS_DKValidation.VID_CIUS_DK_UBL_CREDITNOTE_1171,
                                                             CIUS_DKValidation.VID_CIUS_DK_UBL_INVOICE_1171 })
       for (final IReadableResource aRes : getAllMatchingTestFiles (aESID))
@@ -65,6 +67,7 @@ public final class CTestFiles
     return ret;
   }
 
+  @SuppressWarnings ("deprecation")
   @NonNull
   @ReturnsMutableCopy
   public static ICommonsList <? extends IReadableResource> getAllMatchingTestFiles (@NonNull final DVRCoordinate aVESID)
