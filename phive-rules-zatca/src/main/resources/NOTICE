@@ -8,13 +8,13 @@ The contained ZATCA/FATOORA validation rules are originally from the
 Zakat, Tax and Customs Authority (ZATCA) e-Invoicing toolkit SDK
 (https://sandbox.zatca.gov.sa/downloadSDK):
   Files:     20210819_ZATCA_E-invoice_Validation_Rules.xsl
-  Versions:  2.0.3, 2.3.8 and 3.4.6 (SDK versions)
+  Versions:  2.0.3, 2.3.8, 3.4.6 and 3.4.9 (SDK versions)
   Copyright: Copyright 2021 ZATCA
   License:   GNU Lesser General Public License v3 (LGPL-3.0) as stated in the file header
 
 The contained CEN EN 16931 UBL validation rules, as shipped with the ZATCA SDK:
   Files:     CEN-EN16931-UBL.xsl
-  Versions:  2.0.3, 2.3.8 and 3.4.6 (SDK versions)
+  Versions:  2.0.3, 2.3.8, 3.4.6 and 3.4.9 (SDK versions)
   Copyright: The copyright of CEN/EN 16931:2017 is owned by CEN and its members
   License:   GNU Lesser General Public License v3 (LGPL-3.0) as stated in the file header,
              in compliance with the terms granted in the EUPL v1.2 under which the original

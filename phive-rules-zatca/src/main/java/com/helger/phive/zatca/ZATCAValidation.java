@@ -59,9 +59,15 @@ public final class ZATCAValidation
                                                                                         "2.3.8");
 
   // v3.4.6
+  @Deprecated (forRemoval = false)
   public static final DVRCoordinate VID_INVOICE_UBL_3_4_6 = DVRHelper.createCoordinate (GROUP_ID,
                                                                                         "ubl-invoice",
                                                                                         "3.4.6");
+
+  // v3.4.9
+  public static final DVRCoordinate VID_INVOICE_UBL_3_4_9 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                        "ubl-invoice",
+                                                                                        "3.4.9");
 
   private ZATCAValidation ()
   {}
@@ -132,6 +138,27 @@ public final class ZATCAValidation
       VesXmlBuilder.builder ()
                    .vesID (VID_INVOICE_UBL_3_4_6)
                    .displayName ("ZATCA/FATOORA Invoice (SDK 3.4.6)")
+                   .deprecated ()
+                   .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
+                                                                                                "CEN-EN16931-UBL.xsl",
+                                                                                                _getCL ()),
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
+                                                                         TIME_ZONE_SA))
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
+                                                                                                "20210819_ZATCA_E-invoice_Validation_Rules.xsl",
+                                                                                                _getCL ()),
+                                                                         PhiveRulesXsltProcessor.PHOXTROT,
+                                                                         TIME_ZONE_SA))
+                   .registerInto (aRegistry);
+    }
+
+    // SDK 3.4.9
+    {
+      final String sPath = sPrefix + "3.4.9/";
+      VesXmlBuilder.builder ()
+                   .vesID (VID_INVOICE_UBL_3_4_9)
+                   .displayName ("ZATCA/FATOORA Invoice (SDK 3.4.9)")
                    .notDeprecated ()
                    .addXSD (UBL21Marshaller.getAllInvoiceXSDs ())
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (new ClassPathResource (sPath +
