@@ -103,6 +103,14 @@ public final class PeppolValidationPintJP_NTR
                                                                                                                "credit-note",
                                                                                                                "1.1.3");
 
+  // 1.2.0 - released 14.12.2026, no mandatory date published
+  public static final DVRCoordinate VID_OPENPEPPOL_JP_PINT_NTR_INVOICE_1_2_0 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                           "invoice",
+                                                                                                           "1.2.0");
+  public static final DVRCoordinate VID_OPENPEPPOL_JP_PINT_NTR_CREDIT_NOTE_1_2_0 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                               "credit-note",
+                                                                                                               "1.2.0");
+
   private PeppolValidationPintJP_NTR ()
   {}
 
@@ -280,6 +288,38 @@ public final class PeppolValidationPintJP_NTR
                    .displayName ("Peppol PINT Japan Credit Note for Non-tax Registered Businesses (UBL) 1.1.3")
                    .notDeprecated ()
                    .validFrom (V1_1_3_VALID_PER_UTC)
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxCreditNote,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .registerInto (aRegistry);
+    }
+
+    // 1.2.0
+    {
+      final ClassPathResource aCPR1 = new ClassPathResource (BASE_PATH +
+                                                             "1.2.0/xslt/PINT-UBL-validation-preprocessed.xslt",
+                                                             _getCL ());
+      final ClassPathResource aCPR2 = new ClassPathResource (BASE_PATH +
+                                                             "1.2.0/xslt/PINT-jurisdiction-aligned-rules.xslt",
+                                                             _getCL ());
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_JP_PINT_NTR_INVOICE_1_2_0)
+                   .displayName ("Peppol PINT Japan Invoice for Non-tax Registered Businesses (UBL) 1.2.0")
+                   .notDeprecated ()
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .addSchematron (PhiveRulesHelper.createXslt2 (aCPR2, aNSCtxInvoice,
+                                                                 PhiveRulesXsltProcessor.PHOXTROT,
+                                                                 null))
+                   .registerInto (aRegistry);
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_JP_PINT_NTR_CREDIT_NOTE_1_2_0)
+                   .displayName ("Peppol PINT Japan Credit Note for Non-tax Registered Businesses (UBL) 1.2.0")
+                   .notDeprecated ()
                    .addSchematron (PhiveRulesHelper.createXslt2 (aCPR1, aNSCtxCreditNote,
                                                                  PhiveRulesXsltProcessor.PHOXTROT,
                                                                  null))
