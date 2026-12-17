@@ -54,9 +54,11 @@ public final class CTestFiles
     for (final DVRCoordinate aVESID : new DVRCoordinate [] { BrazilValidation.VID_NFE_PL010F,
                                                              BrazilValidation.VID_NFE_PL010G,
                                                              BrazilValidation.VID_NFE_PL010H,
+                                                             BrazilValidation.VID_NFE_PL010I,
                                                              BrazilValidation.VID_NFE_PROC_PL010F,
                                                              BrazilValidation.VID_NFE_PROC_PL010G,
                                                              BrazilValidation.VID_NFE_PROC_PL010H,
+                                                             BrazilValidation.VID_NFE_PROC_PL010I,
                                                              BrazilValidation.VID_CTE_NT2026_002,
                                                              BrazilValidation.VID_CTE_NT2026_005,
                                                              BrazilValidation.VID_CTE_NT2026_005_V1_01,
@@ -125,9 +127,11 @@ public final class CTestFiles
                                                              BrazilValidation.VID_NFSE_DPS_20260727,
                                                              BrazilValidation.VID_NFSE_DPS_20261020,
                                                              BrazilValidation.VID_NFSE_DPS_20261124,
+                                                             BrazilValidation.VID_NFSE_DPS_20261208,
                                                              BrazilValidation.VID_NFSE_20260727,
                                                              BrazilValidation.VID_NFSE_20261020,
-                                                             BrazilValidation.VID_NFSE_20261124 })
+                                                             BrazilValidation.VID_NFSE_20261124,
+                                                             BrazilValidation.VID_NFSE_20261208 })
       for (final IReadableResource aRes : getAllMatchingTestFiles (aVESID))
       {
         assertTrue ("Not existing test file: " + aRes.getPath (), aRes.exists ());
@@ -158,13 +162,15 @@ public final class CTestFiles
     // NF-e
     if (aVESID.equals (BrazilValidation.VID_NFE_PL010F) ||
         aVESID.equals (BrazilValidation.VID_NFE_PL010G) ||
-        aVESID.equals (BrazilValidation.VID_NFE_PL010H))
+        aVESID.equals (BrazilValidation.VID_NFE_PL010H) ||
+        aVESID.equals (BrazilValidation.VID_NFE_PL010I))
       return _list ("nfe",
                     "nfe-from-nfelib-35180834128745000152550010000476711079516696.xml",
                     "nfe-from-nfelib-reforma-tributaria.xml");
     if (aVESID.equals (BrazilValidation.VID_NFE_PROC_PL010F) ||
         aVESID.equals (BrazilValidation.VID_NFE_PROC_PL010G) ||
-        aVESID.equals (BrazilValidation.VID_NFE_PROC_PL010H))
+        aVESID.equals (BrazilValidation.VID_NFE_PROC_PL010H) ||
+        aVESID.equals (BrazilValidation.VID_NFE_PROC_PL010I))
       return _list ("nfe",
                     "26180875335849000115550010000016871192213331-nfe.xml",
                     "35180834128745000152550010000474281920007498-nfe.xml",
@@ -312,6 +318,16 @@ public final class CTestFiles
                     "GerarNfseTagsIBSCBS-env-loterps-20261124.xml");
     if (aVESID.equals (BrazilValidation.VID_NFSE_20261124))
       return _list ("nfse", "ConsultarNFSeEnvio-ped-sitnfse-20261124.xml", "unimake-RetornoNACIONAL-20261124.xml");
+    // Layout 1.02 of 2026-12-08 requires "versao" 1.02 and a new NFS-e access key format - see
+    // PROVENANCE.txt
+    if (aVESID.equals (BrazilValidation.VID_NFSE_DPS_20261208))
+      return _list ("nfse",
+                    "dps-simples-20261208.xml",
+                    "ConsultarNFSeRPS-ped-sitnfserps-20261208.xml",
+                    "GerarNfseMinima-env-loterps-20261208.xml",
+                    "GerarNfseTagsIBSCBS-env-loterps-20261208.xml");
+    if (aVESID.equals (BrazilValidation.VID_NFSE_20261208))
+      return _list ("nfse", "ConsultarNFSeEnvio-ped-sitnfse-20261208.xml", "unimake-RetornoNACIONAL-20261208.xml");
 
     throw new IllegalArgumentException ("Invalid VESID: " + aVESID);
   }

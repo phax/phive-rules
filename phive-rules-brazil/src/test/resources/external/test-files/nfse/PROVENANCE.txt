@@ -31,3 +31,16 @@ Adapted copies for the layout of the schema package of 2026-11-24 (file name suf
   - "indDest" and "dest" moved from "IBSCBS" to "infDPS" (directly after "toma", or after "prest" if there is no "toma"),
     where "indDest" is now mandatory - added with value "0" (the recipient is the customer) where missing
   The signature of unimake-RetornoNACIONAL-20261124.xml is therefore no longer valid (not checked by the XML Schema).
+
+Adapted copies for layout 1.02 of the schema package of 2026-12-08 (file name suffix "-20261208"):
+  dps-simples-20261208.xml, ConsultarNFSeRPS-ped-sitnfserps-20261208.xml, ConsultarNFSeEnvio-ped-sitnfse-20261208.xml,
+  GerarNfseMinima-env-loterps-20261208.xml, GerarNfseTagsIBSCBS-env-loterps-20261208.xml, unimake-RetornoNACIONAL-20261208.xml
+  Derived from the "-20261124" files, no other values changed:
+  - all "versao" attributes (NFSe and DPS) set to "1.02", the only value allowed by layout 1.02
+  - the NFS-e "Id" (and the matching signature "Reference/@URI") converted to the new access key format
+    "NFS" + Cód.Mun.(7) + Amb.Ger.(1) + Tipo de Inscrição Federal(1) + Inscrição Federal(14) + No.NFS-e(13) + AnoMes Emis.(4)
+    + série DPS(5) + código alfanumérico aleatório(4) + DV(1): the first 43 characters are kept, the former "Cód.Num.(9)"
+    is replaced by the DPS series of the document ("00900" resp. "00001") and the fake random code "AB12", the former
+    check digit is kept (not recomputed, not checked by the XML Schema)
+  The signatures of ConsultarNFSeEnvio-ped-sitnfse-20261208.xml and unimake-RetornoNACIONAL-20261208.xml are therefore
+  no longer valid (not checked by the XML Schema).

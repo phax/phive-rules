@@ -14,6 +14,8 @@ NF-e / NFC-e (model 55 / 65)
     https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=EQhOQMgipXY=
   PL_010h_v1.03.zip - "Pacote de Liberação nº 010h v.1.03 - NT 2026.006 v.1.00, NT 2026.008 v.1.01 e NT 2026.005 v.1.00" (Publicado em 13/11/26)
     https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=YhWikFoTxUo=
+  PL_010i_v1.02.zip - "Pacote de Liberação nº 010i v.1.02 - NT 2025.002 v.1.60 e NT 2026.011 v.1.00" (Publicado em 07/12/2026)
+    https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=DPdtd5rxWgs=
   PL_009p_NT2024_003_v1.03.zip - only used for "procNFe_v4.00.xsd" (root element "nfeProc"), which is not part of the 010 packages
     https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=sjdK/JDjQs8=
   Note: the portal requires cookies (curl -c/-b cookie jar) and the download links are opaque tokens
@@ -94,6 +96,12 @@ NFS-e Padrão Nacional
   esquemas-xsd-producao-restrita-20261124.zip - Produção Restrita package of 2026-11-24 ("Atualizado em 25/11/2026")
     https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas-xsd-producao-restrita-20261124.zip
     Changelog: https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/atualizacoes-e-implantacoes
+  esquemas-xsd-producao-restrita-20261208.zip - Produção Restrita package of 2026-12-08, layout 1.02
+    https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas-xsd-producao-restrita-20261208.zip/@@download/file
+  Note: byte-identical to the production package esquemas-xsd-v1.02-20261208.zip, which is therefore not stored
+    https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.02-20261208.zip
+  Note: the production endpoints for layout 1.01 and 1.02 run in parallel, so the layout 1.01 package of 2026-11-24 stays
+    active (not deprecated)
   Note: the production package nfse-esquemas_xsd-v1-01-20260209.zip is NOT used, because its pattern for the DPS series
     ("^0{0,4}\d{1,5}$") treats "^" and "$" as literals in XSD and therefore rejects all real documents.
 

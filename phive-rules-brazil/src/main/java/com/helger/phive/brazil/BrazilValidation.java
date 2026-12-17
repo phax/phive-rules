@@ -85,10 +85,19 @@ public final class BrazilValidation
 
   // NF-e / NFC-e (model 55 / 65) - Pacote de Liberação 010h v1.03
   private static final String VERSION_NFE_PL010H = "4.0.0-pl010h_v1_03";
+  @Deprecated
   public static final DVRCoordinate VID_NFE_PL010H = DVRHelper.createCoordinate (GROUP_ID, "nfe", VERSION_NFE_PL010H);
+  @Deprecated
   public static final DVRCoordinate VID_NFE_PROC_PL010H = DVRHelper.createCoordinate (GROUP_ID,
                                                                                       "nfe-proc",
                                                                                       VERSION_NFE_PL010H);
+
+  // NF-e / NFC-e (model 55 / 65) - Pacote de Liberação 010i v1.02
+  private static final String VERSION_NFE_PL010I = "4.0.0-pl010i_v1_02";
+  public static final DVRCoordinate VID_NFE_PL010I = DVRHelper.createCoordinate (GROUP_ID, "nfe", VERSION_NFE_PL010I);
+  public static final DVRCoordinate VID_NFE_PROC_PL010I = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                      "nfe-proc",
+                                                                                      VERSION_NFE_PL010I);
 
   // CT-e (model 57), CT-e OS (model 67), GTV-e (model 64) and CT-e Simplificado - NT 2026.002 RTC
   // v1.01 corr 2
@@ -398,6 +407,15 @@ public final class BrazilValidation
                                                                                     "nfse",
                                                                                     VERSION_NFSE_20261124);
 
+  // NFS-e Padrão Nacional layout 1.02 - schema package of 2026-12-08
+  private static final String VERSION_NFSE_20261208 = "1.2.0-v20261208";
+  public static final DVRCoordinate VID_NFSE_DPS_20261208 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                        "nfse-dps",
+                                                                                        VERSION_NFSE_20261208);
+  public static final DVRCoordinate VID_NFSE_20261208 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                    "nfse",
+                                                                                    VERSION_NFSE_20261208);
+
   private static final Logger LOGGER = LoggerFactory.getLogger (BrazilValidation.class);
 
   private BrazilValidation ()
@@ -567,6 +585,7 @@ public final class BrazilValidation
 
   private static void _registerNFSe (@NonNull final IValidationExecutorSetRegistry <IValidationSourceXML> aRegistry,
                                      @NonNull @Nonempty final String sBase,
+                                     @NonNull @Nonempty final String sLayoutVersion,
                                      @NonNull final DVRCoordinate aVIDDPS,
                                      @NonNull final DVRCoordinate aVIDNFSe,
                                      final boolean bDeprecated)
@@ -575,13 +594,13 @@ public final class BrazilValidation
                  .vesID (aVIDDPS)
                  .displayNamePrefix ("NFS-e DPS ")
                  .deprecated (bDeprecated)
-                 .addXSD (_xsd (sBase + "DPS_v1.01.xsd"))
+                 .addXSD (_xsd (sBase + "DPS_v" + sLayoutVersion + ".xsd"))
                  .registerInto (aRegistry);
     VesXmlBuilder.builder ()
                  .vesID (aVIDNFSe)
                  .displayNamePrefix ("NFS-e ")
                  .deprecated (bDeprecated)
-                 .addXSD (_xsd (sBase + "NFSe_v1.01.xsd"))
+                 .addXSD (_xsd (sBase + "NFSe_v" + sLayoutVersion + ".xsd"))
                  .registerInto (aRegistry);
   }
 
@@ -603,7 +622,8 @@ public final class BrazilValidation
     // only includes "leiauteNFe_v4.00.xsd" which contains the type "TNfeProc"
     _registerNFe (aRegistry, "nfe/PL_010f_v1.04/", VID_NFE_PL010F, VID_NFE_PROC_PL010F, bDeprecated);
     _registerNFe (aRegistry, "nfe/PL_010g_v1.03/", VID_NFE_PL010G, VID_NFE_PROC_PL010G, bDeprecated);
-    _registerNFe (aRegistry, "nfe/PL_010h_v1.03/", VID_NFE_PL010H, VID_NFE_PROC_PL010H, bNotDeprecated);
+    _registerNFe (aRegistry, "nfe/PL_010h_v1.03/", VID_NFE_PL010H, VID_NFE_PROC_PL010H, bDeprecated);
+    _registerNFe (aRegistry, "nfe/PL_010i_v1.02/", VID_NFE_PL010I, VID_NFE_PROC_PL010I, bNotDeprecated);
 
     // CT-e, CT-e OS, GTV-e and CT-e Simplificado
     _registerCTe (aRegistry,
@@ -809,18 +829,29 @@ public final class BrazilValidation
     // "$" are literals in XSD) that rejects all real documents
     _registerNFSe (aRegistry,
                    "nfse/esquemas-nfse-rtc-v1-01-20260727/",
+                   "1.01",
                    VID_NFSE_DPS_20260727,
                    VID_NFSE_20260727,
                    bDeprecated);
     _registerNFSe (aRegistry,
                    "nfse/esquemas_prod_restrita_20261020/",
+                   "1.01",
                    VID_NFSE_DPS_20261020,
                    VID_NFSE_20261020,
                    bDeprecated);
     _registerNFSe (aRegistry,
                    "nfse/esquemas-xsd-producao-restrita-20261124/",
+                   "1.01",
                    VID_NFSE_DPS_20261124,
                    VID_NFSE_20261124,
+                   bNotDeprecated);
+    // Layout 1.02 - the production endpoints for layout 1.01 and 1.02 run in parallel, so the
+    // layout 1.01 package above stays active
+    _registerNFSe (aRegistry,
+                   "nfse/esquemas-xsd-producao-restrita-20261208/",
+                   "1.02",
+                   VID_NFSE_DPS_20261208,
+                   VID_NFSE_20261208,
                    bNotDeprecated);
   }
 }
