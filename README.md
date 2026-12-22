@@ -300,6 +300,18 @@ I hope that with the introduction of PINT, the versioning problem will be solved
 
 # News and noteworthy
 
+v5.1.5 - work in progress
+* Added the Croatian eRacun validation rules v1.0.5, VES coordinates `hr.gov.porezna.eracun:ubl-invoice:1.0.5` and `hr.gov.porezna.eracun:ubl-creditnote:1.0.5`, marked as valid from 2027-01-01 00:00 CET, and deprecated the 1.0.3 rules.
+  The 1.0.4 rules stay active, as they apply until 2026-12-31.
+  See [issue #125](https://github.com/phax/phive-rules/issues/125).
+  The rules are taken from the Porezna uprava package `HRUBLSchematron-21122026.zip` ("Validator - u primjeni od 1.1.2027.", 2026-12-22).
+  Changes compared to 1.0.4:
+    * `HR-BR-CL-2`: new KPD code list valid from 2027-01-01 (12 codes added, 17 codes removed)
+    * `HR-BR-CL-2` is only applied to item classification codes with `listID="CG"` - previously a code without `listID` was rejected by this rule
+    * `HR-BR-CL-2`: whitespace anywhere in the KPD code is an error - previously leading and trailing whitespace was ignored
+    * `HR-BR-41`: the payment due date (`cbc:DueDate`) of an Invoice is now checked - previously the check was skipped for Invoices
+  The upstream change log also names an optimisation of `HR-BR-27`, but its Schematron text is unchanged.
+
 v5.1.4 - 2026-12-17
 * Requires at least ph-commons 12.9.2
 * Added a version class with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP` to every module, read from the build-time generated `<artifactId>-version.properties` of that module - e.g. `CPhiveRulesEn16931Version` in `phive-rules-en16931`, `CPhiveRulesPeppolVersion` in `phive-rules-peppol` or `CPhiveRulesAllVersion` in `phive-rules-all`

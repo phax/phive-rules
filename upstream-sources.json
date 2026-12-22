@@ -816,14 +816,14 @@
       "check": "web-page",
       "url": "https://porezna.gov.hr/fiskalizacija/bezgotovinski-racuni/eracun",
       "url-status": "verified",
-      "current": "1.0.4",
-      "current-upstream": "validator 13.03.2026 (HRUBLSchematron_13032026-2.zip)",
-      "upstream-latest": "\"Validator - dorađena verzija - u primjeni od 15.3.2026.\" 13.03.2026 (HRUBLSchematron_13032026-2.zip)",
+      "current": "1.0.5",
+      "current-upstream": "validator 21.12.2026 (HRUBLSchematron-21122026.zip), valid from 2027-01-01",
+      "upstream-latest": "\"Validator - u primjeni od 1.1.2027.\" 22.12.2026 (HRUBLSchematron-21122026.zip)",
       "status": "up-to-date",
-      "last-checked": "2026-12-17",
-      "detect": "date/label of the \"Validator\" document on the page; download https://porezna.gov.hr/fiskalizacija/api/dokumenti/197 and compare the hash (no version numbers upstream, the repo assigns 1.0.x itself)",
-      "notes": "HRUBLSchematron_13032026-2.zip differs from all rule sources in the repo (1.0.0-1.0.3): OIB check rewritten, HR-BR-53/HR-BR-54 split per party, HR-BR-56 moved, PaymentMeans due date rule changed, EN 16931 permission comment removed. It also contains HR-UBL-Schematron-Uputa.pdf. docs/UBL2.1 eRačun 2026-04-15.zip is stored but not used. 2026-12-04: the page also lists the non-rule documents /206 \"Aplikacijski odgovor za odbijanje računa\" (28.07.2026) and /209 \"Opis poslovnih procesa\" (19.10.2026).",
-      "issue": "https://github.com/phax/phive-rules/issues/93"
+      "last-checked": "2026-12-22",
+      "detect": "date/label of the \"Validator\" document on the page; download https://porezna.gov.hr/fiskalizacija/api/dokumenti/225 and compare the hash (no version numbers upstream, the repo assigns 1.0.x itself)",
+      "notes": "2026-12-22: 1.0.5 = /225 \"Validator - u primjeni od 1.1.2027.\" (HRUBLSchematron-21122026.zip, CRLF line endings): new KPD code list for HR-BR-CL-2 (+12/-17), HR-BR-CL-2 only for listID CG and no whitespace, HR-BR-41 fixed for Invoices; HR-BR-27 unchanged despite the change log. /197 (1.0.4) is now labelled \"u primjeni od 15.3.2026. do 31.12.2026.\". Before: HRUBLSchematron_13032026-2.zip differs from all rule sources in the repo (1.0.0-1.0.3): OIB check rewritten, HR-BR-53/HR-BR-54 split per party, HR-BR-56 moved, PaymentMeans due date rule changed, EN 16931 permission comment removed. It also contains HR-UBL-Schematron-Uputa.pdf. docs/UBL2.1 eRačun 2026-04-15.zip is stored but not used. 2026-12-04: the page also lists the non-rule documents /206 \"Aplikacijski odgovor za odbijanje računa\" (28.07.2026) and /209 \"Opis poslovnih procesa\" (19.10.2026).",
+      "issue": "https://github.com/phax/phive-rules/issues/125"
     },
     {
       "id": "hr-eizvjestavanje",

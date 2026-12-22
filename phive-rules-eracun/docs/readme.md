@@ -2,6 +2,10 @@
 
 Source: https://porezna.gov.hr/fiskalizacija/bezgotovinski-racuni/eracun
 
+`HRUBLSchematron-21122026.zip` is the document "Validator - u primjeni od 1.1.2027." (22.12.2026) on that page
+(download https://porezna.gov.hr/fiskalizacija/api/dokumenti/225) and is the source of the 1.0.5 rules.
+Its Schematron files have CRLF line endings; apart from that they are copied unmodified to `src/test/resources/external/rule-source/1.0.5`.
+
 # eIzvjestavanje (e-reporting)
 
 `eIzvjestavanjeSchema-2026-02-09.zip` was received as an attachment of

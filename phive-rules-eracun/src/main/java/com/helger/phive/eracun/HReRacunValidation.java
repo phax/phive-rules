@@ -16,6 +16,10 @@
  */
 package com.helger.phive.eracun;
 
+import java.time.Month;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
@@ -23,6 +27,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
@@ -78,9 +83,11 @@ public final class HReRacunValidation
                                                                                                 "1.0.2");
 
   // Version 1.0.3
+  @Deprecated
   public static final DVRCoordinate VID_HR_ERACUN_UBL_CREDITNOTE_103 = DVRHelper.createCoordinate (GROUP_ID,
                                                                                                    "ubl-creditnote",
                                                                                                    "1.0.3");
+  @Deprecated
   public static final DVRCoordinate VID_HR_ERACUN_UBL_INVOICE_103 = DVRHelper.createCoordinate (GROUP_ID,
                                                                                                 "ubl-invoice",
                                                                                                 "1.0.3");
@@ -92,6 +99,14 @@ public final class HReRacunValidation
   public static final DVRCoordinate VID_HR_ERACUN_UBL_INVOICE_104 = DVRHelper.createCoordinate (GROUP_ID,
                                                                                                 "ubl-invoice",
                                                                                                 "1.0.4");
+
+  // Version 1.0.5
+  public static final DVRCoordinate VID_HR_ERACUN_UBL_CREDITNOTE_105 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                   "ubl-creditnote",
+                                                                                                   "1.0.5");
+  public static final DVRCoordinate VID_HR_ERACUN_UBL_INVOICE_105 = DVRHelper.createCoordinate (GROUP_ID,
+                                                                                                "ubl-invoice",
+                                                                                                "1.0.5");
 
   // eIzvjestavanje (e-reporting) XML Schema version 1.0
   public static final DVRCoordinate VID_HR_ERACUN_EIZVJESTAVANJE_10 = DVRHelper.createCoordinate (GROUP_ID,
@@ -215,7 +230,7 @@ public final class HReRacunValidation
       VesXmlBuilder.builder ()
                    .vesID (VID_HR_ERACUN_UBL_CREDITNOTE_103)
                    .displayNamePrefix ("HR eRacun Credit Note ")
-                   .notDeprecated ()
+                   .deprecated ()
                    .basedOn (aVESCN_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
                                                                          PhiveRulesXsltProcessor.SAXON,
@@ -224,7 +239,7 @@ public final class HReRacunValidation
       VesXmlBuilder.builder ()
                    .vesID (VID_HR_ERACUN_UBL_INVOICE_103)
                    .displayNamePrefix ("HR eRacun Invoice ")
-                   .notDeprecated ()
+                   .deprecated ()
                    .basedOn (aVESInv_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
                                                                          PhiveRulesXsltProcessor.SAXON,
@@ -249,6 +264,36 @@ public final class HReRacunValidation
                    .vesID (VID_HR_ERACUN_UBL_INVOICE_104)
                    .displayNamePrefix ("HR eRacun Invoice ")
                    .notDeprecated ()
+                   .basedOn (aVESInv_1_3_15)
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
+                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         null))
+                   .registerInto (aRegistry);
+    }
+
+    // V1.0.5 referencing v1.3.15 of the EN rules
+    {
+      // Mandatory use from 2027-01-01 00:00 CET
+      final OffsetDateTime aValidFrom = PDTFactory.createLocalDate (2027, Month.JANUARY, 1)
+                                                  .atStartOfDay ()
+                                                  .atOffset (ZoneOffset.ofHours (1));
+      final ClassPathResource aXslt = new ClassPathResource ("/external/schematron/1.0.5/HR-CIUS-EXT-EN16931-UBL.xslt",
+                                                             _getCL ());
+      VesXmlBuilder.builder ()
+                   .vesID (VID_HR_ERACUN_UBL_CREDITNOTE_105)
+                   .displayNamePrefix ("HR eRacun Credit Note ")
+                   .notDeprecated ()
+                   .validFrom (aValidFrom)
+                   .basedOn (aVESCN_1_3_15)
+                   .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
+                                                                         PhiveRulesXsltProcessor.SAXON,
+                                                                         null))
+                   .registerInto (aRegistry);
+      VesXmlBuilder.builder ()
+                   .vesID (VID_HR_ERACUN_UBL_INVOICE_105)
+                   .displayNamePrefix ("HR eRacun Invoice ")
+                   .notDeprecated ()
+                   .validFrom (aValidFrom)
                    .basedOn (aVESInv_1_3_15)
                    .addSchematron (PhiveRulesUBLHelper.createXslt2Ubl21 (aXslt,
                                                                          PhiveRulesXsltProcessor.SAXON,
