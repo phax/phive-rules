@@ -16,11 +16,16 @@
  */
 package com.helger.phive.peppol.taxdata;
 
+import java.time.LocalDate;
+import java.time.Month;
+import java.time.OffsetDateTime;
+
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.ICommonsList;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.diver.api.coord.DVRCoordinate;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.peppol.om.tdd.jaxb.PeppolOMTDD10Marshaller;
@@ -63,6 +68,10 @@ public final class PeppolValidationTaxData
   @Deprecated (forRemoval = false)
   public static final DVRCoordinate VID_OPENPEPPOL_TDD_OM_1_0_0 = DVRHelper.createCoordinate (GROUP_ID, "om", "1.0.0");
   public static final DVRCoordinate VID_OPENPEPPOL_TDD_OM_1_0_1 = DVRHelper.createCoordinate (GROUP_ID, "om", "1.0.1");
+  // 1.0.2 from 2027-02-01 (released 2026-12-23, mandatory date decided by the Peppol Authority of Oman)
+  public static final LocalDate TDD_OM_1_0_2_VALID_PER = PDTFactory.createLocalDate (2027, Month.FEBRUARY, 1);
+  public static final OffsetDateTime TDD_OM_1_0_2_VALID_PER_UTC = PDTFactory.createOffsetDateTimeUTC (TDD_OM_1_0_2_VALID_PER);
+  public static final DVRCoordinate VID_OPENPEPPOL_TDD_OM_1_0_2 = DVRHelper.createCoordinate (GROUP_ID, "om", "1.0.2");
 
   // SK
   @Deprecated (forRemoval = false)
@@ -203,6 +212,20 @@ public final class PeppolValidationTaxData
                    .addXSD (PeppolOMTDD10Marshaller.getAllXSDs ())
                    .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
                                                                                         "om/1.0.1/peppol-om-tdd.xslt",
+                                                                                        _getCL ()), aNsCtx,
+                                                                 PhiveRulesXsltProcessor.SAXON,
+                                                                 null))
+                   .registerInto (aRegistry);
+
+      // 1.0.2
+      VesXmlBuilder.builder ()
+                   .vesID (VID_OPENPEPPOL_TDD_OM_1_0_2)
+                   .displayName ("Peppol OM Tax Data Document 1.0.2")
+                   .notDeprecated ()
+                   .validFrom (TDD_OM_1_0_2_VALID_PER_UTC)
+                   .addXSD (PeppolOMTDD10Marshaller.getAllXSDs ())
+                   .addSchematron (PhiveRulesHelper.createXslt2 (new ClassPathResource (BASE_PATH_SCH +
+                                                                                        "om/1.0.2/peppol-om-tdd.xslt",
                                                                                         _getCL ()), aNsCtx,
                                                                  PhiveRulesXsltProcessor.SAXON,
                                                                  null))

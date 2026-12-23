@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Profit margin self invoice (btom-001 = 10000000001000000000) - Seller tax identifier (ibt-031)
+omitted, allowed by ibr-tdd-42. The buyer issues the self-billed invoice and reports it (Reporter role 01). -->
+<pxs:TaxData xmlns:pxs="urn:peppol:schema:om-taxdata:1.0"
+  xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+  xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+  xmlns:cec="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+  <cbc:CustomizationID>urn:peppol:taxdata:om-1</cbc:CustomizationID> <!-- Rules: ibr-tdd-01 -->
+  <cbc:ProfileID>urn:peppol:taxreporting</cbc:ProfileID> <!-- Rules: ibr-tdd-02 -->
+  <cbc:UUID>d4e69f2b-71a3-4a05-b8c7-6f0913be2ad8</cbc:UUID> <!-- Rules: ibr-tdd-58, ibr-tdd-89 -->
+  <cbc:IssueDate>2025-02-06</cbc:IssueDate> <!-- Rules: ibr-tdd-04 -->
+  <cbc:IssueTime>08:00:00Z</cbc:IssueTime> <!-- Rules: ibr-tdd-05 -->
+  <pxs:DocumentTypeCode>S</pxs:DocumentTypeCode> <!-- Rules: ibr-tdd-06 -->
+  <pxs:DocumentScope>D</pxs:DocumentScope> <!-- Rules: ibr-tdd-07 -->
+  <pxs:ReporterRole>01</pxs:ReporterRole> <!-- Rules: ibr-tdd-08 -->
+  <pxs:ReportingParty>
+    <cbc:EndpointID schemeID="0248">OM1345678901</cbc:EndpointID> <!-- Rules: ibr-tdd-11, ibr-tdd-12, ibr-tdd-13, ibr-tdd-99 -->
+  </pxs:ReportingParty>
+  <pxs:ReceivingParty>
+    <cbc:EndpointID schemeID="0242">000773</cbc:EndpointID> <!-- Rules: ibr-tdd-15, ibr-tdd-16, ibr-tdd-17 -->
+  </pxs:ReceivingParty>
+  <pxs:ReportersRepresentative>
+    <!-- Rules: ibr-tdd-19 -->
+    <cac:PartyIdentification>
+      <cbc:ID schemeID="0242">000000</cbc:ID> <!-- Rules: ibr-tdd-20, ibr-tdd-21 -->
+    </cac:PartyIdentification>
+  </pxs:ReportersRepresentative>
+  <!-- Rules: ibr-tdd-09 -->
+  <pxs:ReportedTransaction>
+    <cbc:IssueDate>2025-02-06</cbc:IssueDate> <!-- Rules: ibr-tdd-59 -->
+    <cbc:IssueTime>08:00:00Z</cbc:IssueTime> <!-- Rules: ibr-tdd-60 -->
+    <!-- Rules: ibr-tdd-22 -->
+    <pxs:ReportedDocument>
+      <cbc:CustomizationID>urn:peppol:pint:selfbilling-1@om-1</cbc:CustomizationID> <!-- Rules: ibr-tdd-24, ibr-tdd-73 -->
+      <cbc:ProfileID>urn:peppol:bis:selfbilling</cbc:ProfileID> <!-- Rules: ibr-tdd-25, ibr-tdd-72 -->
+      <cbc:ID>OM-PMS-2025-001</cbc:ID> <!-- Rules: ibr-tdd-26, ibr-tdd-67 -->
+      <cbc:UUID>2759a1a7-3432-5820-84f6-4b38f9ba58d3</cbc:UUID> <!-- Rules: ibr-tdd-27, ibr-tdd-68 -->
+      <cbc:IssueDate>2025-02-06</cbc:IssueDate> <!-- Rules: ibr-tdd-28, ibr-tdd-69 -->
+      <cbc:IssueTime>07:54:00</cbc:IssueTime> <!-- Rules: ibr-tdd-70 -->
+      <pxs:DocumentTypeCode>389</pxs:DocumentTypeCode> <!-- Rules: ibr-tdd-29, ibr-tdd-71, ibr-tdd-91 -->
+      <cbc:DocumentCurrencyCode>OMR</cbc:DocumentCurrencyCode> <!-- Rules: ibr-tdd-30, ibr-tdd-30-1, ibr-tdd-35, ibr-tdd-38, ibr-tdd-53, ibr-tdd-74 -->
+      <!-- Rules: ibr-tdd-32 -->
+      <cac:AccountingSupplierParty>
+        <!-- Seller tax identifier (ibt-031) is not reported: btom-001 = 10000000001000000000.
+        cac:PartyTaxScheme is therefore absent, which ibr-tdd-42 allows for this transaction type. -->
+        <!-- Rules: ibr-tdd-40 -->
+        <cac:Party>
+          <!-- Rules: ibr-tdd-65 -->
+          <cac:PartyLegalEntity>
+            <cbc:RegistrationName>Khalid Nasser (private individual)</cbc:RegistrationName> <!-- Rules: ibr-tdd-62, ibr-tdd-83 -->
+          </cac:PartyLegalEntity>
+        </cac:Party>
+      </cac:AccountingSupplierParty>
+      <!-- Rules: ibr-tdd-33 -->
+      <cac:AccountingCustomerParty>
+        <!-- Rules: ibr-tdd-47 -->
+        <cac:Party>
+          <!-- Rules: ibr-tdd-95 -->
+          <cac:PartyTaxScheme>
+            <cbc:CompanyID>OM1100456789</cbc:CompanyID> <!-- Rules: ibr-tdd-50, ibr-tdd-86 -->
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID> <!-- Rules: ibr-tdd-87, ibr-tdd-97 -->
+            </cac:TaxScheme>
+          </cac:PartyTaxScheme>
+          <!-- Rules: ibr-tdd-66 -->
+          <cac:PartyLegalEntity>
+            <cbc:RegistrationName>Noor Electronics</cbc:RegistrationName> <!-- Rules: ibr-tdd-64, ibr-tdd-88 -->
+          </cac:PartyLegalEntity>
+        </cac:Party>
+      </cac:AccountingCustomerParty>
+      <!-- Rules: ibr-tdd-34 -->
+      <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="OMR">0.00</cbc:TaxAmount> <!-- Rules: ibr-tdd-35, ibr-tdd-77 -->
+      </cac:TaxTotal>
+      <!-- Rules: ibr-tdd-37 -->
+      <pxs:MonetaryTotal>
+        <cbc:TaxExclusiveAmount currencyID="OMR">10486</cbc:TaxExclusiveAmount> <!-- Rules: ibr-tdd-38, ibr-tdd-52, ibr-tdd-53, ibr-tdd-76 -->
+      </pxs:MonetaryTotal>
+    </pxs:ReportedDocument>
+    <!-- Rules: ibr-tdd-90 -->
+    <pxs:CustomContent>
+      <cbc:ID>btom-020</cbc:ID>
+      <cbc:Value>10486</cbc:Value> <!-- Rules: ibr-tdd-55, ibr-tdd-79, ibr-tdd-98 -->
+    </pxs:CustomContent>
+    <!-- Rules: ibr-tdd-23 -->
+    <pxs:SourceDocument>
+      <cec:ExtensionContent>
+        <!-- Rules: ibr-tdd-57 -->
+        <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
+          <cbc:CustomizationID>urn:peppol:pint:selfbilling-1@om-1</cbc:CustomizationID> <!-- Rules: ibr-tdd-73 -->
+          <cbc:ProfileID>urn:peppol:bis:selfbilling</cbc:ProfileID> <!-- Rules: ibr-tdd-72 -->
+          <cbc:ID>OM-PMS-2025-001</cbc:ID> <!-- Rules: ibr-tdd-67 -->
+          <cbc:UUID>2759a1a7-3432-5820-84f6-4b38f9ba58d3</cbc:UUID> <!-- Rules: ibr-tdd-68 -->
+          <cbc:IssueDate>2025-02-06</cbc:IssueDate> <!-- Rules: ibr-tdd-69 -->
+          <cbc:IssueTime>07:54:00</cbc:IssueTime> <!-- Rules: ibr-tdd-70 -->
+          <cbc:DueDate>2025-02-13</cbc:DueDate>
+          <cbc:InvoiceTypeCode name="10000000001000000000">389</cbc:InvoiceTypeCode> <!-- Rules: ibr-tdd-42, ibr-tdd-71 -->
+          <cbc:DocumentCurrencyCode>OMR</cbc:DocumentCurrencyCode> <!-- Rules: ibr-tdd-74 -->
+          <cac:InvoicePeriod>
+            <cbc:StartDate>2025-01-01</cbc:StartDate>
+            <cbc:EndDate>2025-02-28</cbc:EndDate>
+            <cbc:DescriptionCode>35</cbc:DescriptionCode>
+          </cac:InvoicePeriod>
+          <cac:BillingReference>
+            <cac:InvoiceDocumentReference>
+              <cbc:ID>INV-234-2025</cbc:ID>
+              <cbc:UUID>3b3d95f2-3742-51e8-88d0-a9db2c5c18ef</cbc:UUID>
+              <cbc:IssueDate>2025-02-06</cbc:IssueDate>
+            </cac:InvoiceDocumentReference>
+          </cac:BillingReference>
+          <cac:AdditionalDocumentReference>
+            <cbc:ID>PO-OM-220</cbc:ID>
+            <cbc:UUID>cbf259b2-d589-553a-837e-ddc40cffa213</cbc:UUID>
+            <cbc:DocumentDescription>Purchase order</cbc:DocumentDescription>
+          </cac:AdditionalDocumentReference>
+          <cac:AdditionalDocumentReference>
+            <cbc:ID>OMR</cbc:ID>
+            <cbc:DocumentTypeCode>PM_TOTAL</cbc:DocumentTypeCode>
+            <cbc:DocumentDescription>10486</cbc:DocumentDescription> <!-- Rules: ibr-tdd-79 -->
+          </cac:AdditionalDocumentReference>
+          <cac:AccountingSupplierParty>
+            <cac:Party>
+              <cbc:EndpointID schemeID="0248">OM1987654321</cbc:EndpointID>
+              <cac:PartyIdentification>
+                <cbc:ID schemeName="OTHID">12345678</cbc:ID>
+              </cac:PartyIdentification>
+              <cac:PostalAddress>
+                <cbc:StreetName>Sultan Qaboos Street, Building 45</cbc:StreetName>
+                <cbc:AdditionalStreetName>Sultan Qaboos Street, Building 45</cbc:AdditionalStreetName>
+                <cbc:CityName>Salalah</cbc:CityName>
+                <cbc:PostalZone>1111</cbc:PostalZone>
+                <cac:AddressLine>
+                  <cbc:Line>P.O. Box 88</cbc:Line>
+                </cac:AddressLine>
+                <cac:Country>
+                  <cbc:IdentificationCode>OM</cbc:IdentificationCode>
+                </cac:Country>
+              </cac:PostalAddress>
+              <cac:PartyLegalEntity>
+                <cbc:RegistrationName>Khalid Nasser (private individual)</cbc:RegistrationName> <!-- Rules: ibr-tdd-83 -->
+              </cac:PartyLegalEntity>
+              <cac:Contact>
+                <cbc:Telephone>+96824123456</cbc:Telephone>
+              </cac:Contact>
+            </cac:Party>
+          </cac:AccountingSupplierParty>
+          <cac:AccountingCustomerParty>
+            <cac:Party>
+              <cbc:EndpointID schemeID="0248">OM1345678901</cbc:EndpointID>
+              <cac:PostalAddress>
+                <cbc:StreetName>Sultan Qaboos Street, Building 45</cbc:StreetName>
+                <cbc:AdditionalStreetName>Sultan Qaboos Street, Building 45</cbc:AdditionalStreetName>
+                <cbc:CityName>Salalah</cbc:CityName>
+                <cbc:PostalZone>1111</cbc:PostalZone>
+                <cac:AddressLine>
+                  <cbc:Line>P.O. Box 88</cbc:Line>
+                </cac:AddressLine>
+                <cac:Country>
+                  <cbc:IdentificationCode>OM</cbc:IdentificationCode>
+                </cac:Country>
+              </cac:PostalAddress>
+              <cac:PartyTaxScheme>
+                <cbc:CompanyID>OM1100456789</cbc:CompanyID> <!-- Rules: ibr-tdd-86 -->
+                <cac:TaxScheme>
+                  <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+              </cac:PartyTaxScheme>
+              <cac:PartyLegalEntity>
+                <cbc:RegistrationName>Noor Electronics</cbc:RegistrationName> <!-- Rules: ibr-tdd-88 -->
+              </cac:PartyLegalEntity>
+              <cac:Contact>
+                <cbc:Telephone>+96824123456</cbc:Telephone>
+              </cac:Contact>
+            </cac:Party>
+          </cac:AccountingCustomerParty>
+          <cac:Delivery>
+            <cac:DeliveryLocation>
+              <cac:Address>
+                <cac:Country>
+                  <cbc:IdentificationCode>OM</cbc:IdentificationCode>
+                </cac:Country>
+              </cac:Address>
+            </cac:DeliveryLocation>
+          </cac:Delivery>
+          <cac:PaymentMeans>
+            <cbc:PaymentMeansCode name="Debit Card">55</cbc:PaymentMeansCode>
+            <cbc:PaymentID>1111111</cbc:PaymentID>
+            <cac:PayeeFinancialAccount>
+              <cbc:ID schemeID="IBAN">OM11111111111</cbc:ID>
+              <cbc:Name>OM Bank</cbc:Name>
+              <cac:FinancialInstitutionBranch>
+                <cbc:ID>OMBSTREWX</cbc:ID>
+              </cac:FinancialInstitutionBranch>
+            </cac:PayeeFinancialAccount>
+            <cac:PaymentMandate>
+              <cbc:ID>11111</cbc:ID>
+              <cac:PayerFinancialAccount>
+                <cbc:ID>222222</cbc:ID>
+              </cac:PayerFinancialAccount>
+            </cac:PaymentMandate>
+          </cac:PaymentMeans>
+          <cac:PaymentTerms>
+            <cbc:Note>Within a week</cbc:Note>
+          </cac:PaymentTerms>
+          <cac:TaxTotal>
+            <cbc:TaxAmount currencyID="OMR">0.00</cbc:TaxAmount> <!-- Rules: ibr-tdd-77 -->
+            <cbc:TaxIncludedIndicator>false</cbc:TaxIncludedIndicator>
+            <cac:TaxSubtotal>
+              <cbc:TaxableAmount currencyID="OMR">10486</cbc:TaxableAmount>
+              <cbc:TaxAmount currencyID="OMR">0.00</cbc:TaxAmount>
+              <cac:TaxCategory>
+                <cbc:ID>O</cbc:ID>
+                <cac:TaxScheme>
+                  <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+              </cac:TaxCategory>
+            </cac:TaxSubtotal>
+          </cac:TaxTotal>
+          <cac:LegalMonetaryTotal>
+            <cbc:LineExtensionAmount currencyID="OMR">10486.00</cbc:LineExtensionAmount>
+            <cbc:TaxExclusiveAmount currencyID="OMR">10486</cbc:TaxExclusiveAmount> <!-- Rules: ibr-tdd-76 -->
+            <cbc:TaxInclusiveAmount currencyID="OMR">10486</cbc:TaxInclusiveAmount>
+            <cbc:PayableRoundingAmount currencyID="OMR">0.000</cbc:PayableRoundingAmount>
+            <cbc:PayableAmount currencyID="OMR">10486</cbc:PayableAmount>
+          </cac:LegalMonetaryTotal>
+          <cac:InvoiceLine>
+            <cbc:ID>1</cbc:ID>
+            <cbc:InvoicedQuantity unitCode="H87">2000</cbc:InvoicedQuantity>
+            <cbc:LineExtensionAmount currencyID="OMR">10486</cbc:LineExtensionAmount>
+            <cac:InvoicePeriod>
+              <cbc:StartDate>2025-01-01</cbc:StartDate>
+              <cbc:EndDate>2025-01-30</cbc:EndDate>
+            </cac:InvoicePeriod>
+            <cac:AllowanceCharge>
+              <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+              <cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+              <cbc:AllowanceChargeReason>Discount</cbc:AllowanceChargeReason>
+              <cbc:MultiplierFactorNumeric>3</cbc:MultiplierFactorNumeric>
+              <cbc:Amount currencyID="OMR">294</cbc:Amount>
+              <cbc:BaseAmount currencyID="OMR">9800</cbc:BaseAmount>
+            </cac:AllowanceCharge>
+            <cac:AllowanceCharge>
+              <cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+              <cbc:AllowanceChargeReasonCode>AAC</cbc:AllowanceChargeReasonCode>
+              <cbc:AllowanceChargeReason>Technical Modification</cbc:AllowanceChargeReason>
+              <cbc:MultiplierFactorNumeric>10</cbc:MultiplierFactorNumeric>
+              <cbc:Amount currencyID="OMR">980</cbc:Amount>
+              <cbc:BaseAmount currencyID="OMR">9800</cbc:BaseAmount>
+            </cac:AllowanceCharge>
+            <cac:Item>
+              <cbc:Name>Used office chair, ergonomic</cbc:Name>
+              <cac:AdditionalItemIdentification>
+                <cbc:ID schemeName="CC">000000</cbc:ID>
+              </cac:AdditionalItemIdentification>
+              <cac:ItemSpecificationDocumentReference>
+                <cbc:ID schemeName="GS">G</cbc:ID>
+              </cac:ItemSpecificationDocumentReference>
+              <cac:ItemSpecificationDocumentReference>
+                <cbc:ID schemeName="PM">VATPM-OM-01</cbc:ID>
+              </cac:ItemSpecificationDocumentReference>
+              <cac:CommodityClassification>
+                <cbc:ItemClassificationCode listID="HS">940139000000</cbc:ItemClassificationCode>
+              </cac:CommodityClassification>
+              <cac:ClassifiedTaxCategory>
+                <cbc:ID>O</cbc:ID>
+                <cac:TaxScheme>
+                  <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+              </cac:ClassifiedTaxCategory>
+              <cac:AdditionalItemProperty>
+                <cbc:Name>Item details</cbc:Name>
+                <cbc:Value>Item Value</cbc:Value>
+              </cac:AdditionalItemProperty>
+            </cac:Item>
+            <cac:Price>
+              <cbc:PriceAmount currencyID="OMR">4.9</cbc:PriceAmount>
+              <cbc:BaseQuantity unitCode="H87">1</cbc:BaseQuantity>
+              <cac:AllowanceCharge>
+                <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+                <cbc:Amount currencyID="OMR">0.1</cbc:Amount>
+                <cbc:BaseAmount currencyID="OMR">5</cbc:BaseAmount>
+              </cac:AllowanceCharge>
+            </cac:Price>
+            <cac:ItemPriceExtension>
+              <cbc:Amount currencyID="OMR">10486</cbc:Amount>
+              <cac:TaxTotal>
+                <cbc:TaxAmount currencyID="OMR">0.00</cbc:TaxAmount>
+              </cac:TaxTotal>
+            </cac:ItemPriceExtension>
+          </cac:InvoiceLine>
+        </Invoice>
+      </cec:ExtensionContent>
+    </pxs:SourceDocument>
+  </pxs:ReportedTransaction>
+</pxs:TaxData>

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ============================================================
+    PINT-OM Sample : ForeignCurrency-ProfitMargin.xml
+    Scenario       : Profit Margin - two used vehicles invoiced in USD
+    Bitmap         : 10000000010000000000
+    Decoded        : FullTax, ProfitMargin
+    Doc type code  : 380  (Tax invoice)
+    Currency       : USD invoice, VAT accounting currency OMR, rate 0.3845
+    Description    :
+      A used car dealer sells two used vehicles to a car rental company
+      under the profit margin scheme (VATPM-OM-01). The invoice is in
+      USD. Lines are out of scope (O) and the VAT breakdown is repeated
+      in OMR. The Total amount due (profit margin) (BTOM-020) is in OMR:
+      (14800.00 + 11200.00) x 0.3845 = 9997.00. The purchase invoices of
+      both vehicles are referenced.
+    Key rules      :
+      IBR-082-OM, IBR-169-OM, IBR-175-OM, IBR-180-OM, CL-11-OM,
+      IBR-091-OM, IBR-096-OM, ALIGNED-IBRP-O-01-OM
+    ============================================================
+-->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+	xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+	xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+	<cbc:CustomizationID>urn:peppol:pint:billing-1@om-1</cbc:CustomizationID> <!-- Rules: ALIGNED-IBRP-001-OM, ibr-001 -->
+	<cbc:ProfileID>urn:peppol:bis:billing</cbc:ProfileID> <!-- Rules: ALIGNED-IBRP-002-OM, ibr-076 -->
+	<cbc:ID>OM-PM-USD-2026-0087</cbc:ID> <!-- Rules: ibr-002 -->
+	<cbc:UUID>d036066d-4745-53ae-afb5-ed5b0bd46af6</cbc:UUID> <!-- Rules: IBR-002-OM -->
+	<cbc:IssueDate>2026-10-20</cbc:IssueDate> <!-- Rules: IBR-171-OM, ibr-003, ibr-073 -->
+	<cbc:IssueTime>16:40:00</cbc:IssueTime> <!-- Rules: ALIGNED-IBRP-016-OM -->
+	<cbc:DueDate>2026-10-27</cbc:DueDate> <!-- Rules: IBR-171-A-OM, ibr-073 -->
+	<cbc:InvoiceTypeCode name="10000000010000000000">380</cbc:InvoiceTypeCode> <!-- Rules: ALIGNED-IBRP-000-OM, CL-03-OM-1, CL-03-OM-2, IBR-001-OM, IBR-043-OM, ibr-004, ibr-cl-01 -->
+	<cbc:Note>Sale of used vehicles under the profit margin scheme</cbc:Note>
+	<cbc:DocumentCurrencyCode>USD</cbc:DocumentCurrencyCode> <!-- Rules: ALIGNED-IBRP-O-01-OM, IBR-059-OM, IBR-065-OM, ibr-005, ibr-084, ibr-126, ibr-cl-04, ibr-co-15, ibr-sr-65 -->
+	<cbc:TaxCurrencyCode>OMR</cbc:TaxCurrencyCode> <!-- Rules: ALIGNED-IBRP-003-OM, IBR-034-OM, IBR-059-OM, IBR-136-OM, ibr-053, ibr-084, ibr-cl-05 -->
+	<cac:BillingReference>
+		<cac:InvoiceDocumentReference>
+			<cbc:ID>PUR-2026-0311</cbc:ID> <!-- Rules: ibr-055, ibr-sr-07 -->
+			<cbc:UUID>a2542abd-4341-5871-baff-274f888852e1</cbc:UUID>
+			<cbc:IssueDate>2026-07-14</cbc:IssueDate> <!-- Rules: ibr-073 -->
+		</cac:InvoiceDocumentReference>
+	</cac:BillingReference>
+	<cac:BillingReference>
+		<cac:InvoiceDocumentReference>
+			<cbc:ID>PUR-2026-0398</cbc:ID> <!-- Rules: ibr-055, ibr-sr-07 -->
+			<cbc:UUID>90499f41-003c-54f3-8260-0188bfefab16</cbc:UUID>
+			<cbc:IssueDate>2026-08-30</cbc:IssueDate> <!-- Rules: ibr-073 -->
+		</cac:InvoiceDocumentReference>
+	</cac:BillingReference>
+	<cac:AdditionalDocumentReference>
+		<cbc:ID>OMR</cbc:ID> <!-- Rules: IBR-169-OM, ibr-052 -->
+		<cbc:DocumentTypeCode>PM_TOTAL</cbc:DocumentTypeCode> <!-- Rules: IBR-082-OM -->
+		<cbc:DocumentDescription>9997.00</cbc:DocumentDescription> <!-- Rules: IBR-082-OM, IBR-DEC-03-OM -->
+	</cac:AdditionalDocumentReference>
+	<cac:AccountingSupplierParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0248">OM1100774411</cbc:EndpointID> <!-- Rules: ibr-062, ibr-081, ibr-cl-25, IBR-182-OM -->
+			<cac:PartyIdentification>
+				<cbc:ID schemeName="CR">1176520</cbc:ID> <!-- Rules: CL-06-OM -->
+			</cac:PartyIdentification>
+			<!-- Rules: ibr-008 -->
+			<cac:PostalAddress>
+				<cbc:StreetName>Way 2701, Building 312</cbc:StreetName> <!-- Rules: IBR-010-OM -->
+				<cbc:AdditionalStreetName>Wadi Kabir</cbc:AdditionalStreetName> <!-- Rules: IBR-010-OM -->
+				<cbc:CityName>Muscat</cbc:CityName> <!-- Rules: IBR-010-OM -->
+				<cbc:PostalZone>117</cbc:PostalZone> <!-- Rules: IBR-010-OM -->
+				<cac:AddressLine>
+					<cbc:Line>P.O. Box 312</cbc:Line> <!-- Rules: IBR-010-OM -->
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>OM</cbc:IdentificationCode> <!-- Rules: ibr-009, ibr-cl-14 -->
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>OM1100774411</cbc:CompanyID> <!-- Rules: IBR-003-OM, IBR-006-OM, ibr-sr-57 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-006-OM, IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Wadi Kabir Pre-Owned Motors LLC</cbc:RegistrationName> <!-- Rules: ibr-006 -->
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Telephone>+96824813305</cbc:Telephone> <!-- Rules: IBR-011-OM -->
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingSupplierParty>
+	<cac:AccountingCustomerParty>
+		<!-- Rules: IBR-016-OM -->
+		<cac:Party>
+			<cbc:EndpointID schemeID="0248">OM1100338822</cbc:EndpointID> <!-- Rules: ibr-063, ibr-080, ibr-cl-25, IBR-182-OM -->
+			<cac:PartyIdentification>
+				<cbc:ID schemeName="CR">1254410</cbc:ID> <!-- Rules: CL-06-OM -->
+			</cac:PartyIdentification>
+			<!-- Rules: ibr-010 -->
+			<cac:PostalAddress>
+				<cbc:StreetName>Way 1210, Building 9</cbc:StreetName> <!-- Rules: IBR-019-OM -->
+				<cbc:AdditionalStreetName>Al Bustan</cbc:AdditionalStreetName> <!-- Rules: IBR-019-OM -->
+				<cbc:CityName>Sur</cbc:CityName> <!-- Rules: IBR-019-OM -->
+				<cbc:PostalZone>411</cbc:PostalZone> <!-- Rules: IBR-019-OM -->
+				<cac:AddressLine>
+					<cbc:Line>P.O. Box 9</cbc:Line> <!-- Rules: IBR-019-OM -->
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>OM</cbc:IdentificationCode> <!-- Rules: ibr-011, ibr-cl-14 -->
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>OM1100338822</cbc:CompanyID> <!-- Rules: IBR-003-OM, ibr-sr-57 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Sur Coastal Car Rental LLC</cbc:RegistrationName> <!-- Rules: ibr-007 -->
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:AccountingCustomerParty>
+	<cac:Delivery>
+		<cbc:ActualDeliveryDate>2026-10-20</cbc:ActualDeliveryDate> <!-- Rules: ibr-073 -->
+	</cac:Delivery>
+	<cac:PaymentMeans>
+		<cbc:PaymentMeansCode name="Credit transfer">30</cbc:PaymentMeansCode> <!-- Rules: ibr-049, ibr-cl-16 -->
+		<cbc:PaymentID>OM-PM-USD-2026-0087</cbc:PaymentID>
+		<cac:PayeeFinancialAccount>
+			<cbc:ID>0412005566780021</cbc:ID>
+		</cac:PayeeFinancialAccount>
+	</cac:PaymentMeans>
+	<cac:TaxExchangeRate>
+		<cbc:SourceCurrencyCode>USD</cbc:SourceCurrencyCode> <!-- Rules: IBR-059-OM -->
+		<cbc:TargetCurrencyCode>OMR</cbc:TargetCurrencyCode> <!-- Rules: IBR-059-OM -->
+		<cbc:CalculationRate>0.3845</cbc:CalculationRate> <!-- Rules: IBR-004-OM, IBR-005-OM, IBR-065-OM, IBR-082-OM -->
+	</cac:TaxExchangeRate>
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount> <!-- Rules: IBR-065-OM, ibr-084, ibr-124, ibr-cl-03, ibr-co-14, ibr-co-15, ibr-sr-65 -->
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="USD">26000.00</cbc:TaxableAmount> <!-- Rules: ALIGNED-IBRP-045, ALIGNED-IBRP-O-08-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-046, ALIGNED-IBRP-O-01-OM, ALIGNED-IBRP-O-09-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>O</cbc:ID> <!-- Rules: ALIGNED-IBRP-047, ALIGNED-IBRP-048, ALIGNED-IBRP-O-01-OM, CL-04-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="OMR">0.00</cbc:TaxAmount> <!-- Rules: IBR-065-OM, IBR-136-OM, ibr-053, ibr-084, ibr-124, ibr-cl-03, ibr-co-14 -->
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="OMR">9997.00</cbc:TaxableAmount> <!-- Rules: IBR-DEC-03-OM, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="OMR">0.00</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-O-09-OM, IBR-136-OM, IBR-DEC-03-OM, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>O</cbc:ID> <!-- Rules: CL-04-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<cac:LegalMonetaryTotal>
+		<cbc:LineExtensionAmount currencyID="USD">26000.00</cbc:LineExtensionAmount> <!-- Rules: IBR-137-OM, ibr-012, ibr-126, ibr-cl-03, ibr-co-10, ibr-co-13 -->
+		<cbc:TaxExclusiveAmount currencyID="USD">26000.00</cbc:TaxExclusiveAmount> <!-- Rules: IBR-137-OM, ibr-013, ibr-123, ibr-126, ibr-cl-03, ibr-co-13, ibr-co-15 -->
+		<cbc:TaxInclusiveAmount currencyID="USD">26000.00</cbc:TaxInclusiveAmount> <!-- Rules: IBR-137-OM, ibr-014, ibr-125, ibr-126, ibr-cl-03, ibr-co-15, ibr-co-16 -->
+		<cbc:PayableAmount currencyID="USD">26000.00</cbc:PayableAmount> <!-- Rules: IBR-137-OM, ibr-015, ibr-091, ibr-126, ibr-cl-03, ibr-co-16 -->
+	</cac:LegalMonetaryTotal>
+	<cac:InvoiceLine>
+		<cbc:ID>1</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="USD">14800.00</cbc:LineExtensionAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Description>Model year 2021, 2.4 litre, 4x4, 61 200 km, chassis ending 40218</cbc:Description>
+			<cbc:Name>Used sport utility vehicle 2.4 L 4WD</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:AdditionalItemIdentification>
+				<cbc:ID schemeName="CC">451002</cbc:ID> <!-- Rules: CL-08-OM-ISIC, IBR-081-OM -->
+			</cac:AdditionalItemIdentification>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="GS">G</cbc:ID> <!-- Rules: CL-07-OM, IBR-078-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="PM">VATPM-OM-01</cbc:ID> <!-- Rules: CL-11-OM, IBR-180-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="HS">870323329999</cbc:ItemClassificationCode> <!-- Rules: CL-08-OM-HS, IBR-056-OM, IBR-079-OM, IBR-080-OM, IBR-091-OM, IBR-174-OM, ibr-065, ibr-cl-13 -->
+			</cac:CommodityClassification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>O</cbc:ID> <!-- Rules: ALIGNED-IBRP-O-08-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="USD">14800.00</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="USD">14800.00</cbc:Amount> <!-- Rules: IBR-082-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount> <!-- Rules: IBR-054-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>2</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="USD">11200.00</cbc:LineExtensionAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Description>Model year 2020, 2.0 litre, 88 450 km, chassis ending 77103</cbc:Description>
+			<cbc:Name>Used saloon car 2.0 L</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:AdditionalItemIdentification>
+				<cbc:ID schemeName="CC">451002</cbc:ID> <!-- Rules: CL-08-OM-ISIC, IBR-081-OM -->
+			</cac:AdditionalItemIdentification>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="GS">G</cbc:ID> <!-- Rules: CL-07-OM, IBR-078-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="PM">VATPM-OM-01</cbc:ID> <!-- Rules: CL-11-OM, IBR-180-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="HS">870323129999</cbc:ItemClassificationCode> <!-- Rules: CL-08-OM-HS, IBR-056-OM, IBR-079-OM, IBR-080-OM, IBR-091-OM, IBR-174-OM, ibr-065, ibr-cl-13 -->
+			</cac:CommodityClassification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>O</cbc:ID> <!-- Rules: ALIGNED-IBRP-O-08-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="USD">11200.00</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="USD">11200.00</cbc:Amount> <!-- Rules: IBR-082-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount> <!-- Rules: IBR-054-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+</Invoice>

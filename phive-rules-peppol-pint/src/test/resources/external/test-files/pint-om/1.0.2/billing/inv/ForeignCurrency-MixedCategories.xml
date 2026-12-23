@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ============================================================
+    PINT-OM Sample : ForeignCurrency-MixedCategories.xml
+    Scenario       : Full Invoice - USD with standard rated, zero-rated and exempt lines
+    Bitmap         : 10000000000000000000
+    Decoded        : FullTax
+    Doc type code  : 380  (Tax invoice)
+    Currency       : USD invoice, VAT accounting currency OMR, rate 0.3845
+    Description    :
+      An Omani distributor invoices an Omani facilities company in USD
+      for two pumps (standard rate), ten blood pressure monitors
+      (zero-rated medical equipment, VATZR-OM-02) and a deferred payment
+      finance charge (exempt financial service, VATEX-OM-01). A trade
+      discount applies to the pumps and a 10 % volume rebate to the
+      monitors. Line VAT in USD is rounded to 2 decimals (2474.50 x 5 %
+      = 123.725, reported 123.73). The OMR VAT breakdown repeats each
+      category in the accounting currency. Totals: net 2949.50 USD, VAT
+      121.23 USD, VAT 46.61 OMR.
+    Key rules      :
+      IBR-053-OM, IBR-065-OM, IBR-066-OM, IBR-069-OM, IBR-094-OM,
+      IBR-095-OM, IBR-097-OM, ALIGNED-IBRP-E-01-OM,
+      ALIGNED-IBRP-Z-01-OM, ALIGNED-IBRP-Z-08-OM, IBR-168-OM, IBR-009-OM
+    ============================================================
+-->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+	xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+	xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+	<cbc:CustomizationID>urn:peppol:pint:billing-1@om-1</cbc:CustomizationID> <!-- Rules: ALIGNED-IBRP-001-OM, ibr-001 -->
+	<cbc:ProfileID>urn:peppol:bis:billing</cbc:ProfileID> <!-- Rules: ALIGNED-IBRP-002-OM, ibr-076 -->
+	<cbc:ID>OM-FX-MIX-2026-0412</cbc:ID> <!-- Rules: ibr-002 -->
+	<cbc:UUID>0ba7c6e2-ff1b-5e0b-9c94-0e874a29cae3</cbc:UUID> <!-- Rules: IBR-002-OM -->
+	<cbc:IssueDate>2026-10-12</cbc:IssueDate> <!-- Rules: IBR-171-OM, ibr-003, ibr-073 -->
+	<cbc:IssueTime>10:15:00</cbc:IssueTime> <!-- Rules: ALIGNED-IBRP-016-OM -->
+	<cbc:DueDate>2026-11-11</cbc:DueDate> <!-- Rules: IBR-171-A-OM, ibr-073 -->
+	<cbc:InvoiceTypeCode name="10000000000000000000">380</cbc:InvoiceTypeCode> <!-- Rules: ALIGNED-IBRP-000-OM, CL-03-OM-1, CL-03-OM-2, IBR-001-OM, IBR-043-OM, ibr-004, ibr-cl-01 -->
+	<cbc:Note>Invoice in USD as agreed in supply contract SC-2026-118</cbc:Note>
+	<cbc:DocumentCurrencyCode>USD</cbc:DocumentCurrencyCode> <!-- Rules: ALIGNED-IBRP-E-01-OM, ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-Z-01-OM, IBR-059-OM, IBR-065-OM, ibr-005, ibr-084, ibr-126, ibr-cl-04, ibr-co-15, ibr-sr-65 -->
+	<cbc:TaxCurrencyCode>OMR</cbc:TaxCurrencyCode> <!-- Rules: ALIGNED-IBRP-003-OM, IBR-034-OM, IBR-059-OM, IBR-066-OM, IBR-136-OM, ibr-053, ibr-084, ibr-cl-05 -->
+	<cbc:BuyerReference>PO-BFS-7731</cbc:BuyerReference>
+	<cac:OrderReference>
+		<cbc:ID>PO-BFS-7731</cbc:ID>
+	</cac:OrderReference>
+	<cac:AccountingSupplierParty>
+		<cbc:AdditionalAccountID>7fa7ca25-db3a-56d9-ba88-e72f75ca0d1c</cbc:AdditionalAccountID>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0248">OM1100223344</cbc:EndpointID> <!-- Rules: ibr-062, ibr-081, ibr-cl-25, IBR-182-OM -->
+			<cac:PartyIdentification>
+				<cbc:ID schemeName="CR">1187342</cbc:ID> <!-- Rules: CL-06-OM -->
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>Al Wusta Technical Supplies</cbc:Name>
+			</cac:PartyName>
+			<!-- Rules: ibr-008 -->
+			<cac:PostalAddress>
+				<cbc:StreetName>Way 3109, Building 1450</cbc:StreetName> <!-- Rules: IBR-010-OM -->
+				<cbc:AdditionalStreetName>Ghala Industrial Area</cbc:AdditionalStreetName> <!-- Rules: IBR-010-OM -->
+				<cbc:CityName>Muscat</cbc:CityName> <!-- Rules: IBR-010-OM -->
+				<cbc:PostalZone>121</cbc:PostalZone> <!-- Rules: IBR-010-OM -->
+				<cbc:CountrySubentityCode>MO</cbc:CountrySubentityCode> <!-- Rules: CL-13-OM -->
+				<cac:AddressLine>
+					<cbc:Line>P.O. Box 1450</cbc:Line> <!-- Rules: IBR-010-OM -->
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>OM</cbc:IdentificationCode> <!-- Rules: ibr-009, ibr-cl-14 -->
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>OM1100223344</cbc:CompanyID> <!-- Rules: IBR-003-OM, IBR-006-OM, ibr-sr-57 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-006-OM, IBR-009-OM, ibr-sr-70 -->
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>8023417</cbc:CompanyID> <!-- Rules: ibr-sr-57 -->
+				<cac:TaxScheme>
+					<cbc:ID>TAX</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Al Wusta Technical Supplies LLC</cbc:RegistrationName> <!-- Rules: ibr-006 -->
+				<cbc:CompanyID>1187342</cbc:CompanyID>
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Name>Accounts Receivable</cbc:Name>
+				<cbc:Telephone>+96824501230</cbc:Telephone> <!-- Rules: IBR-011-OM -->
+				<cbc:ElectronicMail>ar@alwusta-tech.example.om</cbc:ElectronicMail>
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingSupplierParty>
+	<cac:AccountingCustomerParty>
+		<!-- Rules: IBR-016-OM -->
+		<cac:Party>
+			<cbc:EndpointID schemeID="0248">OM1100556677</cbc:EndpointID> <!-- Rules: ibr-063, ibr-080, ibr-cl-25, IBR-182-OM -->
+			<cac:PartyIdentification>
+				<cbc:ID schemeName="CR">1209876</cbc:ID> <!-- Rules: CL-06-OM -->
+			</cac:PartyIdentification>
+			<!-- Rules: ibr-010 -->
+			<cac:PostalAddress>
+				<cbc:StreetName>Way 4521, Building 77</cbc:StreetName> <!-- Rules: IBR-019-OM -->
+				<cbc:AdditionalStreetName>Barka Industrial Estate</cbc:AdditionalStreetName> <!-- Rules: IBR-019-OM -->
+				<cbc:CityName>Barka</cbc:CityName> <!-- Rules: IBR-019-OM -->
+				<cbc:PostalZone>320</cbc:PostalZone> <!-- Rules: IBR-019-OM -->
+				<cbc:CountrySubentityCode>MO</cbc:CountrySubentityCode> <!-- Rules: CL-13-OM -->
+				<cac:AddressLine>
+					<cbc:Line>P.O. Box 77</cbc:Line> <!-- Rules: IBR-019-OM -->
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>OM</cbc:IdentificationCode> <!-- Rules: ibr-011, ibr-cl-14 -->
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>OM1100556677</cbc:CompanyID> <!-- Rules: IBR-003-OM, ibr-sr-57 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Barka Facilities Services LLC</cbc:RegistrationName> <!-- Rules: ibr-007 -->
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Telephone>+96826883410</cbc:Telephone>
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingCustomerParty>
+	<cac:Delivery>
+		<cbc:ActualDeliveryDate>2026-10-08</cbc:ActualDeliveryDate> <!-- Rules: ibr-073 -->
+	</cac:Delivery>
+	<cac:PaymentMeans>
+		<cbc:PaymentMeansCode name="Credit transfer">30</cbc:PaymentMeansCode> <!-- Rules: ibr-049, ibr-cl-16 -->
+		<cbc:PaymentID>OM-FX-MIX-2026-0412</cbc:PaymentID>
+		<cac:PayeeFinancialAccount>
+			<cbc:ID>0301012345670017</cbc:ID>
+			<cbc:Name>Al Wusta Technical Supplies LLC - USD account</cbc:Name>
+		</cac:PayeeFinancialAccount>
+	</cac:PaymentMeans>
+	<cac:PaymentTerms>
+		<cbc:Note>30 days from invoice date. Deferred payment finance charge included.</cbc:Note>
+	</cac:PaymentTerms>
+	<!-- Trade discount on the standard-rated pumps -->
+	<cac:AllowanceCharge>
+		<cbc:ChargeIndicator>false</cbc:ChargeIndicator> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, ibr-082, ibr-cl-20, ibr-co-11, ibr-co-12 -->
+		<cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode> <!-- Rules: ibr-cl-19 -->
+		<cbc:AllowanceChargeReason>Trade discount</cbc:AllowanceChargeReason>
+		<cbc:Amount currencyID="USD">50.00</cbc:Amount> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-031, ibr-126, ibr-cl-03, ibr-co-11 -->
+		<cac:TaxCategory>
+			<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-178-OM -->
+			<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-047-OM -->
+			<cac:TaxScheme>
+				<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+			</cac:TaxScheme>
+		</cac:TaxCategory>
+	</cac:AllowanceCharge>
+	<!-- 10 % volume rebate on the zero-rated monitors: 450.00 x 10 % = 45.00 -->
+	<cac:AllowanceCharge>
+		<cbc:ChargeIndicator>false</cbc:ChargeIndicator> <!-- Rules: ALIGNED-IBRP-Z-08-OM, ibr-082, ibr-cl-20, ibr-co-11, ibr-co-12 -->
+		<cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode> <!-- Rules: ibr-cl-19 -->
+		<cbc:AllowanceChargeReason>Volume rebate</cbc:AllowanceChargeReason>
+		<cbc:MultiplierFactorNumeric>10</cbc:MultiplierFactorNumeric> <!-- Rules: ALIGNED-IBRP-057, IBR-033-OM -->
+		<cbc:Amount currencyID="USD">45.00</cbc:Amount> <!-- Rules: IBR-033-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-031, ibr-126, ibr-cl-03, ibr-co-11 -->
+		<cbc:BaseAmount currencyID="USD">450.00</cbc:BaseAmount> <!-- Rules: ALIGNED-IBRP-057, IBR-033-OM, IBR-041-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+		<cac:TaxCategory>
+			<cbc:ID>Z</cbc:ID> <!-- Rules: ALIGNED-IBRP-Z-08-OM, CL-04-OM, IBR-178-OM -->
+			<cbc:Percent>0</cbc:Percent> <!-- Rules: IBR-046-OM, IBR-094-OM -->
+			<cbc:TaxExemptionReasonCode>VATZR-OM-02</cbc:TaxExemptionReasonCode> <!-- Rules: CL-10-OM, IBR-062-OM -->
+			<cac:TaxScheme>
+				<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+			</cac:TaxScheme>
+		</cac:TaxCategory>
+	</cac:AllowanceCharge>
+	<cac:TaxExchangeRate>
+		<cbc:SourceCurrencyCode>USD</cbc:SourceCurrencyCode> <!-- Rules: IBR-059-OM -->
+		<cbc:TargetCurrencyCode>OMR</cbc:TargetCurrencyCode> <!-- Rules: IBR-059-OM -->
+		<cbc:CalculationRate>0.3845</cbc:CalculationRate> <!-- Rules: IBR-004-OM, IBR-005-OM, IBR-065-OM -->
+	</cac:TaxExchangeRate>
+	<!-- VAT breakdown in the invoice currency (USD) -->
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="USD">121.23</cbc:TaxAmount> <!-- Rules: IBR-065-OM, ibr-084, ibr-124, ibr-cl-03, ibr-co-14, ibr-co-15, ibr-sr-65 -->
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="USD">2424.50</cbc:TaxableAmount> <!-- Rules: ALIGNED-IBRP-045, ALIGNED-IBRP-S-08-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="USD">121.23</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-046, ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-09-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-047, ALIGNED-IBRP-S-01-OM, CL-04-OM -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-048, ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="USD">405.00</cbc:TaxableAmount> <!-- Rules: ALIGNED-IBRP-045, ALIGNED-IBRP-Z-08-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-046, ALIGNED-IBRP-Z-01-OM, ALIGNED-IBRP-Z-09-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>Z</cbc:ID> <!-- Rules: ALIGNED-IBRP-047, ALIGNED-IBRP-Z-01-OM, CL-04-OM -->
+				<cbc:Percent>0</cbc:Percent> <!-- Rules: ALIGNED-IBRP-048, IBR-046-OM -->
+				<cbc:TaxExemptionReasonCode>VATZR-OM-02</cbc:TaxExemptionReasonCode> <!-- Rules: CL-10-OM, IBR-069-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="USD">120.00</cbc:TaxableAmount> <!-- Rules: ALIGNED-IBRP-045, ALIGNED-IBRP-E-08-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-046, ALIGNED-IBRP-E-01-OM, ALIGNED-IBRP-E-09-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>E</cbc:ID> <!-- Rules: ALIGNED-IBRP-047, ALIGNED-IBRP-048, ALIGNED-IBRP-E-01-OM, CL-04-OM -->
+				<cbc:TaxExemptionReasonCode>VATEX-OM-01</cbc:TaxExemptionReasonCode> <!-- Rules: CL-05-OM, IBR-069-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<!-- VAT breakdown in the VAT accounting currency (OMR), one per category, rate 0.3845 -->
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="OMR">46.61</cbc:TaxAmount> <!-- Rules: IBR-065-OM, IBR-066-OM, IBR-136-OM, ibr-053, ibr-084, ibr-124, ibr-cl-03, ibr-co-14 -->
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="OMR">932.22</cbc:TaxableAmount> <!-- Rules: IBR-DEC-03-OM, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="OMR">46.61</cbc:TaxAmount> <!-- Rules: IBR-066-OM, IBR-136-OM, IBR-DEC-03-OM, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: CL-04-OM, IBR-066-OM -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: IBR-046-OM, IBR-053-OM, IBR-066-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="OMR">155.72</cbc:TaxableAmount> <!-- Rules: IBR-DEC-03-OM, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="OMR">0.00</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-Z-09-OM, IBR-136-OM, IBR-DEC-03-OM, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>Z</cbc:ID> <!-- Rules: CL-04-OM -->
+				<cbc:Percent>0</cbc:Percent> <!-- Rules: IBR-046-OM, IBR-097-OM -->
+				<cbc:TaxExemptionReasonCode>VATZR-OM-02</cbc:TaxExemptionReasonCode> <!-- Rules: CL-10-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="OMR">46.14</cbc:TaxableAmount> <!-- Rules: IBR-DEC-03-OM, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="OMR">0.00</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-E-09-OM, IBR-136-OM, IBR-DEC-03-OM, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>E</cbc:ID> <!-- Rules: CL-04-OM -->
+				<cbc:TaxExemptionReasonCode>VATEX-OM-01</cbc:TaxExemptionReasonCode> <!-- Rules: CL-05-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<cac:LegalMonetaryTotal>
+		<cbc:LineExtensionAmount currencyID="USD">3044.50</cbc:LineExtensionAmount> <!-- Rules: IBR-137-OM, ibr-012, ibr-126, ibr-cl-03, ibr-co-10, ibr-co-13 -->
+		<cbc:TaxExclusiveAmount currencyID="USD">2949.50</cbc:TaxExclusiveAmount> <!-- Rules: IBR-137-OM, ibr-013, ibr-123, ibr-126, ibr-cl-03, ibr-co-13, ibr-co-15 -->
+		<cbc:TaxInclusiveAmount currencyID="USD">3070.73</cbc:TaxInclusiveAmount> <!-- Rules: IBR-137-OM, ibr-014, ibr-125, ibr-126, ibr-cl-03, ibr-co-15, ibr-co-16 -->
+		<cbc:AllowanceTotalAmount currencyID="USD">95.00</cbc:AllowanceTotalAmount> <!-- Rules: IBR-137-OM, ibr-121, ibr-126, ibr-cl-03, ibr-co-11, ibr-co-13 -->
+		<cbc:PayableAmount currencyID="USD">3070.73</cbc:PayableAmount> <!-- Rules: IBR-137-OM, ibr-015, ibr-091, ibr-126, ibr-cl-03, ibr-co-16 -->
+	</cac:LegalMonetaryTotal>
+	<!-- Line 1: goods, standard rate. VAT 2474.50 x 5 % = 123.725, rounded to 123.73 -->
+	<cac:InvoiceLine>
+		<cbc:ID>1</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">2</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="USD">2474.50</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Submersible centrifugal pump 7.5 kW</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:AdditionalItemIdentification>
+				<cbc:ID schemeName="CC">465901</cbc:ID> <!-- Rules: CL-08-OM-ISIC, IBR-081-OM -->
+			</cac:AdditionalItemIdentification>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="GS">G</cbc:ID> <!-- Rules: CL-07-OM, IBR-078-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="HS">841370000001</cbc:ItemClassificationCode> <!-- Rules: CL-08-OM-HS, IBR-056-OM, IBR-079-OM, IBR-080-OM, IBR-174-OM, ibr-065, ibr-cl-13 -->
+			</cac:CommodityClassification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="USD">1237.25</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="USD">2598.23</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="USD">123.73</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<!-- Line 2: goods, zero-rated medical equipment (VATZR-OM-02) -->
+	<cac:InvoiceLine>
+		<cbc:ID>2</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">10</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="USD">450.00</cbc:LineExtensionAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Digital blood pressure monitor, upper arm</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:AdditionalItemIdentification>
+				<cbc:ID schemeName="CC">464904</cbc:ID> <!-- Rules: CL-08-OM-ISIC, IBR-081-OM -->
+			</cac:AdditionalItemIdentification>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="GS">G</cbc:ID> <!-- Rules: CL-07-OM, IBR-078-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="HS">901819100001</cbc:ItemClassificationCode> <!-- Rules: CL-08-OM-HS, IBR-056-OM, IBR-079-OM, IBR-080-OM, IBR-174-OM, ibr-065, ibr-cl-13 -->
+			</cac:CommodityClassification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>Z</cbc:ID> <!-- Rules: ALIGNED-IBRP-Z-08-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>0</cbc:Percent> <!-- Rules: ALIGNED-IBRP-Z-05-OM, IBR-046-OM, IBR-168-OM -->
+				<cbc:TaxExemptionReasonCode>VATZR-OM-02</cbc:TaxExemptionReasonCode> <!-- Rules: CL-10-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="USD">45.00</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="USD">450.00</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount> <!-- Rules: IBR-077-OM, IBR-158-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<!-- Line 3: service, exempt financial service (VATEX-OM-01) -->
+	<cac:InvoiceLine>
+		<cbc:ID>3</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="C62">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="USD">120.00</cbc:LineExtensionAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Deferred payment finance charge, 30 days</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:AdditionalItemIdentification>
+				<cbc:ID schemeName="CC">649202</cbc:ID> <!-- Rules: CL-08-OM-ISIC, IBR-081-OM -->
+			</cac:AdditionalItemIdentification>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="GS">S</cbc:ID> <!-- Rules: CL-07-OM, IBR-078-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="MP">84000000</cbc:ID> <!-- Rules: CL-12-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>E</cbc:ID> <!-- Rules: ALIGNED-IBRP-E-08-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:TaxExemptionReasonCode>VATEX-OM-01</cbc:TaxExemptionReasonCode> <!-- Rules: CL-05-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="USD">120.00</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="USD">120.00</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount> <!-- Rules: IBR-039-OM, IBR-158-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+</Invoice>

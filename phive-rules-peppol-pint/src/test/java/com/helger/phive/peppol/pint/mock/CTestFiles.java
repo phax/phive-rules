@@ -198,6 +198,10 @@ public final class CTestFiles
                                                              PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_CREDIT_NOTE_1_0_1,
                                                              PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_SB_INVOICE_1_0_1,
                                                              PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_SB_CREDIT_NOTE_1_0_1,
+                                                             PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_INVOICE_1_0_2,
+                                                             PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_CREDIT_NOTE_1_0_2,
+                                                             PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_SB_INVOICE_1_0_2,
+                                                             PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_SB_CREDIT_NOTE_1_0_2,
 
                                                              /* PINT Singapore */
                                                              PeppolValidationPintSG.VID_OPENPEPPOL_SG_PINT_UBL_INVOICE_1_1_0,
@@ -1202,6 +1206,88 @@ public final class CTestFiles
                       // "SB-CN-02-strict-no-ibt114-element.xml" — samples contain cbc:TaxPointDate
                       // which is not a valid UBL 2.1 CreditNote element
                       "Self-BillingCN.xml");
+    }
+
+    // 1.0.2
+    if (aVESID.equals (PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_INVOICE_1_0_2))
+    {
+      return _getAll ("pint-om/1.0.2/billing/inv/",
+                      "CommercialInvoice.xml",
+                      "ContinuousSupplies-2.xml",
+                      "ContinuousSupply.xml",
+                      "DebitNote.xml",
+                      "DeemedSupply-2.xml",
+                      "DeemedSupply.xml",
+                      "E-Commerce-Apparel.xml",
+                      "E-Commerce-DigitalSubscription.xml",
+                      "E-Commerce.xml",
+                      "Export-ReExportGoods.xml",
+                      "Export-Services.xml",
+                      "Export.xml",
+                      "Exports-2.xml",
+                      "ForeignCurrency-MixedCategories.xml",
+                      "ForeignCurrency-ProfitMargin.xml",
+                      "ForeignCurrency-StandardRated.xml",
+                      "FullInvoice-Mixed-Categories.xml",
+                      "FullInvoice.xml",
+                      "FullInvoiceCategory-E.xml",
+                      "MarginScheme.xml",
+                      "P1-no-gap-exact-calculation.xml",
+                      "P2-multi-line-baisa-gap.xml",
+                      "P3-multi-line-accumulated-gap.xml",
+                      "P4-strict-no-ibt114-element.xml",
+                      "Prepayment-Final-Net.xml",
+                      "Prepayment-Hotel.xml",
+                      "Prepayment.xml",
+                      "ProfitMargin.xml",
+                      "Simplified-B2C-BaisaGap.xml",
+                      "SimplifiedTaxInvoice.xml",
+                      "SpecialZone-SEZAD.xml",
+                      "SpecialZone-SHRFZ.xml",
+                      "SpecialZone.xml",
+                      "Summary-Construction.xml",
+                      "Summary-Utilities.xml",
+                      "Summary.xml",
+                      "ThirdParty-Marketplace.xml",
+                      "ThirdParty-Recovery.xml",
+                      "ThirdParty.xml",
+                      "VATIN-LastCharacterX-ThirdParty.xml",
+                      "VATIN-LastCharacterX.xml");
+    }
+    if (aVESID.equals (PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_CREDIT_NOTE_1_0_2))
+    {
+      return _getAll ("pint-om/1.0.2/billing/cn/",
+                      "ForeignCurrency-StandardRatedCN.xml",
+                      "StandardCN.xml",
+                      "VATIN-LastCharacterX-CN.xml");
+    }
+    if (aVESID.equals (PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_SB_INVOICE_1_0_2))
+    {
+      return _getAll ("pint-om/1.0.2/selfbilling/inv/",
+                      "ForeignCurrency-StandardRatedSelfBilling.xml",
+                      "GoodsImport-PharmaMixed.xml",
+                      "GoodsImport-Vehicle.xml",
+                      "GoodsImport.xml",
+                      "ImportRCM-Royalties.xml",
+                      "ImportRCM-Software.xml",
+                      "ImportRCM.xml",
+                      "ProfitMarginSelfInvoice-Antiques.xml",
+                      "ProfitMarginSelfInvoice.xml",
+                      "SB-INV-01-no-gap-exact-calculation.xml",
+                      "SB-INV-02-multi-line-baisa-gap.xml",
+                      "Self-Billing.xml",
+                      "SelfBilledInvoice.xml",
+                      "SelfBilledInvoiceCategory-E.xml",
+                      "VATIN-LastCharacterX-SelfBilling.xml");
+    }
+    if (aVESID.equals (PeppolValidationPintOM.VID_OPENPEPPOL_OM_PINT_SB_CREDIT_NOTE_1_0_2))
+    {
+      return _getAll ("pint-om/1.0.2/selfbilling/cn/",
+                      "ForeignCurrency-StandardRatedSelfBillingCN.xml",
+                      "SB-CN-01-multi-line-baisa-gap.xml",
+                      "SB-CN-02-strict-no-ibt114-element.xml",
+                      "Self-BillingCN.xml",
+                      "VATIN-LastCharacterX-SelfBillingCN.xml");
     }
 
     /* Peppol Singapore */

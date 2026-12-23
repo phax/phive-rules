@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ============================================================
+    PINT-OM Sample : DeemedSupply-2.xml
+    Scenario       : Deemed Supply - simplified invoice with a rebate
+    Bitmap         : 01000001000000000000
+    Decoded        : Simplified, DeemedSupply
+    Doc type code  : 380  (Tax invoice)
+    Currency       : OMR
+    Description    :
+      A simplified invoice for a deemed supply of an industrial water
+      pump at 5 %, with a 5 % document level rebate.
+    Key rules      :
+      IBR-043-OM, IBR-033-OM, IBR-047-OM, ALIGNED-IBRP-S-01-OM,
+      ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM
+    ============================================================
+-->
+<!--
+
+            Copyright (C) 2020-2023 OpenPEPPOL AISBL
+
+            Licensed under the Apache License, Version 2.0 (the "License");
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+                    http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an "AS IS" BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+
+-->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+	xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+	xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2 http://docs.oasis-open.org/ubl/os-UBL-2.1/xsd/maindoc/UBL-Invoice-2.1.xsd">
+	<cbc:CustomizationID>urn:peppol:pint:billing-1@om-1</cbc:CustomizationID> <!-- Rules: ALIGNED-IBRP-001-OM, ibr-001 -->
+	<cbc:ProfileID>urn:peppol:bis:billing</cbc:ProfileID> <!-- Rules: ALIGNED-IBRP-002-OM, ibr-076 -->
+	<cbc:ID>OM-001DS-Test</cbc:ID> <!-- Rules: ibr-002 -->
+	<cbc:UUID>2b08680e-b882-5b75-857d-ca619d317e19</cbc:UUID> <!-- Rules: IBR-002-OM -->
+	<cbc:IssueDate>2025-02-07</cbc:IssueDate> <!-- Rules: IBR-171-OM, ibr-003, ibr-073 -->
+	<cbc:IssueTime>07:54:00</cbc:IssueTime> <!-- Rules: ALIGNED-IBRP-016-OM -->
+	<cbc:InvoiceTypeCode name="01000001000000000000">380</cbc:InvoiceTypeCode> <!-- Rules: ALIGNED-IBRP-000-OM, CL-03-OM-1, CL-03-OM-2, IBR-001-OM, IBR-043-OM, ibr-004, ibr-cl-01 -->
+	<cbc:Note>Tax invoice</cbc:Note>
+	<cbc:DocumentCurrencyCode>OMR</cbc:DocumentCurrencyCode> <!-- Rules: ALIGNED-IBRP-S-01-OM, IBR-004-OM, IBR-034-OM, IBR-066-OM, ibr-005, ibr-126, ibr-cl-04, ibr-co-15, ibr-sr-65 -->
+	<cac:AccountingSupplierParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0248">OM1246801357</cbc:EndpointID> <!-- Rules: ibr-062, ibr-081, ibr-cl-25, IBR-182-OM -->
+			<!-- Rules: ibr-008 -->
+			<cac:PostalAddress>
+				<cbc:StreetName>Way 2317, Building 192</cbc:StreetName> <!-- Rules: IBR-010-OM -->
+				<cbc:AdditionalStreetName>Way 2317, Building 192</cbc:AdditionalStreetName> <!-- Rules: IBR-010-OM -->
+				<cbc:CityName>Muscat</cbc:CityName> <!-- Rules: IBR-010-OM -->
+				<cbc:PostalZone>1111</cbc:PostalZone> <!-- Rules: IBR-010-OM -->
+				<cbc:CountrySubentity>CS</cbc:CountrySubentity>
+				<cbc:CountrySubentityCode>SHRFZ</cbc:CountrySubentityCode> <!-- Rules: CL-13-OM -->
+				<cac:AddressLine>
+					<cbc:Line>P.O. Box 192</cbc:Line> <!-- Rules: IBR-010-OM -->
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>OM</cbc:IdentificationCode> <!-- Rules: ibr-009, ibr-cl-14 -->
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>OM1234567890</cbc:CompanyID> <!-- Rules: IBR-003-OM, IBR-006-OM, ibr-sr-57 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-006-OM, IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Oman Trading Company LLC</cbc:RegistrationName> <!-- Rules: ibr-006 -->
+				<cbc:CompanyID>112345678900003</cbc:CompanyID>
+				<cbc:CompanyLegalForm>Limited Liability Company</cbc:CompanyLegalForm>
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Name>Ahmed Al-Balushi</cbc:Name>
+				<cbc:Telephone>+96824123456</cbc:Telephone> <!-- Rules: IBR-011-OM -->
+				<cbc:ElectronicMail>accounts@example.om</cbc:ElectronicMail>
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingSupplierParty>
+	<cac:AccountingCustomerParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0248">OM1012345678</cbc:EndpointID> <!-- Rules: ibr-063, ibr-080, ibr-cl-25, IBR-182-OM -->
+			<!-- Rules: ibr-010 -->
+			<cac:PostalAddress>
+				<cbc:StreetName>Way 2317, Building 192</cbc:StreetName>
+				<cbc:AdditionalStreetName>Way 2317, Building 192</cbc:AdditionalStreetName>
+				<cbc:CityName>Muscat</cbc:CityName>
+				<cbc:PostalZone>2222</cbc:PostalZone>
+				<cbc:CountrySubentity>CS</cbc:CountrySubentity>
+				<cbc:CountrySubentityCode>SHRFZ</cbc:CountrySubentityCode> <!-- Rules: CL-13-OM -->
+				<cac:AddressLine>
+					<cbc:Line>P.O. Box 192</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>OM</cbc:IdentificationCode> <!-- Rules: ibr-011, ibr-cl-14 -->
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>OM1100890123</cbc:CompanyID> <!-- Rules: IBR-003-OM, ibr-sr-57 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Gulf Construction LLC</cbc:RegistrationName> <!-- Rules: ibr-007 -->
+				<cbc:CompanyID>112345679000001</cbc:CompanyID>
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Name>Ahmed Al-Balushi</cbc:Name>
+				<cbc:Telephone>+96824123456</cbc:Telephone>
+				<cbc:ElectronicMail>ahmed.balushi@example.om</cbc:ElectronicMail>
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingCustomerParty>
+	<cac:PaymentMeans>
+		<cbc:PaymentMeansCode name="Instrument Not Defined">1</cbc:PaymentMeansCode> <!-- Rules: ibr-cl-16 -->
+	</cac:PaymentMeans>
+	<cac:AllowanceCharge>
+		<cbc:ChargeIndicator>false</cbc:ChargeIndicator> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, ibr-082, ibr-cl-20, ibr-co-11, ibr-co-12 -->
+		<cbc:AllowanceChargeReasonCode>100</cbc:AllowanceChargeReasonCode> <!-- Rules: ibr-cl-19 -->
+		<cbc:AllowanceChargeReason>Special Rebate</cbc:AllowanceChargeReason>
+		<cbc:MultiplierFactorNumeric>5</cbc:MultiplierFactorNumeric> <!-- Rules: ALIGNED-IBRP-057, IBR-033-OM -->
+		<cbc:Amount currencyID="OMR">14</cbc:Amount> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-033-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-031, ibr-126, ibr-cl-03, ibr-co-11 -->
+		<cbc:BaseAmount currencyID="OMR">280</cbc:BaseAmount> <!-- Rules: ALIGNED-IBRP-057, IBR-033-OM, IBR-041-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+		<cac:TaxCategory>
+			<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-178-OM -->
+			<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-047-OM -->
+			<cac:TaxScheme>
+				<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+			</cac:TaxScheme>
+		</cac:TaxCategory>
+	</cac:AllowanceCharge>
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="OMR">13.3</cbc:TaxAmount> <!-- Rules: ibr-124, ibr-cl-03, ibr-co-14, ibr-co-15, ibr-sr-65 -->
+		<cbc:TaxIncludedIndicator>false</cbc:TaxIncludedIndicator>
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="OMR">266</cbc:TaxableAmount> <!-- Rules: ALIGNED-IBRP-045, ALIGNED-IBRP-S-08-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="OMR">13.3</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-046, ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-09-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-047, ALIGNED-IBRP-S-01-OM, CL-04-OM -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-048, ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<cac:LegalMonetaryTotal>
+		<cbc:LineExtensionAmount currencyID="OMR">280</cbc:LineExtensionAmount> <!-- Rules: IBR-137-OM, ibr-012, ibr-126, ibr-cl-03, ibr-co-10, ibr-co-13 -->
+		<cbc:TaxExclusiveAmount currencyID="OMR">266</cbc:TaxExclusiveAmount> <!-- Rules: IBR-137-OM, ibr-013, ibr-123, ibr-126, ibr-cl-03, ibr-co-13, ibr-co-15 -->
+		<cbc:TaxInclusiveAmount currencyID="OMR">279.3</cbc:TaxInclusiveAmount> <!-- Rules: IBR-137-OM, ibr-014, ibr-125, ibr-126, ibr-cl-03, ibr-co-15, ibr-co-16 -->
+		<cbc:AllowanceTotalAmount currencyID="OMR">14</cbc:AllowanceTotalAmount> <!-- Rules: IBR-137-OM, ibr-121, ibr-126, ibr-cl-03, ibr-co-11, ibr-co-13 -->
+		<cbc:PayableAmount currencyID="OMR">279.3</cbc:PayableAmount> <!-- Rules: IBR-137-OM, ibr-015, ibr-091, ibr-126, ibr-cl-03, ibr-co-16 -->
+	</cac:LegalMonetaryTotal>
+	<!-- Rules: ibr-016 -->
+	<cac:InvoiceLine>
+		<cbc:ID>1</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">2</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-088, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">280</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Description>Centrifugal water pump, 15 kW motor, ISO 9001 certified, including spare seal kit.</cbc:Description>
+			<cbc:Name>Industrial water pump (15 kW)</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:AdditionalItemIdentification>
+				<cbc:ID schemeName="CC">000000</cbc:ID> <!-- Rules: CL-08-OM-ISIC -->
+			</cac:AdditionalItemIdentification>
+			<cac:ItemSpecificationDocumentReference>
+				<cbc:ID schemeName="GS">G</cbc:ID> <!-- Rules: CL-07-OM -->
+			</cac:ItemSpecificationDocumentReference>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="HS" listVersionID="1.X">841370009999</cbc:ItemClassificationCode> <!-- Rules: CL-08-OM-HS, IBR-056-OM, IBR-080-OM, ibr-065, ibr-cl-13 -->
+			</cac:CommodityClassification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">140</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-157-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+			<cbc:BaseQuantity unitCode="H87">1</cbc:BaseQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-087, ibr-088, ibr-cl-23 -->
+			<cac:AllowanceCharge>
+				<cbc:ChargeIndicator>false</cbc:ChargeIndicator> <!-- Rules: ibr-082, ibr-083 -->
+				<cbc:Amount currencyID="OMR">10</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-157-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+				<cbc:BaseAmount currencyID="OMR">150</cbc:BaseAmount> <!-- Rules: IBR-137-OM, IBR-157-OM, IBR-DEC-03-OM, ibr-028, ibr-126, ibr-cl-03 -->
+			</cac:AllowanceCharge>
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">294</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">14</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+</Invoice>

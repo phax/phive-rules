@@ -61,6 +61,7 @@ public final class CTestFiles
 
                                                              PeppolValidationTaxData.VID_OPENPEPPOL_TDD_OM_1_0_0,
                                                              PeppolValidationTaxData.VID_OPENPEPPOL_TDD_OM_1_0_1,
+                                                             PeppolValidationTaxData.VID_OPENPEPPOL_TDD_OM_1_0_2,
 
                                                              PeppolValidationTaxData.VID_OPENPEPPOL_TDD_SK_1_0_0,
                                                              PeppolValidationTaxData.VID_OPENPEPPOL_TDD_SK_1_1_0,
@@ -178,6 +179,22 @@ public final class CTestFiles
                       "import-goods-tdd.xml",
                       "import-service-rcm-tdd.xml",
                       "profit-margin-self-invoice-tdd.xml",
+                      "simple.xml",
+                      "standard-invoice-tdd.xml",
+                      "tax-currency.xml");
+    }
+
+    // OM TDD 1.0.2
+    if (aVESID.equals (PeppolValidationTaxData.VID_OPENPEPPOL_TDD_OM_1_0_2))
+    {
+      return _getAll ("tdd/om/1.0.2/",
+                      "commercial-invoice-tdd.xml",
+                      "credit-note-tdd.xml",
+                      "import-goods-tdd.xml",
+                      "import-service-rcm-tdd.xml",
+                      "profit-margin-invoice-tdd.xml",
+                      "profit-margin-self-invoice-tdd.xml",
+                      "self-billed-invoice-tdd.xml",
                       "simple.xml",
                       "standard-invoice-tdd.xml",
                       "tax-currency.xml");

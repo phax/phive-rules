@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tax Data Document reporting a credit note (Credit note type code 381).
+  Source document: PINT OM Billing credit note OM001-CN-TEST, Invoice transaction type (btom-001) = 10000000000000000000.
+  The seller reports the issued credit note (Reporter role 01). Its service provider (C2) is the Reporter's representative.
+  The source document is embedded in full, without attachments. The reported values are copied from it.
+-->
+<pxs:TaxData xmlns:pxs="urn:peppol:schema:om-taxdata:1.0"
+  xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+  xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+  xmlns:cec="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+  <cbc:CustomizationID>urn:peppol:taxdata:om-1</cbc:CustomizationID> <!-- Rules: ibr-tdd-01 -->
+  <cbc:ProfileID>urn:peppol:taxreporting</cbc:ProfileID> <!-- Rules: ibr-tdd-02 -->
+  <cbc:UUID>45cd70bf-82ea-4355-ab14-4307f95f9278</cbc:UUID> <!-- Rules: ibr-tdd-58, ibr-tdd-89 -->
+  <cbc:IssueDate>2025-02-07</cbc:IssueDate> <!-- Rules: ibr-tdd-04 -->
+  <cbc:IssueTime>16:55:00+04:00</cbc:IssueTime> <!-- Rules: ibr-tdd-05 -->
+  <pxs:DocumentTypeCode>S</pxs:DocumentTypeCode> <!-- Rules: ibr-tdd-06 -->
+  <pxs:DocumentScope>D</pxs:DocumentScope> <!-- Rules: ibr-tdd-07 -->
+  <pxs:ReporterRole>01</pxs:ReporterRole> <!-- Rules: ibr-tdd-08 -->
+  <pxs:ReportingParty>
+    <cbc:EndpointID schemeID="0248">OM1987654321</cbc:EndpointID> <!-- Rules: ibr-tdd-11, ibr-tdd-12, ibr-tdd-13, ibr-tdd-99 -->
+  </pxs:ReportingParty>
+  <pxs:ReceivingParty>
+    <cbc:EndpointID schemeID="0242">000773</cbc:EndpointID> <!-- Rules: ibr-tdd-15, ibr-tdd-16, ibr-tdd-17 -->
+  </pxs:ReceivingParty>
+  <pxs:ReportersRepresentative>
+    <!-- Rules: ibr-tdd-19 -->
+    <cac:PartyIdentification>
+      <cbc:ID schemeID="0242">000000</cbc:ID> <!-- Rules: ibr-tdd-20, ibr-tdd-21 -->
+    </cac:PartyIdentification>
+  </pxs:ReportersRepresentative>
+  <!-- Rules: ibr-tdd-09 -->
+  <pxs:ReportedTransaction>
+    <cbc:IssueDate>2025-02-07</cbc:IssueDate> <!-- Rules: ibr-tdd-59 -->
+    <cbc:IssueTime>16:25:00+04:00</cbc:IssueTime> <!-- Rules: ibr-tdd-60 -->
+    <!-- Rules: ibr-tdd-22 -->
+    <pxs:ReportedDocument>
+      <cbc:CustomizationID>urn:peppol:pint:billing-1@om-1</cbc:CustomizationID> <!-- Rules: ibr-tdd-24, ibr-tdd-73 -->
+      <cbc:ProfileID>urn:peppol:bis:billing</cbc:ProfileID> <!-- Rules: ibr-tdd-25, ibr-tdd-72 -->
+      <cbc:ID>OM001-CN-TEST</cbc:ID> <!-- Rules: ibr-tdd-26, ibr-tdd-67 -->
+      <cbc:UUID>3ddcbcee-8a97-540c-8012-cf7eee464080</cbc:UUID> <!-- Rules: ibr-tdd-27, ibr-tdd-68 -->
+      <cbc:IssueDate>2025-02-07</cbc:IssueDate> <!-- Rules: ibr-tdd-28, ibr-tdd-69 -->
+      <cbc:IssueTime>15:55:00</cbc:IssueTime> <!-- Rules: ibr-tdd-70 -->
+      <pxs:DocumentTypeCode>381</pxs:DocumentTypeCode> <!-- Rules: ibr-tdd-29, ibr-tdd-71, ibr-tdd-91 -->
+      <cbc:DocumentCurrencyCode>OMR</cbc:DocumentCurrencyCode> <!-- Rules: ibr-tdd-30, ibr-tdd-30-1, ibr-tdd-35, ibr-tdd-38, ibr-tdd-53, ibr-tdd-74 -->
+      <!-- Rules: ibr-tdd-32 -->
+      <cac:AccountingSupplierParty>
+        <!-- Rules: ibr-tdd-40 -->
+        <cac:Party>
+          <cac:PartyTaxScheme>
+            <cbc:CompanyID>OM1234567890</cbc:CompanyID> <!-- Rules: ibr-tdd-42, ibr-tdd-44, ibr-tdd-81 -->
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID> <!-- Rules: ibr-tdd-42, ibr-tdd-45, ibr-tdd-82 -->
+            </cac:TaxScheme>
+          </cac:PartyTaxScheme>
+          <!-- Rules: ibr-tdd-65 -->
+          <cac:PartyLegalEntity>
+            <cbc:RegistrationName>Salalah Logistics LLC</cbc:RegistrationName> <!-- Rules: ibr-tdd-62, ibr-tdd-83 -->
+          </cac:PartyLegalEntity>
+        </cac:Party>
+      </cac:AccountingSupplierParty>
+      <!-- Rules: ibr-tdd-33 -->
+      <cac:AccountingCustomerParty>
+        <!-- Rules: ibr-tdd-47 -->
+        <cac:Party>
+          <!-- Rules: ibr-tdd-95 -->
+          <cac:PartyTaxScheme>
+            <cbc:CompanyID>OM1100567890</cbc:CompanyID> <!-- Rules: ibr-tdd-50, ibr-tdd-86 -->
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID> <!-- Rules: ibr-tdd-87, ibr-tdd-97 -->
+            </cac:TaxScheme>
+          </cac:PartyTaxScheme>
+          <!-- Rules: ibr-tdd-66 -->
+          <cac:PartyLegalEntity>
+            <cbc:RegistrationName>Al Rawdah Holdings SAOC</cbc:RegistrationName> <!-- Rules: ibr-tdd-64, ibr-tdd-88 -->
+          </cac:PartyLegalEntity>
+        </cac:Party>
+      </cac:AccountingCustomerParty>
+      <!-- Rules: ibr-tdd-34 -->
+      <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="OMR">532.16</cbc:TaxAmount> <!-- Rules: ibr-tdd-35, ibr-tdd-77 -->
+      </cac:TaxTotal>
+      <!-- Rules: ibr-tdd-37 -->
+      <pxs:MonetaryTotal>
+        <cbc:TaxExclusiveAmount currencyID="OMR">10643.29</cbc:TaxExclusiveAmount> <!-- Rules: ibr-tdd-38, ibr-tdd-52, ibr-tdd-53, ibr-tdd-76 -->
+      </pxs:MonetaryTotal>
+    </pxs:ReportedDocument>
+    <!-- Rules: ibr-tdd-23 -->
+    <pxs:SourceDocument>
+      <cec:ExtensionContent>
+        <!-- Rules: ibr-tdd-57 -->
+        <CreditNote xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2">
+          <cbc:CustomizationID>urn:peppol:pint:billing-1@om-1</cbc:CustomizationID> <!-- Rules: ibr-tdd-73 -->
+          <cbc:ProfileID>urn:peppol:bis:billing</cbc:ProfileID> <!-- Rules: ibr-tdd-72 -->
+          <cbc:ID>OM001-CN-TEST</cbc:ID> <!-- Rules: ibr-tdd-67 -->
+          <cbc:UUID>3ddcbcee-8a97-540c-8012-cf7eee464080</cbc:UUID> <!-- Rules: ibr-tdd-68 -->
+          <cbc:IssueDate>2025-02-07</cbc:IssueDate> <!-- Rules: ibr-tdd-69 -->
+          <cbc:IssueTime>15:55:00</cbc:IssueTime> <!-- Rules: ibr-tdd-70 -->
+          <cbc:CreditNoteTypeCode name="10000000000000000000">381</cbc:CreditNoteTypeCode> <!-- Rules: ibr-tdd-71 -->
+          <cbc:Note>Tax Credit invoice</cbc:Note>
+          <cbc:DocumentCurrencyCode>OMR</cbc:DocumentCurrencyCode> <!-- Rules: ibr-tdd-74 -->
+          <cbc:AccountingCost>Regular sales</cbc:AccountingCost>
+          <cbc:BuyerReference>PO-OM-220</cbc:BuyerReference>
+          <cac:InvoicePeriod>
+            <cbc:StartDate>2025-01-31</cbc:StartDate>
+            <cbc:EndDate>2025-02-07</cbc:EndDate>
+          </cac:InvoicePeriod>
+          <cac:OrderReference>
+            <cbc:ID>PO-OM-220</cbc:ID>
+            <cbc:SalesOrderID>Salesorder-2122</cbc:SalesOrderID>
+          </cac:OrderReference>
+          <cac:BillingReference>
+            <cac:InvoiceDocumentReference>
+              <cbc:ID>Sample-02</cbc:ID>
+              <cbc:UUID>97dce5ad-63eb-56db-a4e9-4c49ba06916c</cbc:UUID>
+              <cbc:IssueDate>2025-02-07</cbc:IssueDate>
+              <cbc:DocumentStatusCode>CAN</cbc:DocumentStatusCode>
+            </cac:InvoiceDocumentReference>
+          </cac:BillingReference>
+          <cac:DespatchDocumentReference>
+            <cbc:ID>Memo-1000</cbc:ID>
+          </cac:DespatchDocumentReference>
+          <cac:AdditionalDocumentReference>
+            <cbc:ID>PO-OM-220</cbc:ID>
+          </cac:AdditionalDocumentReference>
+          <cac:OriginatorDocumentReference>
+            <cbc:ID>PO-OM-220</cbc:ID>
+          </cac:OriginatorDocumentReference>
+          <cac:AccountingSupplierParty>
+            <cac:Party>
+              <cbc:EndpointID schemeID="0248">OM1987654321</cbc:EndpointID>
+              <cac:PartyName>
+                <cbc:Name>Salalah Logistics LLC</cbc:Name>
+              </cac:PartyName>
+              <cac:PostalAddress>
+                <cbc:StreetName>Al Khuwair Plaza, Office 12</cbc:StreetName>
+                <cbc:AdditionalStreetName>Al Khuwair Plaza, Office 12</cbc:AdditionalStreetName>
+                <cbc:CityName>Sohar</cbc:CityName>
+                <cbc:PostalZone>1111</cbc:PostalZone>
+                <cbc:CountrySubentity>MO</cbc:CountrySubentity>
+                <cac:AddressLine>
+                  <cbc:Line>P.O. Box 1500</cbc:Line>
+                </cac:AddressLine>
+                <cac:Country>
+                  <cbc:IdentificationCode>OM</cbc:IdentificationCode>
+                </cac:Country>
+              </cac:PostalAddress>
+              <cac:PartyTaxScheme>
+                <cbc:CompanyID>OM1234567890</cbc:CompanyID> <!-- Rules: ibr-tdd-81 -->
+                <cac:TaxScheme>
+                  <cbc:ID>VAT</cbc:ID> <!-- Rules: ibr-tdd-82 -->
+                </cac:TaxScheme>
+              </cac:PartyTaxScheme>
+              <cac:PartyLegalEntity>
+                <cbc:RegistrationName>Salalah Logistics LLC</cbc:RegistrationName> <!-- Rules: ibr-tdd-83 -->
+                <cbc:CompanyID>112345678900003</cbc:CompanyID>
+                <cbc:CompanyLegalForm>Sole Proprietorship</cbc:CompanyLegalForm>
+              </cac:PartyLegalEntity>
+              <cac:Contact>
+                <cbc:Name>Mohammed Al-Harthy</cbc:Name>
+                <cbc:Telephone>+96826112233</cbc:Telephone>
+                <cbc:ElectronicMail>accounts@example.om</cbc:ElectronicMail>
+              </cac:Contact>
+            </cac:Party>
+          </cac:AccountingSupplierParty>
+          <cac:AccountingCustomerParty>
+            <cac:Party>
+              <cbc:EndpointID schemeID="0248">OM1345678901</cbc:EndpointID>
+              <cac:PartyName>
+                <cbc:Name>Al Rawdah Holdings</cbc:Name>
+              </cac:PartyName>
+              <cac:PostalAddress>
+                <cbc:StreetName>Al Khuwair Plaza, Office 12</cbc:StreetName>
+                <cbc:AdditionalStreetName>Al Khuwair Plaza, Office 12</cbc:AdditionalStreetName>
+                <cbc:CityName>Sohar</cbc:CityName>
+                <cbc:PostalZone>2222</cbc:PostalZone>
+                <cbc:CountrySubentity>MO</cbc:CountrySubentity>
+                <cac:AddressLine>
+                  <cbc:Line>P.O. Box 1500</cbc:Line>
+                </cac:AddressLine>
+                <cac:Country>
+                  <cbc:IdentificationCode>OM</cbc:IdentificationCode>
+                </cac:Country>
+              </cac:PostalAddress>
+              <cac:PartyTaxScheme>
+                <cbc:CompanyID>OM1100567890</cbc:CompanyID> <!-- Rules: ibr-tdd-86 -->
+                <cac:TaxScheme>
+                  <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+              </cac:PartyTaxScheme>
+              <cac:PartyLegalEntity>
+                <cbc:RegistrationName>Al Rawdah Holdings SAOC</cbc:RegistrationName> <!-- Rules: ibr-tdd-88 -->
+                <cbc:CompanyID>112345679000001</cbc:CompanyID>
+              </cac:PartyLegalEntity>
+              <cac:Contact>
+                <cbc:Name>Mohammed Al-Harthy</cbc:Name>
+                <cbc:Telephone>+96826112233</cbc:Telephone>
+                <cbc:ElectronicMail>accounts@example.om</cbc:ElectronicMail>
+              </cac:Contact>
+            </cac:Party>
+          </cac:AccountingCustomerParty>
+          <cac:PayeeParty>
+            <cac:PartyName>
+              <cbc:Name>Payee Party Name</cbc:Name>
+            </cac:PartyName>
+            <cac:PartyLegalEntity>
+              <cbc:CompanyID>1122334455</cbc:CompanyID>
+            </cac:PartyLegalEntity>
+          </cac:PayeeParty>
+          <cac:PaymentTerms>
+            <cbc:Note>Will be adjusted against next invoice</cbc:Note>
+          </cac:PaymentTerms>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:AllowanceChargeReasonCode>100</cbc:AllowanceChargeReasonCode>
+            <cbc:AllowanceChargeReason>Special Rebate</cbc:AllowanceChargeReason>
+            <cbc:MultiplierFactorNumeric>2.5</cbc:MultiplierFactorNumeric>
+            <cbc:Amount currencyID="OMR">262.15</cbc:Amount>
+            <cbc:BaseAmount currencyID="OMR">10486</cbc:BaseAmount>
+            <cac:TaxCategory>
+              <cbc:ID>S</cbc:ID>
+              <cbc:Percent>5</cbc:Percent>
+              <cac:TaxScheme>
+                <cbc:ID>VAT</cbc:ID>
+              </cac:TaxScheme>
+            </cac:TaxCategory>
+          </cac:AllowanceCharge>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+            <cbc:AllowanceChargeReasonCode>AAT</cbc:AllowanceChargeReasonCode>
+            <cbc:AllowanceChargeReason>Rush Delivery</cbc:AllowanceChargeReason>
+            <cbc:MultiplierFactorNumeric>4</cbc:MultiplierFactorNumeric>
+            <cbc:Amount currencyID="OMR">419.44</cbc:Amount>
+            <cbc:BaseAmount currencyID="OMR">10486</cbc:BaseAmount>
+            <cac:TaxCategory>
+              <cbc:ID>S</cbc:ID>
+              <cbc:Percent>5</cbc:Percent>
+              <cac:TaxScheme>
+                <cbc:ID>VAT</cbc:ID>
+              </cac:TaxScheme>
+            </cac:TaxCategory>
+          </cac:AllowanceCharge>
+          <cac:TaxTotal>
+            <cbc:TaxAmount currencyID="OMR">532.16</cbc:TaxAmount> <!-- Rules: ibr-tdd-77 -->
+            <cbc:TaxIncludedIndicator>false</cbc:TaxIncludedIndicator>
+            <cac:TaxSubtotal>
+              <cbc:TaxableAmount currencyID="OMR">10643.29</cbc:TaxableAmount>
+              <cbc:TaxAmount currencyID="OMR">532.16</cbc:TaxAmount>
+              <cac:TaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>5</cbc:Percent>
+                <cac:TaxScheme>
+                  <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+              </cac:TaxCategory>
+            </cac:TaxSubtotal>
+          </cac:TaxTotal>
+          <cac:LegalMonetaryTotal>
+            <cbc:LineExtensionAmount currencyID="OMR">10486</cbc:LineExtensionAmount>
+            <cbc:TaxExclusiveAmount currencyID="OMR">10643.29</cbc:TaxExclusiveAmount> <!-- Rules: ibr-tdd-76 -->
+            <cbc:TaxInclusiveAmount currencyID="OMR">11175.45</cbc:TaxInclusiveAmount>
+            <cbc:AllowanceTotalAmount currencyID="OMR">262.15</cbc:AllowanceTotalAmount>
+            <cbc:ChargeTotalAmount currencyID="OMR">419.44</cbc:ChargeTotalAmount>
+            <cbc:PayableRoundingAmount currencyID="OMR">0.000</cbc:PayableRoundingAmount>
+            <cbc:PayableAmount currencyID="OMR">11175.45</cbc:PayableAmount>
+          </cac:LegalMonetaryTotal>
+          <cac:CreditNoteLine>
+            <cbc:ID>1</cbc:ID>
+            <cbc:Note>All items</cbc:Note>
+            <cbc:CreditedQuantity unitCode="H87">2000</cbc:CreditedQuantity>
+            <cbc:LineExtensionAmount currencyID="OMR">10486</cbc:LineExtensionAmount>
+            <cac:InvoicePeriod>
+              <cbc:StartDate>2025-01-31</cbc:StartDate>
+              <cbc:EndDate>2025-01-31</cbc:EndDate>
+            </cac:InvoicePeriod>
+            <cac:OrderLineReference>
+              <cbc:LineID>1</cbc:LineID>
+              <cac:OrderReference>
+                <cbc:ID>PO-OM-220</cbc:ID>
+              </cac:OrderReference>
+            </cac:OrderLineReference>
+            <cac:AllowanceCharge>
+              <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+              <cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+              <cbc:AllowanceChargeReason>Discount</cbc:AllowanceChargeReason>
+              <cbc:MultiplierFactorNumeric>3</cbc:MultiplierFactorNumeric>
+              <cbc:Amount currencyID="OMR">294</cbc:Amount>
+              <cbc:BaseAmount currencyID="OMR">9800</cbc:BaseAmount>
+            </cac:AllowanceCharge>
+            <cac:AllowanceCharge>
+              <cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+              <cbc:AllowanceChargeReasonCode>AAC</cbc:AllowanceChargeReasonCode>
+              <cbc:AllowanceChargeReason>Technical Modification</cbc:AllowanceChargeReason>
+              <cbc:MultiplierFactorNumeric>10</cbc:MultiplierFactorNumeric>
+              <cbc:Amount currencyID="OMR">980</cbc:Amount>
+              <cbc:BaseAmount currencyID="OMR">9800</cbc:BaseAmount>
+            </cac:AllowanceCharge>
+            <cac:Item>
+              <cbc:Description>Hot-rolled deformed steel reinforcement bar, 12 mm dia, 12 m length, grade B500B.</cbc:Description>
+              <cbc:Name>Construction steel rebar 12 mm</cbc:Name>
+              <cac:BuyersItemIdentification>
+                <cbc:ID>Buyer Item Identification</cbc:ID>
+              </cac:BuyersItemIdentification>
+              <cac:SellersItemIdentification>
+                <cbc:ID>Seller Item Identification</cbc:ID>
+              </cac:SellersItemIdentification>
+              <cac:AdditionalItemIdentification>
+                <cbc:ID schemeName="CC">000000</cbc:ID>
+              </cac:AdditionalItemIdentification>
+              <cac:ItemSpecificationDocumentReference>
+                <cbc:ID schemeName="GS">G</cbc:ID>
+              </cac:ItemSpecificationDocumentReference>
+              <cac:OriginCountry>
+                <cbc:IdentificationCode>OM</cbc:IdentificationCode>
+              </cac:OriginCountry>
+              <cac:CommodityClassification>
+                <cbc:ItemClassificationCode listID="HS">721420400000</cbc:ItemClassificationCode>
+              </cac:CommodityClassification>
+              <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>5</cbc:Percent>
+                <cac:TaxScheme>
+                  <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+              </cac:ClassifiedTaxCategory>
+              <cac:AdditionalItemProperty>
+                <cbc:Name>Additional Item Property Name</cbc:Name>
+                <cbc:Value>Additional Item Property Value</cbc:Value>
+              </cac:AdditionalItemProperty>
+            </cac:Item>
+            <cac:Price>
+              <cbc:PriceAmount currencyID="OMR">4.9</cbc:PriceAmount>
+              <cbc:BaseQuantity unitCode="H87">1</cbc:BaseQuantity>
+              <cac:AllowanceCharge>
+                <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+                <cbc:Amount currencyID="OMR">0.1</cbc:Amount>
+                <cbc:BaseAmount currencyID="OMR">5</cbc:BaseAmount>
+              </cac:AllowanceCharge>
+            </cac:Price>
+            <cac:ItemPriceExtension>
+              <cbc:Amount currencyID="OMR">11010.3</cbc:Amount>
+              <cac:TaxTotal>
+                <cbc:TaxAmount currencyID="OMR">524.3</cbc:TaxAmount>
+              </cac:TaxTotal>
+            </cac:ItemPriceExtension>
+          </cac:CreditNoteLine>
+        </CreditNote>
+      </cec:ExtensionContent>
+    </pxs:SourceDocument>
+  </pxs:ReportedTransaction>
+</pxs:TaxData>

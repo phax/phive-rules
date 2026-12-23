@@ -311,6 +311,19 @@ v5.1.5 - work in progress
     * `HR-BR-CL-2`: whitespace anywhere in the KPD code is an error - previously leading and trailing whitespace was ignored
     * `HR-BR-41`: the payment due date (`cbc:DueDate`) of an Invoice is now checked - previously the check was skipped for Invoices
   The upstream change log also names an optimisation of `HR-BR-27`, but its Schematron text is unchanged.
+* Added the Peppol PINT OM 1.0.2 rules (released 2026-12-23, based on PINT 1.1.4), VES coordinates `org.peppol.pint.om:invoice:1.0.2`, `org.peppol.pint.om:creditnote:1.0.2`, `org.peppol.pint.om:invoice-self-billing:1.0.2` and `org.peppol.pint.om:creditnote-self-billing:1.0.2`, marked as valid from 2027-02-01, the mandatory date decided by the Peppol Authority of Oman.
+  The 1.0.1 rules stay active until then.
+  Main changes compared to 1.0.1:
+    * Removed rules `IBR-038-OM` and `IBR-075-OM`
+    * New rules `IBR-178-OM` (exactly one tax category per document level allowance or charge), `IBR-181-OM` (Line item VAT amount on every invoice line) and `IBR-182-OM` (format of electronic addresses with scheme 0248)
+    * Item Type Code (BTOM-019) and Profit Margin (BTOM-025) moved to their own item specification document references
+    * All changes of PINT 1.1.4 are inherited, e.g. up to 3 decimals for document level amounts in OMR
+* Added the Peppol OM Tax Data Document 1.0.2 rules (released 2026-12-23), VES coordinate `org.peppol.taxdata:om:1.0.2`, marked as valid from 2027-02-01, the mandatory date decided by the Peppol Authority of Oman.
+  The 1.0.1 rules stay active until then.
+  Main changes compared to 1.0.1:
+    * New rules `ibr-tdd-65` to `ibr-tdd-99`, mainly checking that the reported values match the embedded source document, a UUID version 4 as Tax Data Document UUID and the format of the Reporter's electronic address with scheme 0248
+    * Currency codes `AED` and `STN` are accepted, `STD` is rejected
+    * The XML Schema is unchanged
 
 v5.1.4 - 2026-12-17
 * Requires at least ph-commons 12.9.2

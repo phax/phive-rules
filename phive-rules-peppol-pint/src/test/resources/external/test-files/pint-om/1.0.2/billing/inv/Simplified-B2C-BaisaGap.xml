@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ============================================================
+    PINT-OM Sample : Simplified-B2C-BaisaGap.xml
+    Scenario       : Simplified Invoice - retail receipt with tax-inclusive shelf prices
+    Bitmap         : 01000000000000000000
+    Decoded        : Simplified
+    Doc type code  : 380  (Tax invoice)
+    Currency       : OMR
+    Description    :
+      A mini market issues a simplified invoice to a walk-in consumer
+      (Buyer electronic address 997770000099, Seller UUID BTOM-004).
+      Shelf prices include VAT; for each line the net amount is the
+      shelf price divided by 1.05, rounded to 3 decimals, and the line
+      VAT is the net amount x 5 % rounded to the baisa. On 10 of the 12
+      lines the net amount plus VAT is 1 baisa above the shelf price.
+      The VAT category tax amount is the sum of the line VAT, 0.772,
+      5 baisa above the net total x 5 % (15.348 x 5 % = 0.767). The
+      Rounding amount (IBT-114) of -0.010 brings the amount due to the
+      sum of the shelf prices (16.110). The document is valid without
+      warnings.
+    Key rules      :
+      IBR-173-OM, IBR-168-OM, ALIGNED-IBRP-S-09-OM, IBR-071-OM,
+      IBR-158-OM, IBR-181-OM
+    ============================================================
+-->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+	xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+	xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+	<cbc:CustomizationID>urn:peppol:pint:billing-1@om-1</cbc:CustomizationID> <!-- Rules: ALIGNED-IBRP-001-OM, ibr-001 -->
+	<cbc:ProfileID>urn:peppol:bis:billing</cbc:ProfileID> <!-- Rules: ALIGNED-IBRP-002-OM, ibr-076 -->
+	<cbc:ID>OM-B2C-2026-118204</cbc:ID> <!-- Rules: ibr-002 -->
+	<cbc:UUID>3d8c2f2b-85e6-572b-8517-c712f30a4f60</cbc:UUID> <!-- Rules: IBR-002-OM -->
+	<cbc:IssueDate>2026-10-31</cbc:IssueDate> <!-- Rules: IBR-171-OM, ibr-003, ibr-073 -->
+	<cbc:IssueTime>19:42:10</cbc:IssueTime> <!-- Rules: ALIGNED-IBRP-016-OM -->
+	<cbc:InvoiceTypeCode name="01000000000000000000">380</cbc:InvoiceTypeCode> <!-- Rules: ALIGNED-IBRP-000-OM, CL-03-OM-1, CL-03-OM-2, IBR-001-OM, IBR-043-OM, IBR-078-OM, IBR-081-OM, ibr-004, ibr-cl-01 -->
+	<cbc:DocumentCurrencyCode>OMR</cbc:DocumentCurrencyCode> <!-- Rules: ALIGNED-IBRP-S-01-OM, IBR-004-OM, IBR-034-OM, IBR-066-OM, ibr-005, ibr-126, ibr-cl-04, ibr-co-15, ibr-sr-65 -->
+	<cac:AccountingSupplierParty>
+		<cbc:AdditionalAccountID>ce9b1d52-563a-5956-9167-d74e283ee911</cbc:AdditionalAccountID> <!-- Rules: IBR-173-OM -->
+		<cac:Party>
+			<cbc:EndpointID schemeID="0248">OM1100665522</cbc:EndpointID> <!-- Rules: ibr-062, ibr-081, ibr-cl-25, IBR-182-OM -->
+			<cac:PartyIdentification>
+				<cbc:ID schemeName="CR">1302214</cbc:ID> <!-- Rules: CL-06-OM -->
+			</cac:PartyIdentification>
+			<!-- Rules: ibr-008 -->
+			<cac:PostalAddress>
+				<cbc:StreetName>Way 5320, Building 18</cbc:StreetName> <!-- Rules: IBR-010-OM -->
+				<cbc:AdditionalStreetName>Al Khoud 6</cbc:AdditionalStreetName> <!-- Rules: IBR-010-OM -->
+				<cbc:CityName>Seeb</cbc:CityName> <!-- Rules: IBR-010-OM -->
+				<cbc:PostalZone>132</cbc:PostalZone> <!-- Rules: IBR-010-OM -->
+				<cac:AddressLine>
+					<cbc:Line>Shop 3</cbc:Line> <!-- Rules: IBR-010-OM -->
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>OM</cbc:IdentificationCode> <!-- Rules: ibr-009, ibr-cl-14 -->
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>OM1100665522</cbc:CompanyID> <!-- Rules: IBR-003-OM, IBR-006-OM, ibr-sr-57 -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-006-OM, IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Al Khoud Mini Market LLC</cbc:RegistrationName> <!-- Rules: ibr-006 -->
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Telephone>+96824539017</cbc:Telephone> <!-- Rules: IBR-011-OM -->
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingSupplierParty>
+	<cac:AccountingCustomerParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0248">997770000099</cbc:EndpointID> <!-- Rules: ibr-063, ibr-080, ibr-cl-25, IBR-182-OM -->
+			<!-- Rules: ibr-010 -->
+			<cac:PostalAddress>
+				<cac:Country>
+					<cbc:IdentificationCode>OM</cbc:IdentificationCode> <!-- Rules: ibr-011, ibr-cl-14 -->
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Consumer</cbc:RegistrationName> <!-- Rules: ibr-007 -->
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:AccountingCustomerParty>
+	<cac:PaymentMeans>
+		<cbc:PaymentMeansCode name="Debit card">55</cbc:PaymentMeansCode> <!-- Rules: ibr-cl-16 -->
+	</cac:PaymentMeans>
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="OMR">0.772</cbc:TaxAmount> <!-- Rules: ibr-124, ibr-cl-03, ibr-co-14, ibr-co-15, ibr-sr-65 -->
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="OMR">15.348</cbc:TaxableAmount> <!-- Rules: ALIGNED-IBRP-045, ALIGNED-IBRP-S-08-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03 -->
+			<cbc:TaxAmount currencyID="OMR">0.772</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-046, ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-09-OM, IBR-DEC-03-OM, ibr-126, ibr-cl-03, ibr-co-14 -->
+			<cac:TaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-047, ALIGNED-IBRP-S-01-OM, CL-04-OM -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-048, ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<cac:LegalMonetaryTotal>
+		<cbc:LineExtensionAmount currencyID="OMR">15.348</cbc:LineExtensionAmount> <!-- Rules: IBR-137-OM, ibr-012, ibr-126, ibr-cl-03, ibr-co-10, ibr-co-13 -->
+		<cbc:TaxExclusiveAmount currencyID="OMR">15.348</cbc:TaxExclusiveAmount> <!-- Rules: IBR-137-OM, ibr-013, ibr-123, ibr-126, ibr-cl-03, ibr-co-13, ibr-co-15 -->
+		<cbc:TaxInclusiveAmount currencyID="OMR">16.120</cbc:TaxInclusiveAmount> <!-- Rules: IBR-137-OM, ibr-014, ibr-125, ibr-126, ibr-cl-03, ibr-co-15, ibr-co-16 -->
+		<cbc:PayableRoundingAmount currencyID="OMR">-0.010</cbc:PayableRoundingAmount> <!-- Rules: ibr-126, ibr-cl-03, ibr-co-16 -->
+		<cbc:PayableAmount currencyID="OMR">16.110</cbc:PayableAmount> <!-- Rules: IBR-137-OM, ibr-015, ibr-091, ibr-126, ibr-cl-03, ibr-co-16 -->
+	</cac:LegalMonetaryTotal>
+	<cac:InvoiceLine>
+		<cbc:ID>1</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">0.810</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Mineral water 330 ml, pack of 12</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">0.810</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">0.851</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.041</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>2</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">2</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">0.610</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Potato chips 150 g</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">0.305</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">0.641</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.031</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>3</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">0.610</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Milk chocolate bar 100 g</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">0.610</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">0.641</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.031</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>4</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">2.810</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Laundry detergent 3 kg</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">2.810</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">2.951</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.141</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>5</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">1.610</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Shampoo 400 ml</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">1.610</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">1.691</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.081</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>6</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">1.210</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>AA alkaline batteries, pack of 4</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">1.210</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">1.271</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.061</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>7</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">0.910</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Toothpaste 100 ml</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">0.910</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">0.956</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.046</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>8</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">3</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">1.229</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Facial tissues, box of 200</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">0.410</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">1.290</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.061</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>9</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">2</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">2.019</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>LED bulb 9 W</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">1.010</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">2.120</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.101</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>10</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">2.010</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>USB-C charging cable 1 m</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">2.010</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">2.111</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.101</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>11</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">10</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-088, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">0.810</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Ballpoint pens, blue</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">0.810</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+			<cbc:BaseQuantity unitCode="H87">10</cbc:BaseQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-087, ibr-088, ibr-cl-23 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">0.851</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.041</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>12</cbc:ID> <!-- Rules: ibr-021 -->
+		<cbc:InvoicedQuantity unitCode="H87">1</cbc:InvoicedQuantity> <!-- Rules: IBR-071-OM, IBR-137-OM, ibr-022, ibr-023, ibr-cl-23 -->
+		<cbc:LineExtensionAmount currencyID="OMR">0.710</cbc:LineExtensionAmount> <!-- Rules: ALIGNED-IBRP-S-08-OM, IBR-071-OM, IBR-137-OM, IBR-158-OM, IBR-168-OM, IBR-DEC-03-OM, ibr-024, ibr-126, ibr-cl-03, ibr-co-10 -->
+		<cac:Item>
+			<cbc:Name>Ruled notebook A5</cbc:Name> <!-- Rules: ibr-025 -->
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID> <!-- Rules: ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, CL-04-OM, IBR-076-OM, ibr-sr-58 -->
+				<cbc:Percent>5</cbc:Percent> <!-- Rules: ALIGNED-IBRP-S-01-OM, ALIGNED-IBRP-S-05-OM, ALIGNED-IBRP-S-08-OM, ALIGNED-IBRP-S-09-OM, IBR-046-OM, IBR-168-OM -->
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID> <!-- Rules: IBR-009-OM -->
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="OMR">0.710</cbc:PriceAmount> <!-- Rules: IBR-071-OM, IBR-137-OM, IBR-DEC-03-OM, ibr-026, ibr-027, ibr-126, ibr-cl-03 -->
+		</cac:Price>
+		<cac:ItemPriceExtension>
+			<cbc:Amount currencyID="OMR">0.746</cbc:Amount> <!-- Rules: IBR-137-OM, IBR-158-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="OMR">0.036</cbc:TaxAmount> <!-- Rules: ALIGNED-IBRP-S-09-OM, IBR-158-OM, IBR-168-OM, IBR-181-OM, IBR-DEC-03-OM, ibr-cl-03 -->
+			</cac:TaxTotal>
+		</cac:ItemPriceExtension>
+	</cac:InvoiceLine>
+</Invoice>

@@ -230,8 +230,8 @@
               <goal>convert</goal>
             </goals>
             <configuration>
-              <schematronDirectory>src/test/resources/external/rule-source/pint-om/1.0.1</schematronDirectory>
-              <xsltDirectory>src/main/resources/external/schematron/pint-om/1.0.1</xsltDirectory>
+              <schematronDirectory>src/test/resources/external/rule-source/pint-om/1.0.2</schematronDirectory>
+              <xsltDirectory>src/main/resources/external/schematron/pint-om/1.0.2</xsltDirectory>
             </configuration>
           </execution>
           -->
