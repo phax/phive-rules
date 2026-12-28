@@ -111,27 +111,27 @@
         <executions>
           <!--
           <execution>
-            <id>1.3.17-ubl</id>
+            <id>1.3.17.1-ubl</id>
             <goals>
               <goal>convert</goal>
             </goals>
             <configuration>
-              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/1.3.17/ubl</schematronDirectory>
+              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/1.3.17.1/ubl</schematronDirectory>
               <schematronPattern>*.sch</schematronPattern>
-              <xsltDirectory>${basedir}/src/main/resources/external/schematron/1.3.17/ubl</xsltDirectory>
+              <xsltDirectory>${basedir}/src/main/resources/external/schematron/1.3.17.1/ubl</xsltDirectory>
             </configuration>
           </execution>
       -->
           <!--
           <execution>
-            <id>1.3.17-cii</id>
+            <id>1.3.17.1-cii</id>
             <goals>
               <goal>convert</goal>
             </goals>
             <configuration>
-              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/1.3.17/cii</schematronDirectory>
+              <schematronDirectory>${basedir}/src/test/resources/external/rule-source/1.3.17.1/cii</schematronDirectory>
               <schematronPattern>*.sch</schematronPattern>
-              <xsltDirectory>${basedir}/src/main/resources/external/schematron/1.3.17/cii</xsltDirectory>
+              <xsltDirectory>${basedir}/src/main/resources/external/schematron/1.3.17.1/cii</xsltDirectory>
             </configuration>
           </execution>
       -->

@@ -76,6 +76,7 @@ public final class CTestFiles
                                                              EN16931Validation.VID_CII_1315,
                                                              EN16931Validation.VID_CII_1316,
                                                              EN16931Validation.VID_CII_1317,
+                                                             EN16931Validation.VID_CII_1317_1,
 
                                                              EN16931Validation.VID_UBL_INVOICE_100,
                                                              EN16931Validation.VID_UBL_INVOICE_110,
@@ -122,6 +123,8 @@ public final class CTestFiles
                                                              EN16931Validation.VID_UBL_CREDIT_NOTE_1316,
                                                              EN16931Validation.VID_UBL_INVOICE_1317,
                                                              EN16931Validation.VID_UBL_CREDIT_NOTE_1317,
+                                                             EN16931Validation.VID_UBL_INVOICE_1317_1,
+                                                             EN16931Validation.VID_UBL_CREDIT_NOTE_1317_1,
 
     })
       for (final IReadableResource aRes : getAllMatchingTestFiles (aVESID))
@@ -521,6 +524,26 @@ public final class CTestFiles
                                                       "CII_business_example_02.xml",
                                                       "CII_business_example_Z.xml",
                                                       "CII_example1.xml",
+                                                      "CII_example2.xml",
+                                                      "CII_example3.xml",
+                                                      "CII_example4.xml",
+                                                      "CII_example5.xml",
+                                                      "CII_example6.xml",
+                                                      "CII_example7.xml",
+                                                      "CII_example8.xml",
+                                                      "CII_example9.xml",
+                                                      "CII-BR-CO-10-RoundingIssue.xml",
+                                                      "huf_example_cii.xml",
+                                                      "XRechnung-O.xml" }, x -> new ClassPathResource (sPrefix + x));
+    }
+    if (aVESID.equals (EN16931Validation.VID_CII_1317_1))
+    {
+      final String sPrefix = sPrefix0 + "1.3.17.1/cii/";
+      return new CommonsArrayList <> (new String [] { "CII_business_example_01.xml",
+                                                      "CII_business_example_02.xml",
+                                                      "CII_business_example_Z.xml",
+                                                      "CII_example1.xml",
+                                                      "CII_example1-EL.xml",
                                                       "CII_example2.xml",
                                                       "CII_example3.xml",
                                                       "CII_example4.xml",
@@ -1079,6 +1102,30 @@ public final class CTestFiles
                                                       "ubl-tc434-example10.xml" },
                                       x -> new ClassPathResource (sPrefix + x));
     }
+    if (aVESID.equals (EN16931Validation.VID_UBL_INVOICE_1317_1))
+    {
+      final String sPrefix = sPrefix0 + "1.3.17.1/ubl/";
+      return new CommonsArrayList <> (new String [] { "BIS3_Invoice_negativ.XML",
+                                                      "BIS3_Invoice_positive.XML",
+                                                      "FT G2G_TD01 con Allegato, Bonifico e Split Payment.xml",
+                                                      "guide-example1.xml",
+                                                      "guide-example2.xml",
+                                                      "guide-example3.xml",
+                                                      "issue116.xml",
+                                                      "sample-discount-price.xml",
+                                                      "ubl-tc434-example1.xml",
+                                                      "ubl-tc434-example1-EL.xml",
+                                                      "ubl-tc434-example2.xml",
+                                                      "ubl-tc434-example3.xml",
+                                                      "ubl-tc434-example4.xml",
+                                                      "ubl-tc434-example5.xml",
+                                                      "ubl-tc434-example6.xml",
+                                                      "ubl-tc434-example7.xml",
+                                                      "ubl-tc434-example8.xml",
+                                                      "ubl-tc434-example9.xml",
+                                                      "ubl-tc434-example10.xml" },
+                                      x -> new ClassPathResource (sPrefix + x));
+    }
     if (aVESID.equals (EN16931Validation.VID_UBL_CREDIT_NOTE_1316))
     {
       final String sPrefix = sPrefix0 + "1.3.16/ubl/";
@@ -1088,6 +1135,13 @@ public final class CTestFiles
     {
       final String sPrefix = sPrefix0 + "1.3.17/ubl/";
       return new CommonsArrayList <> (new String [] { "ubl-tc434-creditnote1.xml" },
+                                      x -> new ClassPathResource (sPrefix + x));
+    }
+    if (aVESID.equals (EN16931Validation.VID_UBL_CREDIT_NOTE_1317_1))
+    {
+      final String sPrefix = sPrefix0 + "1.3.17.1/ubl/";
+      return new CommonsArrayList <> (new String [] { "ubl-tc434-creditnote1.xml",
+                                                      "ubl-tc434-creditnote1-EL.xml" },
                                       x -> new ClassPathResource (sPrefix + x));
     }
     throw new IllegalArgumentException ("Invalid VESID: " + aVESID);

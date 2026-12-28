@@ -324,6 +324,9 @@ v5.1.5 - work in progress
     * New rules `ibr-tdd-65` to `ibr-tdd-99`, mainly checking that the reported values match the embedded source document, a UUID version 4 as Tax Data Document UUID and the format of the Reporter's electronic address with scheme 0248
     * Currency codes `AED` and `STN` are accepted, `STD` is rejected
     * The XML Schema is unchanged
+* Added the EN 16931 validation rules 1.3.17.1 (UBL and CII), VES coordinates `eu.cen.en16931:cii:1.3.17-1`, `eu.cen.en16931:ubl:1.3.17-1` and `eu.cen.en16931:ubl-creditnote:1.3.17-1` (the version `1.3.17.1` is parsed into `1.3.17-1`), and deprecated the 1.3.17 rules.
+  They contain the upstream fix for [eInvoicing-EN16931 issue #532](https://github.com/ConnectingEurope/eInvoicing-EN16931/issues/532) (commit `07682d7`): `BR-CO-09` accepts the VAT identifier prefix `EL` for Greece again, which was rejected since 1.3.17.
+  There is no upstream release for 1.3.17.1, so the rules were taken from that commit and the XSLTs were regenerated from the Schematron sources.
 
 v5.1.4 - 2026-12-17
 * Requires at least ph-commons 12.9.2
